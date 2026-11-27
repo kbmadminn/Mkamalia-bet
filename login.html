@@ -6,7 +6,7 @@
 <title>MKAMALIA - Ingia</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui,Arial}
-body{margin:0;min-height:100vh;background:url('money.jpg') center/cover no-repeat, #0f172a;display:flex;align-items:center;justify-content:center;padding:20px}
+body{margin:0;min-height:100vh;background:url('https://images.unsplash.com/photo-1554672408-730436b60dde?q=80&w=1200&auto=format&fit=crop') center/cover no-repeat, #0f172a;display:flex;align-items:center;justify-content:center;padding:20px}
 body::before{content:'';position:fixed;inset:0;background:rgba(0,0,0,0.55)}
 .card{position:relative;background:rgba(15,23,42,0.92);backdrop-filter:blur(10px);width:100%;max-width:380px;padding:28px;border-radius:24px;border:1px solid #facc15;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.6)}
 .logo{font-size:55px}
@@ -16,20 +16,20 @@ h1 span{color:#22c55e}
 input{width:100%;padding:14px;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#fff;margin-top:10px;font-size:16px}
 button{width:100%;padding:14px;border:none;border-radius:12px;background:#22c55e;color:#000;font-weight:900;font-size:17px;margin-top:16px;cursor:pointer}
 .small{font-size:12px;color:#94a3b8;margin-top:14px}
-.money{font-size:22px;letter-spacing:4px}
+.money{font-size:20px;font-weight:900;letter-spacing:3px;color:#22c55e}
 </style>
 </head>
 <body>
 <div class="card">
-  <div class="logo">👑💰</div>
-  <div class="money">💵 💶 💷 💰</div>
+  <div class="logo">👑</div>
+  <div class="money">$ $ $ PESA $ $ $</div>
   <h1>MKAMALIA</h1>
   <div class="sub">Ingia ukamalize wagering yako salama</div>
-  <input id="phone" placeholder="📱 Namba ya Simu - mfano: 075xxxxxxx">
-  <input id="pass" type="password" placeholder="🔒 Password">
-  <button onclick="login()">INGIA KWA MKAMALIA →</button>
+  <input id="phone" placeholder="Namba ya Simu - mfano: 075xxxxxxx">
+  <input id="pass" type="password" placeholder="Password">
+  <button onclick="login()">INGIA KWA MKAMALIA</button>
   <div class="small">Huna akaunti? <b style="color:#facc15">Jisajili Bure</b> | Umesahau password?</div>
-  <div class="small" style="margin-top:10px;color:#22c55e">✅ 101,564 TZS inakusubiri</div>
+  <div class="small" style="margin-top:10px;color:#22c55e">101,564 TZS inakusubiri</div>
 </div>
 <script>
 function login(){
