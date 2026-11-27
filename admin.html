@@ -1,7 +1,16 @@
 <!DOCTYPE html>
 <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin MKAMALIA</title>
-<style>body{background:#0f172a;color:#fff;font-family:system-ui;padding:15px}h1{color:#facc15}.card{background:#1e293b;padding:15px;border-radius:14px;margin-top:12px}button{padding:12px;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-top:10px}.ok{background:#22c55e}.cal{padding:12px;width:100%;border-radius:10px;background:#0f172a;color:#fff;border:1px solid #facc15}</style></head>
+<style>body{background:#0f172a;color:#fff;font-family:system-ui;padding:15px}h1{color:#facc15}.card{background:#1e293b;padding:15px;border-radius:14px;margin-top:12px}button{padding:12px;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-top:10px}.ok{background:#22c55e}.cal{padding:12px;width:100%;border-radius:10px;background:#0f172a;color:#fff;border:1px solid #facc15}input{padding:12px;width:95%;border-radius:10px;border:none}</style></head>
 <body>
+<div id="login">
+<h1>🔒 ADMIN LOGIN</h1>
+<p>Ukurasa huu ni wa Admin tu</p>
+<input type="password" id="pass" placeholder="Password ya Admin">
+<button class="ok" onclick="ingia()" style="width:100%;background:#facc15">INGIA</button>
+<p id="err" style="color:#f87171"></p>
+</div>
+
+<div id="adminPage" style="display:none">
 <h1>👑 ADMIN - MKAMALIA</h1>
 <p>Chagua tarehe, mfumo utaomba mechi zenyewe:</p>
 <input type="date" id="datePick" class="cal">
@@ -9,9 +18,22 @@
 <div id="mechi"></div>
 <h2 style="margin-top:20px">📩 Maombi ya User</h2>
 <div id="maombi"></div>
+</div>
+
 <script>
 const BACKEND = "https://mkamalia-bet.onrender.com";
-document.getElementById('datePick').value = new Date().toISOString().split('T')[0];
+const ADMIN_PASS = "mkamalia123"; // <-- BADILISHA HAPA PASSWORD YAKO
+
+function ingia(){
+  if(document.getElementById('pass').value === ADMIN_PASS){
+    document.getElementById('login').style.display='none';
+    document.getElementById('adminPage').style.display='block';
+    document.getElementById('datePick').value = new Date().toISOString().split('T')[0];
+    loadMaombi();
+  } else {
+    document.getElementById('err').innerText = "❌ Password si sahihi!";
+  }
+}
 async function loadMechi(){
   let date = document.getElementById('datePick').value;
   document.getElementById('mechi').innerHTML = "⏳ Inaomba mechi za " + date + "...";
@@ -26,6 +48,6 @@ async function loadMaombi(){
   document.getElementById('maombi').innerHTML = reqs.map(r=>`<div class="card">User: <b>${r.user}</b><br>Option: ${r.option}<br>Tarehe: ${r.date}<br>Status: ${r.status}<br>${r.status==='pending'?`<button class="ok" onclick="ruhusu(${r.id})">✅ RUHUSU MKEKA</button>`: '✔ Imeruhusiwa'}</div>`).join('') || 'Hakuna ombi';
 }
 async function ruhusu(id){ await fetch(BACKEND + '/api/ruhusu',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})}); loadMaombi(); alert('Umeruhusu!'); }
-setInterval(loadMaombi, 4000); loadMaombi();
+setInterval(()=>{ if(document.getElementById('adminPage').style.display==='block') loadMaombi(); }, 4000);
 </script>
 </body></html>
