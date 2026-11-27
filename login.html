@@ -16,6 +16,11 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid #334155;backgr
 button{width:100%;padding:14px;border:none;border-radius:12px;background:#22c55e;color:#000;font-weight:900;font-size:17px;margin-top:16px;cursor:pointer}
 .small{font-size:12px;color:#94a3b8;margin-top:14px}
 .money{font-size:20px;font-weight:900;letter-spacing:3px;color:#22c55e}
+a{color:#facc15;cursor:pointer;font-weight:700;text-decoration:none}
+.popup{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:none;align-items:center;justify-content:center;z-index:99;padding:20px}
+.popup .box{background:#0f172a;border:1px solid #facc15;border-radius:20px;padding:25px;width:100%;max-width:360px;text-align:center;color:#fff}
+.popup h2{color:#facc15;margin:0 0 10px}
+.close{background:#ef4444;color:#fff;margin-top:10px}
 </style>
 </head>
 <body>
@@ -24,19 +29,80 @@ button{width:100%;padding:14px;border:none;border-radius:12px;background:#22c55e
 <div class="money">$ $ $ PESA $ $ $</div>
 <h1>MKAMALIA</h1>
 <div class="sub">Ingia ukamalize wagering yako salama</div>
-<input id="phone" placeholder="Namba ya Simu - mfano: 075xxxxxxx">
+<input id="phone" placeholder="Namba ya Simu / admin">
 <input id="pass" type="password" placeholder="Password">
 <button onclick="login()">INGIA KWA MKAMALIA</button>
-<div class="small">Huna akaunti? <b style="color:#facc15">Jisajili Bure</b> | Umesahau password?</div>
+<div class="small">Huna akaunti? <a onclick="show('reg')">Jisajili Bure</a> | <a onclick="show('forgot')">Umesahau password?</a></div>
 <div class="small" style="margin-top:10px;color:#22c55e">101,564 TZS inakusubiri</div>
 </div>
+
+<!-- JISAJILI -->
+<div id="reg" class="popup"><div class="box">
+<h2>JISAJILI BURE</h2>
+<input id="r_phone" placeholder="Namba ya Simu">
+<input id="r_pass" type="password" placeholder="Tengeneza Password">
+<button onclick="register()">TENGENEZA AKAUNTI</button>
+<button class="close" onclick="hide()">FUNGA</button>
+</div></div>
+
+<!-- SAHAU -->
+<div id="forgot" class="popup"><div class="box">
+<h2>BADILISHA PASSWORD</h2>
+<input id="f_phone" placeholder="Namba ya Simu yako">
+<input id="f_pass" type="password" placeholder="Password Mpya">
+<button onclick="resetPass()">BADILISHA SASA</button>
+<button class="close" onclick="hide()">FUNGA</button>
+</div></div>
+
 <script>
+function show(id){ document.getElementById(id).style.display='flex'; }
+function hide(){ document.querySelectorAll('.popup').forEach(e=>e.style.display='none'); }
+function getUsers(){ return JSON.parse(localStorage.getItem('mkamalia_users')||'{}'); }
+function saveUsers(u){ localStorage.setItem('mkamalia_users', JSON.stringify(u)); }
+
+function register(){
+  let p=document.getElementById('r_phone').value.trim();
+  let pw=document.getElementById('r_pass').value;
+  if(!p||!pw){ alert('Weka namba na password'); return; }
+  let u=getUsers(); u[p]=pw; saveUsers(u);
+  alert('Hongera! Akaunti imetengenezwa. Sasa ingia.');
+  hide();
+}
+
 function login(){
-let p=document.getElementById('phone').value;
-let pw=document.getElementById('pass').value;
-if(!p||!pw){ alert('Weka namba na password kaka'); return; }
-localStorage.setItem('mkamalia_user',p);
-window.location.href='index.html';
+  let p=document.getElementById('phone').value.trim();
+  let pw=document.getElementById('pass').value;
+  if(!p||!pw){ alert('Weka namba na password kaka'); return; }
+  // ADMIN
+  if(p==='admin' && pw==='admin123'){
+    localStorage.setItem('mkamalia_user','admin');
+    localStorage.setItem('mkamalia_admin','yes');
+    alert('Karibu Admin!');
+    window.location.href='admin.html';
+    return;
+  }
+  let u=getUsers();
+  if(u[p] && u[p]===pw){
+    localStorage.setItem('mkamalia_user',p);
+    window.location.href='index.html';
+  } else if(u[p]){
+    alert('Password si sahihi!');
+  } else {
+    // Mgeni wa zamani - mruhusu aingie mara ya kwanza na ajiunge
+    u[p]=pw; saveUsers(u);
+    localStorage.setItem('mkamalia_user',p);
+    alert('Karibu MKAMALIA!');
+    window.location.href='index.html';
+  }
+}
+
+function resetPass(){
+  let p=document.getElementById('f_phone').value.trim();
+  let pw=document.getElementById('f_pass').value;
+  if(!p||!pw){ alert('Weka namba na password mpya'); return; }
+  let u=getUsers(); u[p]=pw; saveUsers(u);
+  alert('Password imebadilishwa! Sasa ingia na password mpya.');
+  hide();
 }
 </script>
 </body>
