@@ -1,57 +1,52 @@
 <!DOCTYPE html>
 <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>MKAMALIA BET</title>
 <style>
-body{margin:0;font-family:system-ui;color:#fff;text-align:center;min-height:100vh;padding:15px;
-background:linear-gradient(rgba(0,0,0,0.78),rgba(0,0,0,0.88)),url('money.jpg.jpg');background-size:cover;background-position:center;background-attachment:fixed}
+body{margin:0;font-family:system-ui;color:#fff;text-align:center;min-height:100vh;padding:15px;background:linear-gradient(rgba(0,0,0,0.78),rgba(0,0,0,0.88)),url('money.jpg.jpg');background-size:cover;background-position:center;background-attachment:fixed}
 h1{color:#facc15;text-shadow:0 2px 10px #000}.card{background:rgba(30,41,59,0.95);padding:15px;border-radius:14px;margin:10px 0;border:1px solid #facc15;text-align:left}
 .opt{padding:16px;border-radius:14px;margin:10px 0;cursor:pointer;border:2px solid #334155;background:#1e293b;text-align:left}
 .opt.active{border-color:#facc15;background:#422006;box-shadow:0 0 15px #facc15}
-.opt b{font-size:17px}.opt span{color:#cbd5e1;font-size:13px}
+.opt b{font-size:16px}.opt span{color:#cbd5e1;font-size:13px}
 button{padding:14px;width:100%;border:none;border-radius:10px;font-weight:800;background:#facc15;margin-top:10px;cursor:pointer;font-size:16px}
-input{padding:12px;width:95%;border-radius:10px;border:none;margin:5px 0;background:#fff;color:#000}
+input{padding:12px;width:95%;border-radius:10px;border:none;margin:5px 0}
 .cal{padding:14px;width:95%;border-radius:10px;border:2px solid #facc15;background:#0f172a;color:#fff;font-size:16px}
-.hidden{display:none}.step{background:#facc15;color:#000;display:inline-block;padding:5px 12px;border-radius:20px;font-weight:800;font-size:13px}
+.step{background:#facc15;color:#000;display:inline-block;padding:5px 12px;border-radius:20px;font-weight:800;font-size:13px}
 </style></head>
 <body>
 <h1>💰 MKAMALIA BET 💰</h1>
-<p>Chagua Analysis Unayotaka</p>
-
+<p>Chagua Mchezo, Analysis na Tarehe</p>
 <input id="jina" placeholder="✍️ Jina lako">
-
-<!-- HATUA 1: CHAGUA OPTION -->
-<p><span class="step">HATUA 1</span> <b>Chagua Analysis Moja</b></p>
-<div class="opt" onclick="chagua('NO RED CARD',this)"><b>🟥 NO RED CARD ANALYSIS</b><br><span>Mechi ambazo hazitakuwa na Red Card - Salama zaidi</span></div>
-<div class="opt" onclick="chagua('NO PENALTY',this)"><b>🚫 NO PENALTY ANALYSIS</b><br><span>Mechi ambazo hazitakuwa na Penalty</span></div>
-<div class="opt" onclick="chagua('PLAYER SHOT ON TARGET',this)"><b>🎯 PLAYER SHOT ON TARGET</b><br><span>Mchezaji atapiga Shot On Target - Possibility kubwa</span></div>
-<div class="opt" onclick="chagua('ALL OPTION',this)"><b>🔥 ALL OPTION</b><br><span>Changanya zote - No Red Card + No Penalty + Shot On Target</span></div>
-
-<!-- HATUA 2: CHAGUA TAREHE -->
-<p><span class="step">HATUA 2</span> <b>Mechi za lini unataka?</b></p>
-<div class="card">
-<p style="margin:0">📅 Chagua tarehe (Leo hadi siku 3 mbele):</p>
-<input type="date" id="tarehe" class="cal">
-<p id="tareheMsg" style="color:#facc15;font-size:13px"></p>
-</div>
-
+<p><span class="step">HATUA 1</span> <b>Chagua Mchezo</b></p>
+<div class="opt active" onclick="chaguaMchezo('football',this)"><b>⚽ FOOTBALL - Mpira wa Miguu</b><br><span>Mechi zote za dunia</span></div>
+<div class="opt" onclick="chaguaMchezo('basketball',this)"><b>🏀 BASKETBALL</b><br><span>NBA na ligi zingine</span></div>
+<p><span class="step">HATUA 2</span> <b>Chagua Analysis Moja</b></p>
+<div class="opt" onclick="chagua('NO RED CARD',this)"><b>🟥 NO RED CARD ANALYSIS</b><br><span>Mechi hazitakuwa na Red Card</span></div>
+<div class="opt" onclick="chagua('NO PENALTY',this)"><b>🚫 NO PENALTY ANALYSIS</b><br><span>Mechi hazitakuwa na Penalty</span></div>
+<div class="opt" onclick="chagua('PLAYER SHOT ON TARGET',this)"><b>🎯 PLAYER SHOT ON TARGET</b><br><span>Mchezaji atapiga Shot On Target</span></div>
+<div class="opt" onclick="chagua('ALL OPTION',this)"><b>🔥 ALL OPTION</b><br><span>Changanya zote</span></div>
+<p><span class="step">HATUA 3</span> <b>Mechi za lini?</b></p>
+<div class="card"><p style="margin:0">📅 Chagua tarehe (Leo hadi siku 3 mbele):</p><input type="date" id="tarehe" class="cal"><p id="tareheMsg" style="color:#facc15;font-size:13px"></p></div>
 <button onclick="omba()">📩 OMBA MKEKA UCHAMBULIWE</button>
 <div id="msg"></div>
-
 <script>
 const BACKEND = "https://mkamalia-bet.onrender.com";
 let selectedOption = "";
+let selectedSport = "football";
 let today = new Date();
 let maxDate = new Date(); maxDate.setDate(today.getDate()+3);
 let dateInput = document.getElementById('tarehe');
 dateInput.min = today.toISOString().split('T')[0];
 dateInput.max = maxDate.toISOString().split('T')[0];
 dateInput.value = today.toISOString().split('T')[0];
-updateMsg();
-function updateMsg(){ document.getElementById('tareheMsg').innerText = "✅ Umechagua: " + dateInput.value + " (Unaweza kuchagua hadi " + maxDate.toISOString().split('T')[0] + ")"; }
-dateInput.addEventListener('change', updateMsg);
-
+function updateMsg(){ document.getElementById('tareheMsg').innerText = "✅ Umechagua: " + dateInput.value + " (Hadi " + maxDate.toISOString().split('T')[0] + ")"; }
+updateMsg(); dateInput.addEventListener('change', updateMsg);
+function chaguaMchezo(sport, el){
+  selectedSport = sport;
+  document.querySelectorAll('.opt').forEach(o=>{ if(o.innerText.includes('FOOTBALL')||o.innerText.includes('BASKETBALL')) o.classList.remove('active'); });
+  el.classList.add('active');
+}
 function chagua(opt, el){
   selectedOption = opt;
-  document.querySelectorAll('.opt').forEach(o=>o.classList.remove('active'));
+  document.querySelectorAll('.opt').forEach(o=>{ if(o.innerText.includes('NO RED')||o.innerText.includes('NO PENALTY')||o.innerText.includes('SHOT')||o.innerText.includes('ALL OPTION')) o.classList.remove('active'); });
   el.classList.add('active');
 }
 async function omba(){
@@ -59,10 +54,9 @@ async function omba(){
   let date = dateInput.value;
   if(!user){ alert('Weka jina lako kwanza'); return; }
   if(!selectedOption){ alert('Chagua Analysis moja kwanza!'); return; }
-  if(!date){ alert('Chagua tarehe'); return; }
-  document.getElementById('msg').innerHTML = "<div class='card'>⏳ Inatuma ombi lako...</div>";
-  await fetch(BACKEND + '/api/omba',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user, option: selectedOption, date})});
-  document.getElementById('msg').innerHTML = `<div class='card' style="text-align:center"><b>✅ Ombi limetumwa!</b><br><br>Analysis: <b style="color:#facc15">${selectedOption}</b><br>Tarehe: <b>${date}</b><br><br>⏳ Subiri Admin akuruhusu, mkeka uliochambuliwa utakujia hapa.</div>`;
+  document.getElementById('msg').innerHTML = "<div class='card'>⏳ Inatuma ombi...</div>";
+  await fetch(BACKEND + '/api/omba',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user, option: selectedOption, date, sport: selectedSport})});
+  document.getElementById('msg').innerHTML = `<div class='card' style="text-align:center"><b>✅ Ombi limetumwa!</b><br><br>Mchezo: <b>${selectedSport}</b><br>Analysis: <b style="color:#facc15">${selectedOption}</b><br>Tarehe: <b>${date}</b><br><br>⏳ Subiri Admin akuruhusu.</div>`;
 }
 </script>
 </body></html>
