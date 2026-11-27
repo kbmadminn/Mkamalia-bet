@@ -13,10 +13,8 @@ input,select{padding:12px;width:95%;border-radius:10px;border:none;margin:5px 0}
 <div id="login"><h1>🔒 ADMIN LOGIN</h1><input type="password" id="pass" placeholder="Password"><button class="ok" onclick="ingia()" style="width:100%;background:#facc15">INGIA</button><p id="err" style="color:#f87171"></p></div>
 <div id="adminPage" style="display:none">
 <div class="topbar"><h1>👑 ADMIN 💰</h1><button onclick="logoutAdmin()" style="width:auto;background:#ef4444;color:#fff;padding:8px 14px">🚪 LOG OUT</button></div>
-
 <h2>📩 Maombi ya User - Chagua moja uchambue</h2>
 <div id="maombi"></div>
-
 <h2>✍️ CHAMBUA MKEKA - Andika Mechi</h2>
 <div class="card">
 <label>User (kutoka ombi):</label><input id="chUser" placeholder="Jina la User">
@@ -30,11 +28,9 @@ input,select{padding:12px;width:95%;border-radius:10px;border:none;margin:5px 0}
 <button class="ok" onclick="tengenezaCode()" style="width:100%">🔥 TENGENEZA CODE YA MKEKA</button>
 <div id="codeResult"></div>
 </div>
-
 <h2>🎫 Mikeka Uliyotengeneza</h2>
 <div id="mikekaList"></div>
 </div>
-
 <script>
 const BACKEND = "https://mkamalia-bet.onrender.com";
 const ADMIN_PASS = "mkamalia123";
@@ -43,7 +39,6 @@ if(localStorage.getItem('mkamalia_admin')==='yes'){ showAdmin(); }
 function ingia(){ if(document.getElementById('pass').value===ADMIN_PASS){ localStorage.setItem('mkamalia_admin','yes'); showAdmin(); } else document.getElementById('err').innerText="Password si sahihi"; }
 function showAdmin(){ document.getElementById('login').style.display='none'; document.getElementById('adminPage').style.display='block'; loadMaombi(); loadMikeka(); ongezaMechi(); }
 function logoutAdmin(){ localStorage.removeItem('mkamalia_admin'); location.reload(); }
-
 function getPredOptions(){
   let sport = document.getElementById('chSport').value;
   if(sport==='basketball'){
@@ -52,9 +47,7 @@ function getPredOptions(){
     return `<option>NO RED CARD</option><option>NO PENALTY</option><option>PLAYER SHOT ON TARGET</option><option>1 - Timu ya Kwanza Kushinda</option><option>X - Draw</option><option>2 - Timu ya Pili Kushinda</option><option>1X - Timu 1 au Draw</option><option>Over 1.5 Magoli</option><option>Under 3.5 Magoli</option>`;
   }
 }
-function badiliPrediction(){
-  document.querySelectorAll('.predSelect').forEach(s=>{ s.innerHTML = getPredOptions(); });
-}
+function badiliPrediction(){ document.querySelectorAll('.predSelect').forEach(s=>{ s.innerHTML = getPredOptions(); }); }
 function ongezaMechi(){
   mechiCount++;
   let div = document.createElement('div');
