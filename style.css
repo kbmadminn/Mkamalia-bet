@@ -1,0 +1,13 @@
+*{box-sizing:border-box;font-family:system-ui,Arial}
+body{margin:0;background:#0f172a;color:#fff;padding:16px;max-width:600px;margin:auto}
+.card{background:#1e293b;border-radius:16px;padding:16px;margin-bottom:12px}
+.big{font-size:32px;font-weight:800}
+.green{color:#22c55e}.red{color:#f87171}.yellow{color:#facc15}
+.bar{height:14px;background:#334155;border-radius:99px;overflow:hidden;margin-top:8px}
+.fill{height:100%;background:#22c55e;width:0%;transition:0.5s}
+input,select,button{width:100%;padding:12px;border-radius:10px;border:none;margin-top:8px;font-size:16px}
+input,select{background:#0f172a;color:#fff;border:1px solid #334155}
+button{background:#22c55e;color:#000;font-weight:800;cursor:pointer}
+.bet{background:#0f172a;padding:12px;border-radius:12px;margin-top:10px}
+.small{font-size:13px;opacity:.8}
+.safeBox{background:#0f172a;padding:12px;border-radius:12px;margin-top:10px}
