@@ -5,14 +5,16 @@ body{margin:0;font-family:system-ui;color:#fff;padding:15px;min-height:100vh;bac
 h1{color:#facc15}.card{background:rgba(30,41,59,0.95);padding:15px;border-radius:14px;margin-top:12px;border:1px solid #facc15}
 button{padding:12px;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-top:10px}.ok{background:#22c55e}.cal{padding:12px;width:100%;border-radius:10px;background:#0f172a;color:#fff;border:1px solid #facc15}
 input{padding:12px;width:95%;border-radius:10px;border:none}
+select{padding:12px;width:100%;border-radius:10px;background:#0f172a;color:#fff;border:1px solid #facc15}
 </style></head>
 <body>
 <div id="login"><h1>🔒 ADMIN LOGIN</h1><input type="password" id="pass" placeholder="Password ya Admin"><button class="ok" onclick="ingia()" style="width:100%;background:#facc15">INGIA</button><p id="err" style="color:#f87171"></p></div>
 <div id="adminPage" style="display:none">
 <h1>👑 ADMIN - MKAMALIA 💰</h1>
-<p>Chagua tarehe, mfumo utaomba mechi zenyewe:</p>
+<p>Chagua Mchezo na Tarehe:</p>
+<select id="sportPick"><option value="football">⚽ FOOTBALL</option><option value="basketball">🏀 BASKETBALL</option></select><br><br>
 <input type="date" id="datePick" class="cal">
-<button class="ok" onclick="loadMechi()" style="width:100%">📥 OMBA MECHI KUTOKA API-FOOTBALL</button>
+<button class="ok" onclick="loadMechi()" style="width:100%">📥 OMBA MECHI KUTOKA API-SPORTS</button>
 <div id="mechi"></div>
 <h2>📩 Maombi ya User</h2>
 <div id="maombi"></div>
@@ -21,9 +23,27 @@ input{padding:12px;width:95%;border-radius:10px;border:none}
 const BACKEND = "https://mkamalia-bet.onrender.com";
 const ADMIN_PASS = "mkamalia123";
 function ingia(){ if(document.getElementById('pass').value === ADMIN_PASS){ document.getElementById('login').style.display='none'; document.getElementById('adminPage').style.display='block'; document.getElementById('datePick').value = new Date().toISOString().split('T')[0]; loadMaombi(); } else { document.getElementById('err').innerText = "❌ Password si sahihi!"; } }
-async function loadMechi(){ let date = document.getElementById('datePick').value; document.getElementById('mechi').innerHTML = "⏳ Inaomba mechi za " + date + "..."; let res = await fetch(BACKEND + '/api/admin-mechi?date=' + date); let data = await res.json(); if(!data.success){ document.getElementById('mechi').innerHTML = "Kuna tatizo"; return; } document.getElementById('mechi').innerHTML = `<b>✅ Mechi ${data.count} zimeingia - ${date}</b>` + data.matches.slice(0,20).map(m=>`<div class="card">${m.teams.home.name} vs ${m.teams.away.name} - ${m.league.name}</div>`).join(''); }
-async function loadMaombi(){ let res = await fetch(BACKEND + '/api/maombi'); let reqs = await res.json(); document.getElementById('maombi').innerHTML = reqs.map(r=>`<div class="card">👤 User: <b>${r.user}</b><br>🎯 Analysis: <b style="color:#facc15">${r.option}</b><br>📅 Tarehe aliyochagua: <b>${r.date}</b><br>Status: ${r.status}<br>${r.status==='pending'?`<button class="ok" onclick="ruhusu(${r.id})">✅ RUHUSU MKEKA - TUMA ULIYOCHAMBULIWA</button>`: '✔ Imeruhusiwa'}</div>`).join('') || 'Hakuna ombi'; }
-async function ruhusu(id){ await fetch(BACKEND + '/api/ruhusu',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})}); loadMaombi(); alert('Umeruhusu! User atapata mkeka.'); }
+async function loadMechi(){
+  let date = document.getElementById('datePick').value;
+  let sport = document.getElementById('sportPick').value;
+  document.getElementById('mechi').innerHTML = "⏳ Inaomba "+sport+" za " + date + "...";
+  let res = await fetch(BACKEND + '/api/admin-mechi?date=' + date + '&sport=' + sport);
+  let data = await res.json();
+  if(!data.success){ document.getElementById('mechi').innerHTML = "Kuna tatizo"; return; }
+  let html = `<b>✅ ${data.sport} - Mechi ${data.count} - ${date}</b>`;
+  if(sport==='basketball'){
+    html += data.matches.slice(0,20).map(m=>`<div class="card">${m.teams.home.name} vs ${m.teams.away.name} - ${m.league.name}</div>`).join('');
+  } else {
+    html += data.matches.slice(0,20).map(m=>`<div class="card">${m.teams.home.name} vs ${m.teams.away.name} - ${m.league.name}</div>`).join('');
+  }
+  document.getElementById('mechi').innerHTML = html;
+}
+async function loadMaombi(){
+  let res = await fetch(BACKEND + '/api/maombi');
+  let reqs = await res.json();
+  document.getElementById('maombi').innerHTML = reqs.map(r=>`<div class="card">👤 User: <b>${r.user}</b><br>🏀 Mchezo: <b>${r.sport}</b><br>🎯 Analysis: <b style="color:#facc15">${r.option}</b><br>📅 Tarehe: <b>${r.date}</b><br>Status: ${r.status}<br>${r.status==='pending'?`<button class="ok" onclick="ruhusu(${r.id})">✅ RUHUSU MKEKA</button>`: '✔ Imeruhusiwa'}</div>`).join('') || 'Hakuna ombi';
+}
+async function ruhusu(id){ await fetch(BACKEND + '/api/ruhusu',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})}); loadMaombi(); alert('Umeruhusu!'); }
 setInterval(()=>{ if(document.getElementById('adminPage').style.display==='block') loadMaombi(); }, 4000);
 </script>
 </body></html>
