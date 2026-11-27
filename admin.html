@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin MKAMALIA</title>
-<style>body{background:#0f172a;color:#fff;font-family:system-ui;padding:15px}h1{color:#facc15}.card{background:#1e293b;padding:15px;border-radius:14px;margin-top:12px}button{padding:12px;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-top:10px}.ok{background:#22c55e}.cal{padding:12px;width:100%;border-radius:10px;background:#0f172a;color:#fff;border:1px solid #facc15}input{padding:12px;width:95%;border-radius:10px;border:none}</style></head>
+<style>
+body{
+  margin:0; font-family:system-ui; color:#fff; padding:15px; min-height:100vh;
+  background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)), url('money.jpg.jpg');
+  background-size:cover; background-position:center; background-attachment:fixed;
+}
+h1{color:#facc15; text-shadow:0 2px 10px #000}
+.card{background:rgba(30,41,59,0.92); padding:15px; border-radius:14px; margin-top:12px; border:1px solid #facc15}
+button{padding:12px;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-top:10px}.ok{background:#22c55e}.cal{padding:12px;width:100%;border-radius:10px;background:#0f172a;color:#fff;border:1px solid #facc15}
+input{padding:12px;width:95%;border-radius:10px;border:none}
+</style></head>
 <body>
 <div id="login">
 <h1>🔒 ADMIN LOGIN</h1>
@@ -9,9 +19,8 @@
 <button class="ok" onclick="ingia()" style="width:100%;background:#facc15">INGIA</button>
 <p id="err" style="color:#f87171"></p>
 </div>
-
 <div id="adminPage" style="display:none">
-<h1>👑 ADMIN - MKAMALIA</h1>
+<h1>👑 ADMIN - MKAMALIA 💰</h1>
 <p>Chagua tarehe, mfumo utaomba mechi zenyewe:</p>
 <input type="date" id="datePick" class="cal">
 <button class="ok" onclick="loadMechi()" style="width:100%">📥 OMBA MECHI KUTOKA API-FOOTBALL</button>
@@ -19,20 +28,16 @@
 <h2 style="margin-top:20px">📩 Maombi ya User</h2>
 <div id="maombi"></div>
 </div>
-
 <script>
 const BACKEND = "https://mkamalia-bet.onrender.com";
-const ADMIN_PASS = "mkamalia123"; // <-- BADILISHA HAPA PASSWORD YAKO
-
+const ADMIN_PASS = "mkamalia123";
 function ingia(){
   if(document.getElementById('pass').value === ADMIN_PASS){
     document.getElementById('login').style.display='none';
     document.getElementById('adminPage').style.display='block';
     document.getElementById('datePick').value = new Date().toISOString().split('T')[0];
     loadMaombi();
-  } else {
-    document.getElementById('err').innerText = "❌ Password si sahihi!";
-  }
+  } else { document.getElementById('err').innerText = "❌ Password si sahihi!"; }
 }
 async function loadMechi(){
   let date = document.getElementById('datePick').value;
