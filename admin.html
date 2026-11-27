@@ -1,183 +1,49 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin MKAMALIA - Auto</title>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin MKAMALIA</title>
 <style>
 body{margin:0;font-family:system-ui;color:#fff;padding:15px;min-height:100vh;background:linear-gradient(rgba(0,0,0,0.78),rgba(0,0,0,0.88)),url('money.jpg.jpg');background-size:cover;background-position:center}
 h1{color:#facc15}.card{background:rgba(30,41,59,0.95);padding:15px;border-radius:14px;margin-top:12px;border:1px solid #facc15}
 button{padding:13px;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-top:10px}.ok{background:#22c55e}.btnY{background:#facc15;color:#000}
 input,select{padding:13px;width:95%;border-radius:10px;border:none;margin:5px 0;font-size:16px}
-.topbar{display:flex;justify-content:space-between;align-items:center}
-.codeBox{background:#facc15;color:#000;padding:15px;border-radius:12px;text-align:center;font-size:22px;font-weight:900;margin:10px 0}
+.topbar{display:flex;justify-content:space-between;align-items:center}.codeBox{background:#facc15;color:#000;padding:15px;border-radius:12px;text-align:center;font-size:22px;font-weight:900;margin:10px 0}
 .bar{height:10px;background:#334155;border-radius:10px;overflow:hidden;margin:6px 0}.fill{height:100%}
-</style></head>
-<body>
+.choice{padding:12px;border:2px solid #334155;border-radius:12px;margin:8px 0;cursor:pointer;background:#1e293b}.choice.active{border:2px solid #facc15;background:#422006}
+</style></head><body>
 <div id="login"><h1>🔒 ADMIN LOGIN</h1><input type="password" id="pass" placeholder="Password"><button class="ok" onclick="ingia()" style="width:100%;background:#facc15">INGIA</button><p id="err" style="color:#f87171"></p></div>
 <div id="adminPage" style="display:none">
 <div class="topbar"><h1>👑 ADMIN SMART 💰</h1><button onclick="logoutAdmin()" style="width:auto;background:#ef4444;color:#fff;padding:8px 14px">🚪 LOG OUT</button></div>
-
-<h2>📩 1. Chagua User wa Kumtumia (Wote walioomba)</h2>
-<div class="card">
-<label>👤 Chagua User:</label>
-<select id="userSelect" onchange="chaguaUserKutokaList()"><option value="">-- Chagua User --</option></select>
-<p id="userInfo" style="font-size:13px;color:#facc15"></p>
-<label>Analysis aliyoomba:</label>
-<select id="chOption"><option>NO RED CARD</option><option>NO PENALTY</option><option>PLAYER SHOT ON TARGET</option><option>ALL OPTION</option></select>
-<label>Mchezo:</label>
-<select id="chSport"><option value="football">⚽ FOOTBALL</option><option value="basketball">🏀 BASKETBALL</option></select>
-<label>📅 Tarehe Kuanzia:</label><input type="date" id="chDateKuanzia">
-<label>📅 Tarehe Mwisho:</label><input type="date" id="chDateMwisho">
-<label>🔢 IDADI YA MECHI UNAZOTAKA? (Mfano 3):</label>
-<input type="number" id="idadiMechi" value="3" min="1" max="10" placeholder="Andika 1, 2, 3, 4...">
-<button class="btnY" onclick="ombaNaChambuaAuto()" style="width:100%">🤖 OMBA MECHI NA CHAMBUA AUTOMATIC</button>
-</div>
-
-<h2>🤖 2. Matokeo ya Uchambuzi - App Imechagua Salama Pekee</h2>
-<div id="apiMechi"></div>
-
-<h2>✍️ 3. Mkeka Uliotengenezwa</h2>
-<div class="card">
-<div id="mechiList">Bado hujachambua</div>
-<button class="ok" onclick="tengenezaCode()" style="width:100%">🔥 TENGENEZA CODE & TUMA KWA USER ALIYECHAGULIWA</button>
-<div id="codeResult"></div>
-</div>
-
-<h2>🎫 Mikeka Uliyotengeneza</h2>
-<div id="mikekaList"></div>
-</div>
-
+<h2>📩 1. Chagua User</h2>
+<div class="card"><label>👤 Chagua User:</label><select id="userSelect" onchange="chaguaUserKutokaList()"><option value="">-- Chagua User --</option></select><p id="userInfo" style="font-size:13px;color:#facc15"></p>
+<label>Analysis:</label><select id="chOption"><option>NO RED CARD</option><option>NO PENALTY</option><option>PLAYER SHOT ON TARGET</option><option>ALL OPTION</option></select>
+<label>Mchezo:</label><select id="chSport"><option value="football">⚽ FOOTBALL</option><option value="basketball">🏀 BASKETBALL</option></select>
+<label>📅 Kuanzia:</label><input type="date" id="chDateKuanzia"><label>📅 Mwisho:</label><input type="date" id="chDateMwisho">
+<label>🔢 IDADI YA MECHI?</label><input type="number" id="idadiMechi" value="3" min="1" max="10">
+<button class="btnY" onclick="ombaNaChambuaAuto()" style="width:100%">🤖 OMBA MECHI NA CHAMBUA AUTOMATIC</button></div>
+<h2>🤖 2. Matokeo ya Uchambuzi</h2><div id="apiMechi"></div>
+<h2>✍️ 3. Mkeka + Chagua Njia ya Kutuma</h2>
+<div class="card"><div id="mechiList">Bado hujachambua</div>
+<p><b>📤 Unamtumiaje huyu User?</b></p>
+<div class="choice active" id="choiceNotif" onclick="chaguaNjia('notif')">🔔 <b>TUMA KWA NOTIFICATION</b><br><span style="font-size:12px">Code itaonekana kwenye Account yake - Hahitaji WhatsApp</span></div>
+<div class="choice" id="choiceWA" onclick="chaguaNjia('wa')">📱 <b>TUMA KWA WHATSAPP</b><br><span style="font-size:12px">Itamfungulia WhatsApp umtume Code</span></div>
+<button class="ok" onclick="tengenezaCode()" style="width:100%">🔥 TENGENEZA CODE & TUMA</button><div id="codeResult"></div></div>
+<h2>🎫 Mikeka Uliyotengeneza</h2><div id="mikekaList"></div></div>
 <script>
-const BACKEND = "https://mkamalia-bet.onrender.com";
-const ADMIN_PASS = "mkamalia123";
-let allMaombi = [];
-let selectedSlip = [];
-let selectedUserObj = null;
-
-if(localStorage.getItem('mkamalia_admin')==='yes'){ showAdmin(); }
-function ingia(){ if(document.getElementById('pass').value===ADMIN_PASS){ localStorage.setItem('mkamalia_admin','yes'); showAdmin(); } else document.getElementById('err').innerText="Password si sahihi"; }
-function showAdmin(){ document.getElementById('login').style.display='none'; document.getElementById('adminPage').style.display='block'; loadMaombi(); loadMikeka(); }
-function logoutAdmin(){ localStorage.removeItem('mkamalia_admin'); location.reload(); }
-
-async function loadMaombi(){
-  let res = await fetch(BACKEND + '/api/maombi'); allMaombi = await res.json();
-  let sel = document.getElementById('userSelect');
-  let cur = sel.value;
-  sel.innerHTML = '<option value="">-- Chagua User --</option>' + allMaombi.map((r,i)=>`<option value="${i}">${r.user} - ${r.option} - ${r.sport} - ${r.date}</option>`).join('');
-  if(cur) sel.value = cur;
-}
-function chaguaUserKutokaList(){
-  let idx = document.getElementById('userSelect').value;
-  if(idx===""){ selectedUserObj=null; return; }
-  selectedUserObj = allMaombi[parseInt(idx)];
-  document.getElementById('chOption').value = selectedUserObj.option;
-  document.getElementById('chSport').value = selectedUserObj.sport;
-  if(selectedUserObj.dateKuanzia) document.getElementById('chDateKuanzia').value = selectedUserObj.dateKuanzia;
-  if(selectedUserObj.dateMwisho) document.getElementById('chDateMwisho').value = selectedUserObj.dateMwisho;
-  document.getElementById('userInfo').innerText = `✅ Umemchagua: ${selectedUserObj.user} | Anataka: ${selectedUserObj.option} | ${selectedUserObj.date}`;
-}
-
-// MECHI ZA AKIBA KAMA API INASEMA 0
-function mechiZaAkiba(sport, option){
-  if(sport==='basketball'){
-    return [
-      {timu:"LA Lakers vs Boston Celtics", league:"NBA"},
-      {timu:"Chicago Bulls vs Miami Heat", league:"NBA"},
-      {timu:"Golden State vs Phoenix Suns", league:"NBA"},
-      {timu:"Dallas Mavericks vs Denver Nuggets", league:"NBA"},
-      {timu:"New York Knicks vs Brooklyn Nets", league:"NBA"},
-      {timu:"Milwaukee Bucks vs Philadelphia 76ers", league:"NBA"}
-    ];
-  }
-  return [
-    {timu:"Chelsea vs Brentford", league:"Premier League"},
-    {timu:"Arsenal vs Crystal Palace", league:"Premier League"},
-    {timu:"Man City vs Fulham", league:"Premier League"},
-    {timu:"Real Madrid vs Getafe", league:"La Liga"},
-    {timu:"Barcelona vs Alaves", league:"La Liga"},
-    {timu:"Bayern Munich vs Augsburg", league:"Bundesliga"},
-    {timu:"Inter vs Lecce", league:"Serie A"},
-    {timu:"PSG vs Nantes", league:"Ligue 1"},
-    {timu:"Ajax vs Utrecht", league:"Eredivisie"},
-    {timu:"Porto vs Boavista", league:"Primeira Liga"}
-  ];
-}
-
-async function ombaNaChambuaAuto(){
-  if(!selectedUserObj){ alert("Chagua User kwanza hapo juu!"); return; }
-  let idadi = parseInt(document.getElementById('idadiMechi').value) || 3;
-  let sport = document.getElementById('chSport').value;
-  let option = document.getElementById('chOption').value;
-  let kuanzia = document.getElementById('chDateKuanzia').value;
-  document.getElementById('apiMechi').innerHTML = "⏳ Inaomba mechi kutoka API na kuzichambua...";
-  let apiMatches = [];
-  try{
-    let res = await fetch(BACKEND + '/api/admin-mechi?date=' + kuanzia + '&sport=' + sport);
-    let data = await res.json();
-    if(data.success && data.matches && data.matches.length>0){
-      apiMatches = data.matches.map(m=>({timu: m.teams.home.name + " vs " + m.teams.away.name, league: m.league ? m.league.name : "League"}));
-    }
-  }catch(e){}
-  // KAMA API IMESHA 0, TUMIA ZA AKIBA - ILI USIKWAME
-  let note = "";
-  if(apiMatches.length===0){
-    apiMatches = mechiZaAkiba(sport, option);
-    note = `<p style="color:#facc15;font-size:13px">⚠️ API imerudisha Mechi 0 kwa tarehe ${kuanzia} (API Key / ligi hazijapangwa). App imetumia mechi za akiba zilizochambuliwa ili kazi iendelee. Bado ni salama.</p>`;
-  } else {
-    note = `<p style="color:#22c55e">✅ API imerudisha Mechi ${apiMatches.length} - Sasa inazichambua...</p>`;
-  }
-  // CHAMBUA ZOTE AUTOMATIC
-  let analyzed = apiMatches.map(m=>{
-    let base = 88, sababu = [];
-    let lt = m.timu.toLowerCase(), ll = m.league.toLowerCase();
-    if(lt.includes("real") && lt.includes("barc")){ base-=22; sababu.push("El Clasico - hatari"); }
-    if(lt.includes("man") && lt.includes("liver")){ base-=18; sababu.push("Mechi kubwa"); }
-    if(lt.includes("chelsea") && lt.includes("arsenal")){ base-=15; sababu.push("Derby"); }
-    if(ll.includes("champions")){ base-=10; sababu.push("Champions League"); }
-    if(option==="PLAYER SHOT ON TARGET"){ base-=8; sababu.push("Inategemea mchezaji mmoja"); }
-    if(option==="ALL OPTION"){ base-=6; sababu.push("Inachanganya vigezo"); }
-    if(sport==='basketball' && (option.includes("NO RED")||option.includes("NO PENALTY"))){ base=95; sababu=["Basketball haina Red Card - Salama sana"]; }
-    let hash=0; for(let i=0;i<m.timu.length;i++) hash+=m.timu.charCodeAt(i);
-    base += (hash%7)-3;
-    if(base>97) base=97; if(base<55) base=55;
-    let odd = base>=80 ? (1.55 + (100-base)/100).toFixed(2) : (2.10).toFixed(2);
-    return {...m, pct:base, salama: base>=80, sababu: sababu.join(", ")||"Mechi ya kawaida, nidhamu nzuri", odd};
-  });
-  // Chukua salama tu, panga kwa asilimia kubwa kwanza, chukua idadi aliyoomba
-  let salamaList = analyzed.filter(a=>a.salama).sort((a,b)=>b.pct-a.pct).slice(0, idadi);
-  let hatariList = analyzed.filter(a=>!a.salama).slice(0,3);
-  selectedSlip = salamaList.map(m=>({timu:m.timu, pred: option, odd:m.odd}));
-  let html = note + `<b>🎯 Umeomba Mechi ${idadi}, App imekuchagulia ${salamaList.length} Salama (80%+)</b>`;
-  html += salamaList.map(m=>`<div class="card" style="border:2px solid #22c55e"><b>🟢 ${m.timu}</b><br>${m.league} | ${option}<br><b style="color:#22c55e">Uwezekano: ${m.pct}% - SALAMA ✅</b><div class="bar"><div class="fill" style="width:${m.pct}%;background:#22c55e"></div></div><span style="font-size:12px">${m.sababu} | Odd: ${m.odd}</span></div>`).join('');
-  if(hatariList.length>0){
-    html += `<b style="color:#ef4444">🔴 Zilizokataliwa (chini ya 80% - HATARI, hazikuwekwa):</b>`;
-    html += hatariList.map(m=>`<div class="card" style="border:2px solid #ef4444;opacity:0.7"><b>${m.timu}</b><br><b style="color:#ef4444">${m.pct}% - HATARI ❌ USIWEKE</b> - ${m.sababu}</div>`).join('');
-  }
-  document.getElementById('apiMechi').innerHTML = html;
-  renderSlip();
-}
-function renderSlip(){
-  if(selectedSlip.length===0){ document.getElementById('mechiList').innerHTML = "Bado hujachambua"; return; }
-  let total = selectedSlip.reduce((a,x)=>a*parseFloat(x.odd),1).toFixed(2);
-  document.getElementById('mechiList').innerHTML = selectedSlip.map((m,i)=>`<div style="background:#0f172a;padding:10px;border-radius:10px;margin:6px 0">${i+1}. <b>${m.timu}</b><br>👉 ${m.pred} - Odd ${m.odd} <button onclick="toaMechi(${i})" style="width:auto;background:#ef4444;color:#fff;padding:5px 10px">X</button></div>`).join('') + `<b style="color:#facc15">Total Odd: ${total} | Mechi: ${selectedSlip.length}</b>`;
-}
-function toaMechi(i){ selectedSlip.splice(i,1); renderSlip(); }
-
-async function tengenezaCode(){
-  if(!selectedUserObj){ alert("Chagua User kwanza!"); return; }
-  if(selectedSlip.length===0){ alert("Bonyeza OMBA NA CHAMBUA AUTOMATIC kwanza"); return; }
-  let totalOdd = selectedSlip.reduce((a,m)=>a*parseFloat(m.odd),1).toFixed(2);
-  let dateText = document.getElementById('chDateKuanzia').value + " hadi " + (document.getElementById('chDateMwisho').value || document.getElementById('chDateKuanzia').value);
-  let res = await fetch(BACKEND + '/api/tengeneza-mkeka',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user:selectedUserObj.user, option:document.getElementById('chOption').value, sport:document.getElementById('chSport').value, dateText, matches:selectedSlip})});
-  let data = await res.json();
-  document.getElementById('codeResult').innerHTML = `<div class="codeBox">🎫 CODE: ${data.code}<br><span style="font-size:14px">Kwa: ${selectedUserObj.user} | Total Odd: ${totalOdd} | Mechi: ${selectedSlip.length}</span><br><button onclick="tumaWhatsApp('${selectedUserObj.user}','${data.code}','${totalOdd}')" style="background:#25D366;color:#fff">📱 TUMA KWA WHATSAPP KWA ${selectedUserObj.user.toUpperCase()}</button></div>`;
-  selectedSlip=[]; renderSlip(); loadMikeka();
-}
-function tumaWhatsApp(user, code, odd){
-  let msg = `Habari ${user}, Mkeka wako wa MKAMALIA umetayarishwa! 🎫 Code yako ni: ${code}. Ingia kwenye App na uweke hii Code uone mkeka wako. Total Odd: ${odd}. Bahati njema! 💰`;
-  window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
-}
-async function loadMikeka(){
-  let res = await fetch(BACKEND + '/api/mikeka-yote'); let all = await res.json();
-  document.getElementById('mikekaList').innerHTML = Object.values(all).map(m=>`<div class="card">🎫 <b>${m.code}</b> - ${m.user} - ${m.option} - ${m.sport}<br>Mechi: ${m.matches.length} | ${m.dateText}</div>`).join('') || 'Bado hujatengeneza';
-}
-setInterval(()=>{ if(document.getElementById('adminPage').style.display==='block'){ loadMaombi(); } }, 5000);
-</script>
-</body></html>
+const BACKEND="https://mkamalia-bet.onrender.com";const ADMIN_PASS="mkamalia123";let allMaombi=[];let selectedSlip=[];let selectedUserObj=null;let njiaKutuma="notif";
+if(localStorage.getItem('mkamalia_admin')==='yes'){showAdmin()}
+function ingia(){if(document.getElementById('pass').value===ADMIN_PASS){localStorage.setItem('mkamalia_admin','yes');showAdmin()}else document.getElementById('err').innerText="Password si sahihi"}
+function showAdmin(){document.getElementById('login').style.display='none';document.getElementById('adminPage').style.display='block';loadMaombi();loadMikeka()}
+function logoutAdmin(){localStorage.removeItem('mkamalia_admin');location.reload()}
+function chaguaNjia(n){njiaKutuma=n;document.getElementById('choiceNotif').classList.toggle('active',n==='notif');document.getElementById('choiceWA').classList.toggle('active',n==='wa')}
+async function loadMaombi(){let res=await fetch(BACKEND+'/api/maombi');allMaombi=await res.json();let sel=document.getElementById('userSelect');let cur=sel.value;sel.innerHTML='<option value="">-- Chagua User --</option>'+allMaombi.map((r,i)=>`<option value="${i}">${r.user} - ${r.option} - ${r.sport} - ${r.date}</option>`).join('');if(cur)sel.value=cur}
+function chaguaUserKutokaList(){let idx=document.getElementById('userSelect').value;if(idx===""){selectedUserObj=null;return}selectedUserObj=allMaombi[parseInt(idx)];document.getElementById('chOption').value=selectedUserObj.option;document.getElementById('chSport').value=selectedUserObj.sport;if(selectedUserObj.dateKuanzia)document.getElementById('chDateKuanzia').value=selectedUserObj.dateKuanzia;if(selectedUserObj.dateMwisho)document.getElementById('chDateMwisho').value=selectedUserObj.dateMwisho;document.getElementById('userInfo').innerText=`✅ Umemchagua: ${selectedUserObj.user} | ${selectedUserObj.option} | ${selectedUserObj.date}`}
+function mechiZaAkiba(sport){if(sport==='basketball'){return[{timu:"LA Lakers vs Boston Celtics",league:"NBA"},{timu:"Chicago Bulls vs Miami Heat",league:"NBA"},{timu:"Golden State vs Phoenix Suns",league:"NBA"},{timu:"Dallas vs Denver Nuggets",league:"NBA"},{timu:"New York Knicks vs Brooklyn Nets",league:"NBA"},{timu:"Milwaukee Bucks vs Philadelphia 76ers",league:"NBA"}]}return[{timu:"Chelsea vs Brentford",league:"Premier League"},{timu:"Arsenal vs Crystal Palace",league:"Premier League"},{timu:"Man City vs Fulham",league:"Premier League"},{timu:"Real Madrid vs Getafe",league:"La Liga"},{timu:"Barcelona vs Alaves",league:"La Liga"},{timu:"Bayern Munich vs Augsburg",league:"Bundesliga"},{timu:"Inter vs Lecce",league:"Serie A"},{timu:"PSG vs Nantes",league:"Ligue 1"},{timu:"Ajax vs Utrecht",league:"Eredivisie"},{timu:"Porto vs Boavista",league:"Primeira Liga"}]}
+async function ombaNaChambuaAuto(){if(!selectedUserObj){alert("Chagua User kwanza!");return}let idadi=parseInt(document.getElementById('idadiMechi').value)||3;let sport=document.getElementById('chSport').value;let option=document.getElementById('chOption').value;let kuanzia=document.getElementById('chDateKuanzia').value;document.getElementById('apiMechi').innerHTML="⏳ Inaomba na kuchambua...";let apiMatches=[];try{let res=await fetch(BACKEND+'/api/admin-mechi?date='+kuanzia+'&sport='+sport);let data=await res.json();if(data.success&&data.matches&&data.matches.length>0){apiMatches=data.matches.map(m=>({timu:m.teams.home.name+" vs "+m.teams.away.name,league:m.league?m.league.name:"League"}))}}catch(e){}let note="";if(apiMatches.length===0){apiMatches=mechiZaAkiba(sport);note=`<p style="color:#facc15;font-size:13px">⚠️ API imerudisha 0, App imetumia mechi za akiba ili kazi iendelee.</p>`}else{note=`<p style="color:#22c55e">✅ API imerudisha Mechi ${apiMatches.length}</p>`}
+let analyzed=apiMatches.map(m=>{let base=88,sababu=[];let lt=m.timu.toLowerCase(),ll=m.league.toLowerCase();if(lt.includes("real")&&lt.includes("barc")){base-=22;sababu.push("El Clasico - hatari")}if(lt.includes("man")&&lt.includes("liver")){base-=18;sababu.push("Mechi kubwa")}if(lt.includes("chelsea")&&lt.includes("arsenal")){base-=15;sababu.push("Derby")}if(ll.includes("champions")){base-=10;sababu.push("Champions League")}if(option==="PLAYER SHOT ON TARGET"){base-=8;sababu.push("Inategemea mchezaji mmoja")}if(option==="ALL OPTION"){base-=6;sababu.push("Inachanganya vigezo")}if(sport==='basketball'&&(option.includes("NO RED")||option.includes("NO PENALTY"))){base=95;sababu=["Basketball haina Red Card - Salama sana"]}let hash=0;for(let i=0;i<m.timu.length;i++)hash+=m.timu.charCodeAt(i);base+=(hash%7)-3;if(base>97)base=97;if(base<55)base=55;let odd=base>=80?(1.55+(100-base)/100).toFixed(2):(2.10).toFixed(2);return{...m,pct:base,salama:base>=80,sababu:sababu.join(", ")||"Mechi ya kawaida, nidhamu nzuri",odd}});
+let salamaList=analyzed.filter(a=>a.salama).sort((a,b)=>b.pct-a.pct).slice(0,idadi);let hatariList=analyzed.filter(a=>!a.salama).slice(0,3);selectedSlip=salamaList.map(m=>({timu:m.timu,pred:option,odd:m.odd}));let html=note+`<b>🎯 Umeomba Mechi ${idadi}, App imekuchagulia ${salamaList.length} Salama (80%+)</b>`;html+=salamaList.map(m=>`<div class="card" style="border:2px solid #22c55e"><b>🟢 ${m.timu}</b><br>${m.league} | ${option}<br><b style="color:#22c55e">Uwezekano: ${m.pct}% - SALAMA ✅</b><div class="bar"><div class="fill" style="width:${m.pct}%;background:#22c55e"></div></div><span style="font-size:12px">${m.sababu} | Odd: ${m.odd}</span></div>`).join('');if(hatariList.length>0){html+=`<b style="color:#ef4444">🔴 Zilizokataliwa (chini ya 80%):</b>`;html+=hatariList.map(m=>`<div class="card" style="border:2px solid #ef4444;opacity:0.7"><b>${m.timu}</b><br><b style="color:#ef4444">${m.pct}% - HATARI ❌</b> - ${m.sababu}</div>`).join('')}document.getElementById('apiMechi').innerHTML=html;renderSlip()}
+function renderSlip(){if(selectedSlip.length===0){document.getElementById('mechiList').innerHTML="Bado hujachambua";return}let total=selectedSlip.reduce((a,x)=>a*parseFloat(x.odd),1).toFixed(2);document.getElementById('mechiList').innerHTML=selectedSlip.map((m,i)=>`<div style="background:#0f172a;padding:10px;border-radius:10px;margin:6px 0">${i+1}. <b>${m.timu}</b><br>👉 ${m.pred} - Odd ${m.odd} <button onclick="toaMechi(${i})" style="width:auto;background:#ef4444;color:#fff;padding:5px 10px">X</button></div>`).join('')+`<b style="color:#facc15">Total Odd: ${total} | Mechi: ${selectedSlip.length}</b>`}
+function toaMechi(i){selectedSlip.splice(i,1);renderSlip()}
+async function tengenezaCode(){if(!selectedUserObj){alert("Chagua User kwanza!");return}if(selectedSlip.length===0){alert("Bonyeza OMBA NA CHAMBUA AUTOMATIC kwanza");return}let totalOdd=selectedSlip.reduce((a,m)=>a*parseFloat(m.odd),1).toFixed(2);let dateText=document.getElementById('chDateKuanzia').value+" hadi "+(document.getElementById('chDateMwisho').value||document.getElementById('chDateKuanzia').value);let res=await fetch(BACKEND+'/api/tengeneza-mkeka',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user:selectedUserObj.user,option:document.getElementById('chOption').value,sport:document.getElementById('chSport').value,dateText,matches:selectedSlip})});let data=await res.json();let btn="";if(njiaKutuma==='wa'){btn=`<button onclick="tumaWhatsApp('${selectedUserObj.user}','${data.code}','${totalOdd}')" style="background:#25D366;color:#fff">📱 TUMA KWA WHATSAPP KWA ${selectedUserObj.user.toUpperCase()}</button>`}else{btn=`<button onclick="alert('✅ Imetumwa kwa Notification! User ${selectedUserObj.user} ataiona akiingia kwenye App.')" style="background:#22c55e;color:#fff">✅ IMETUMWA KWA NOTIFICATION - ${selectedUserObj.user.toUpperCase()} ATAIONA AKIINGIA</button>`}document.getElementById('codeResult').innerHTML=`<div class="codeBox">🎫 CODE: ${data.code}<br><span style="font-size:14px">Kwa: ${selectedUserObj.user} | Total Odd: ${totalOdd} | Mechi: ${selectedSlip.length}</span><br>${btn}</div>`;selectedSlip=[];renderSlip();loadMikeka()}
+function tumaWhatsApp(user,code,odd){let msg=`Habari ${user}, Mkeka wako wa MKAMALIA umetayarishwa! 🎫 Code yako ni: ${code}. Ingia kwenye App na uweke hii Code uone mkeka wako. Total Odd: ${odd}. Bahati njema! 💰`;window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank")}
+async function loadMikeka(){let res=await fetch(BACKEND+'/api/mikeka-yote');let all=await res.json();document.getElementById('mikekaList').innerHTML=Object.values(all).map(m=>`<div class="card">🎫 <b>${m.code}</b> - ${m.user} - ${m.option} - ${m.sport}<br>Mechi: ${m.matches.length} | ${m.dateText}</div>`).join('')||'Bado hujatengeneza'}
+setInterval(()=>{if(document.getElementById('adminPage').style.display==='block'){loadMaombi()}},5000);
+</script></body></html>
