@@ -1,21 +1,31 @@
 <!DOCTYPE html>
-<html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin - Ruhusu Mikeka</title>
-<style>*{box-sizing:border-box;font-family:system-ui}body{background:#0f172a;color:#fff;padding:15px}h1{color:#facc15}.card{background:#1e293b;border-radius:14px;padding:15px;margin-top:12px}.card b{color:#22c55e}button{padding:10px 14px;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-top:10px;margin-right:8px}.ok{background:#22c55e}.no{background:#ef4444;color:#fff}</style></head>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin MKAMALIA</title>
+<style>body{background:#0f172a;color:#fff;font-family:system-ui;padding:15px}h1{color:#facc15}.card{background:#1e293b;padding:15px;border-radius:14px;margin-top:12px}button{padding:12px;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-top:10px}.ok{background:#22c55e}.cal{padding:12px;width:100%;border-radius:10px;background:#0f172a;color:#fff;border:1px solid #facc15}</style></head>
 <body>
-<h1>👑 ADMIN - MIKELA INAYOSUBIRI</h1>
-<p>Ukiruhusu, mkeka uliochambuliwa utamjia User mara moja.</p>
-<div id="list"></div>
+<h1>👑 ADMIN - MKAMALIA</h1>
+<p>Chagua tarehe, mfumo utaomba mechi zenyewe:</p>
+<input type="date" id="datePick" class="cal">
+<button class="ok" onclick="loadMechi()" style="width:100%">📥 OMBA MECHI KUTOKA API-FOOTBALL</button>
+<div id="mechi"></div>
+<h2 style="margin-top:20px">📩 Maombi ya User</h2>
+<div id="maombi"></div>
 <script>
-function render(){
-  let reqs = JSON.parse(localStorage.getItem('mkamalia_requests')||'[]');
-  if(reqs.length===0){ document.getElementById('list').innerHTML="<p>Hakuna ombi bado</p>"; return; }
-  document.getElementById('list').innerHTML = reqs.map(r=>`<div class="card">
-  <b>User:</b> ${r.user}<br><b>Option:</b> ${r.option}<br><b>Tarehe aliyochagua:</b> ${r.date}<br><b>Status:</b> ${r.status}
-  <br>${r.status==='pending' ? `<button class="ok" onclick="approve(${r.id})">✅ RUHUSU MKEKA</button><button class="no" onclick="reject(${r.id})">❌ KATAA</button>` : `<span style="color:#22c55e">✔ Imesharusiwa</span>`}
-  </div>`).join('');
+const BACKEND = "https://mkamalia-bet.onrender.com";
+document.getElementById('datePick').value = new Date().toISOString().split('T')[0];
+async function loadMechi(){
+  let date = document.getElementById('datePick').value;
+  document.getElementById('mechi').innerHTML = "⏳ Inaomba mechi za " + date + "...";
+  let res = await fetch(BACKEND + '/api/admin-mechi?date=' + date);
+  let data = await res.json();
+  if(!data.success){ document.getElementById('mechi').innerHTML = "Kuna tatizo, angalia KEY kwenye Render"; return; }
+  document.getElementById('mechi').innerHTML = `<b>✅ Mechi ${data.count} zimeingia - Tarehe ${date}</b>` + data.matches.slice(0,20).map(m=>`<div class="card">${m.teams.home.name} vs ${m.teams.away.name} - ${m.league.name}</div>`).join('');
 }
-function approve(id){ let reqs=JSON.parse(localStorage.getItem('mkamalia_requests')||'[]'); let r=reqs.find(x=>x.id===id); r.status='approved'; localStorage.setItem('mkamalia_requests',JSON.stringify(reqs)); render(); alert('Umeruhusu mkeka wa '+r.user); }
-function reject(id){ let reqs=JSON.parse(localStorage.getItem('mkamalia_requests')||'[]'); reqs=reqs.filter(x=>x.id!==id); localStorage.setItem('mkamalia_requests',JSON.stringify(reqs)); render(); }
-render(); setInterval(render,3000);
+async function loadMaombi(){
+  let res = await fetch(BACKEND + '/api/maombi');
+  let reqs = await res.json();
+  document.getElementById('maombi').innerHTML = reqs.map(r=>`<div class="card">User: <b>${r.user}</b><br>Option: ${r.option}<br>Tarehe: ${r.date}<br>Status: ${r.status}<br>${r.status==='pending'?`<button class="ok" onclick="ruhusu(${r.id})">✅ RUHUSU MKEKA</button>`: '✔ Imeruhusiwa'}</div>`).join('') || 'Hakuna ombi';
+}
+async function ruhusu(id){ await fetch(BACKEND + '/api/ruhusu',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})}); loadMaombi(); alert('Umeruhusu!'); }
+setInterval(loadMaombi, 4000); loadMaombi();
 </script>
 </body></html>
