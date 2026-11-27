@@ -4,42 +4,47 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// HAPA NDIPO KEY YAKO INAKAA - SIO KWENYE APP YA USER
 const API_KEY = process.env.API_KEY;
+let maombi = [];
+let idCounter = 1;
 
-let adminMatches = []; // Mechi zilizopo kwa Admin
-let requests = []; // Maombi ya user
+app.get('/', (req, res) => {
+  res.send('MKAMALIA Backend Iko Sawa');
+});
 
-// 1. ADMIN AKIINGIA - Mfumo unaomba mechi zenyewe
+// ADMIN - OMBA MECHI KUTOKA API-FOOTBALL
 app.get('/api/admin-mechi', async (req, res) => {
-  let date = req.query.date || new Date().toISOString().split('T')[0];
+  const date = req.query.date || new Date().toISOString().split('T')[0];
   try {
-    let r = await fetch('https://v3.football.api-sports.io/fixtures?date=' + date, {
+    const response = await fetch(`https://v3.football.api-sports.io/fixtures?date=${date}`, {
       headers: { 'x-apisports-key': API_KEY }
     });
-    let data = await r.json();
-    adminMatches = data.response || [];
-    res.json({ success: true, count: adminMatches.length, matches: adminMatches });
-  } catch(e){ res.json({ success: false, error: e.message }); }
+    const data = await response.json();
+    res.json({ success: true, count: data.results, matches: data.response });
+  } catch (e) {
+    res.json({ success: false, error: e.message });
+  }
 });
 
-// 2. USER ANAOMBA MKEKA
+// USER - OMBA MKEKA
 app.post('/api/omba', (req, res) => {
-  let { user, option, date } = req.body;
-  let id = Date.now();
-  requests.push({ id, user, option, date, status: 'pending' });
-  res.json({ success: true, id });
-});
-
-// 3. ADMIN ANAONA MAOMBI
-app.get('/api/maombi', (req, res) => res.json(requests));
-
-// 4. ADMIN ANARUHUSU
-app.post('/api/ruhusu', (req, res) => {
-  let r = requests.find(x => x.id == req.body.id);
-  if(r) r.status = 'approved';
+  const { user, option, date } = req.body;
+  maombi.push({ id: idCounter++, user, option, date, status: 'pending' });
   res.json({ success: true });
 });
 
-app.get('/', (req,res)=>res.send('MKAMALIA Backend Iko Sawa'));
-app.listen(3000, ()=>console.log('Backend ready'));
+// ADMIN - ONA MAOMBI
+app.get('/api/maombi', (req, res) => {
+  res.json(maombi);
+});
+
+// ADMIN - RUHUSU MKEKA
+app.post('/api/ruhusu', (req, res) => {
+  const { id } = req.body;
+  let m = maombi.find(x => x.id == id);
+  if (m) m.status = 'approved';
+  res.json({ success: true });
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log('Backend ready kwenye port ' + PORT));
