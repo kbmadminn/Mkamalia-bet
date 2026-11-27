@@ -2,61 +2,175 @@
 <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>MKAMALIA BET</title>
 <style>
 body{margin:0;font-family:system-ui;color:#fff;text-align:center;min-height:100vh;padding:15px;background:linear-gradient(rgba(0,0,0,0.78),rgba(0,0,0,0.88)),url('money.jpg.jpg');background-size:cover;background-position:center;background-attachment:fixed}
-h1{color:#facc15;text-shadow:0 2px 10px #000}.card{background:rgba(30,41,59,0.95);padding:15px;border-radius:14px;margin:10px 0;border:1px solid #facc15;text-align:left}
-.opt{padding:16px;border-radius:14px;margin:10px 0;cursor:pointer;border:2px solid #334155;background:#1e293b;text-align:left}
+h1{color:#facc15}.card{background:rgba(30,41,59,0.95);padding:15px;border-radius:14px;margin:10px 0;border:1px solid #facc15;text-align:left}
+.opt{padding:14px;border-radius:14px;margin:10px 0;cursor:pointer;border:2px solid #334155;background:#1e293b;text-align:left}
 .opt.active{border-color:#facc15;background:#422006;box-shadow:0 0 15px #facc15}
 .opt b{font-size:16px}.opt span{color:#cbd5e1;font-size:13px}
 button{padding:14px;width:100%;border:none;border-radius:10px;font-weight:800;background:#facc15;margin-top:10px;cursor:pointer;font-size:16px}
-input{padding:12px;width:95%;border-radius:10px;border:none;margin:5px 0}
+.btn2{background:#1e293b;color:#fff;border:1px solid #facc15}.btnRed{background:#ef4444;color:#fff}
+input{padding:12px;width:95%;border-radius:10px;border:none;margin:6px 0}
 .cal{padding:14px;width:95%;border-radius:10px;border:2px solid #facc15;background:#0f172a;color:#fff;font-size:16px}
 .step{background:#facc15;color:#000;display:inline-block;padding:5px 12px;border-radius:20px;font-weight:800;font-size:13px}
+.dateBtn{padding:12px 8px;border-radius:10px;border:2px solid #334155;background:#1e293b;color:#fff;cursor:pointer;font-weight:700;font-size:13px;flex:1}
+.dateBtn.active{background:#facc15;color:#000;border-color:#facc15;box-shadow:0 0 12px #facc15}
+.topbar{display:flex;justify-content:space-between;align-items:center}
+.link{color:#facc15;cursor:pointer;text-decoration:underline;font-size:14px}
+.hidden{display:none}
 </style></head>
 <body>
+<!-- LOGIN / REGISTER -->
+<div id="authPage">
 <h1>💰 MKAMALIA BET 💰</h1>
-<p>Chagua Mchezo, Analysis na Tarehe</p>
-<input id="jina" placeholder="✍️ Jina lako">
+<div class="card" style="text-align:center">
+<h2 id="authTitle">🔐 INGIA</h2>
+<input id="authJina" placeholder="✍️ Jina lako (kwa kujisajili tu)">
+<input id="authSimu" placeholder="📱 Namba ya simu - mfano 0712345678">
+<input type="password" id="authPass" placeholder="🔒 Password">
+<p id="authErr" style="color:#f87171"></p>
+<button onclick="fanyaAuth()" id="authBtn">INGIA</button>
+<p><span class="link" onclick="badiliAuth()">Huna account? Jisajili hapa</span></p>
+<p><span class="link" onclick="sahau()">😢 Umesahau Password? Bonyeza hapa</span></p>
+</div>
+</div>
+
+<!-- FORGOT PASSWORD -->
+<div id="forgotPage" class="hidden">
+<h1>🔑 RUDISHA PASSWORD</h1>
+<div class="card" style="text-align:center">
+<p>Weka namba uliyojisajilia na password mpya</p>
+<input id="forgotSimu" placeholder="📱 Namba ya simu uliyojisajilia">
+<input type="password" id="forgotPass" placeholder="🔒 Password mpya">
+<p id="forgotErr" style="color:#f87171"></p>
+<button onclick="rudishaPass()">✅ BADILISHA PASSWORD</button>
+<button class="btn2" onclick="rudiLogin()">⬅ RUDI LOGIN</button>
+</div>
+</div>
+
+<!-- MAIN PAGE -->
+<div id="mainPage" class="hidden">
+<div class="topbar"><span>👋 <b id="showUser"></b></span><button onclick="logout()" style="width:auto;padding:8px 14px" class="btnRed">🚪 LOG OUT</button></div>
+<h1>💰 MKAMALIA BET 💰</h1>
 <p><span class="step">HATUA 1</span> <b>Chagua Mchezo</b></p>
-<div class="opt active" onclick="chaguaMchezo('football',this)"><b>⚽ FOOTBALL - Mpira wa Miguu</b><br><span>Mechi zote za dunia</span></div>
+<div class="opt active" onclick="chaguaMchezo('football',this)"><b>⚽ FOOTBALL</b><br><span>Mechi zote za dunia</span></div>
 <div class="opt" onclick="chaguaMchezo('basketball',this)"><b>🏀 BASKETBALL</b><br><span>NBA na ligi zingine</span></div>
-<p><span class="step">HATUA 2</span> <b>Chagua Analysis Moja</b></p>
+<p><span class="step">HATUA 2</span> <b>Chagua Analysis</b></p>
 <div class="opt" onclick="chagua('NO RED CARD',this)"><b>🟥 NO RED CARD ANALYSIS</b><br><span>Mechi hazitakuwa na Red Card</span></div>
 <div class="opt" onclick="chagua('NO PENALTY',this)"><b>🚫 NO PENALTY ANALYSIS</b><br><span>Mechi hazitakuwa na Penalty</span></div>
 <div class="opt" onclick="chagua('PLAYER SHOT ON TARGET',this)"><b>🎯 PLAYER SHOT ON TARGET</b><br><span>Mchezaji atapiga Shot On Target</span></div>
 <div class="opt" onclick="chagua('ALL OPTION',this)"><b>🔥 ALL OPTION</b><br><span>Changanya zote</span></div>
-<p><span class="step">HATUA 3</span> <b>Mechi za lini?</b></p>
-<div class="card"><p style="margin:0">📅 Chagua tarehe (Leo hadi siku 3 mbele):</p><input type="date" id="tarehe" class="cal"><p id="tareheMsg" style="color:#facc15;font-size:13px"></p></div>
+<p><span class="step">HATUA 3</span> <b>Mechi za lini? Chagua tarehe</b></p>
+<div class="card">
+<div style="display:flex;gap:8px" id="dateBtns"></div>
+<input type="date" id="tarehe" class="cal" style="margin-top:10px">
+<p id="tareheMsg" style="color:#facc15;font-size:13px"></p>
+</div>
 <button onclick="omba()">📩 OMBA MKEKA UCHAMBULIWE</button>
 <div id="msg"></div>
+</div>
+
 <script>
 const BACKEND = "https://mkamalia-bet.onrender.com";
+let mode = "login";
 let selectedOption = "";
 let selectedSport = "football";
+let selectedDate = "";
+
+// --- ANGALIA KAMA AMESHAINGIA ---
+let savedUser = localStorage.getItem('mkamalia_user');
+if(savedUser){ showMain(JSON.parse(savedUser).jina); }
+
+function badiliAuth(){
+  if(mode==="login"){ mode="register"; document.getElementById('authTitle').innerText="📝 JISAJILI"; document.getElementById('authBtn').innerText="JISAJILI"; document.getElementById('authJina').style.display='block'; }
+  else { mode="login"; document.getElementById('authTitle').innerText="🔐 INGIA"; document.getElementById('authBtn').innerText="INGIA"; document.getElementById('authJina').style.display='none'; }
+}
+document.getElementById('authJina').style.display='none';
+
+function getUsers(){ return JSON.parse(localStorage.getItem('mkamalia_users')||'[]'); }
+function saveUsers(u){ localStorage.setItem('mkamalia_users', JSON.stringify(u)); }
+
+function fanyaAuth(){
+  let jina = document.getElementById('authJina').value.trim();
+  let simu = document.getElementById('authSimu').value.trim();
+  let pass = document.getElementById('authPass').value.trim();
+  let err = document.getElementById('authErr');
+  if(!simu || !pass){ err.innerText="Jaza simu na password"; return; }
+  let users = getUsers();
+  if(mode==="register"){
+    if(!jina){ err.innerText="Weka jina lako"; return; }
+    if(users.find(u=>u.simu===simu)){ err.innerText="Namba hii ishatumika, ingia"; return; }
+    users.push({jina, simu, pass}); saveUsers(users);
+    localStorage.setItem('mkamalia_user', JSON.stringify({jina, simu}));
+    showMain(jina);
+  } else {
+    let found = users.find(u=>u.simu===simu && u.pass===pass);
+    if(!found){ err.innerText="❌ Simu au Password si sahihi!"; return; }
+    localStorage.setItem('mkamalia_user', JSON.stringify({jina:found.jina, simu}));
+    showMain(found.jina);
+  }
+}
+function sahau(){ document.getElementById('authPage').classList.add('hidden'); document.getElementById('forgotPage').classList.remove('hidden'); }
+function rudiLogin(){ document.getElementById('forgotPage').classList.add('hidden'); document.getElementById('authPage').classList.remove('hidden'); }
+function rudishaPass(){
+  let simu = document.getElementById('forgotSimu').value.trim();
+  let npass = document.getElementById('forgotPass').value.trim();
+  let err = document.getElementById('forgotErr');
+  let users = getUsers();
+  let idx = users.findIndex(u=>u.simu===simu);
+  if(idx===-1){ err.innerText="❌ Namba hii haijajisajiliwa!"; return; }
+  if(!npass){ err.innerText="Weka password mpya"; return; }
+  users[idx].pass = npass; saveUsers(users);
+  alert("✅ Password imebadilishwa! Ingia sasa.");
+  rudiLogin();
+}
+function logout(){ localStorage.removeItem('mkamalia_user'); location.reload(); }
+
+function showMain(jina){
+  document.getElementById('authPage').classList.add('hidden');
+  document.getElementById('forgotPage').classList.add('hidden');
+  document.getElementById('mainPage').classList.remove('hidden');
+  document.getElementById('showUser').innerText = jina;
+  buildDateBtns();
+}
+
+// --- TAREHE HIGHLIGHT - INAFANYA KAZI SASA ---
 let today = new Date();
-let maxDate = new Date(); maxDate.setDate(today.getDate()+3);
 let dateInput = document.getElementById('tarehe');
 dateInput.min = today.toISOString().split('T')[0];
-dateInput.max = maxDate.toISOString().split('T')[0];
-dateInput.value = today.toISOString().split('T')[0];
-function updateMsg(){ document.getElementById('tareheMsg').innerText = "✅ Umechagua: " + dateInput.value + " (Hadi " + maxDate.toISOString().split('T')[0] + ")"; }
-updateMsg(); dateInput.addEventListener('change', updateMsg);
-function chaguaMchezo(sport, el){
-  selectedSport = sport;
-  document.querySelectorAll('.opt').forEach(o=>{ if(o.innerText.includes('FOOTBALL')||o.innerText.includes('BASKETBALL')) o.classList.remove('active'); });
-  el.classList.add('active');
+let maxD = new Date(); maxD.setDate(today.getDate()+3);
+dateInput.max = maxD.toISOString().split('T')[0];
+
+function fmt(d){ return d.toISOString().split('T')[0]; }
+function buildDateBtns(){
+  let labels = ["LEO","KESHO","KESHO KUTWA","SIKU 3"];
+  let html = "";
+  for(let i=0;i<4;i++){
+    let d = new Date(); d.setDate(today.getDate()+i);
+    html += `<div class="dateBtn ${i===0?'active':''}" onclick="chaguaTarehe('${fmt(d)}',this)">📅 ${labels[i]}<br>${fmt(d)}</div>`;
+  }
+  document.getElementById('dateBtns').innerHTML = html;
+  selectedDate = fmt(today);
+  dateInput.value = selectedDate;
+  updateMsg();
 }
-function chagua(opt, el){
-  selectedOption = opt;
-  document.querySelectorAll('.opt').forEach(o=>{ if(o.innerText.includes('NO RED')||o.innerText.includes('NO PENALTY')||o.innerText.includes('SHOT')||o.innerText.includes('ALL OPTION')) o.classList.remove('active'); });
+function chaguaTarehe(date, el){
+  selectedDate = date;
+  document.querySelectorAll('.dateBtn').forEach(b=>b.classList.remove('active'));
   el.classList.add('active');
+  dateInput.value = date;
+  updateMsg();
 }
+function updateMsg(){ document.getElementById('tareheMsg').innerText = "✅ Umechagua: " + selectedDate + " - Imewaka njano"; }
+dateInput.addEventListener('change', ()=>{ selectedDate = dateInput.value; document.querySelectorAll('.dateBtn').forEach(b=>b.classList.remove('active')); updateMsg(); });
+
+function chaguaMchezo(sport, el){ selectedSport = sport; document.querySelectorAll('.opt').forEach(o=>{ if(o.innerText.includes('FOOTBALL')||o.innerText.includes('BASKETBALL')) o.classList.remove('active'); }); el.classList.add('active'); }
+function chagua(opt, el){ selectedOption = opt; document.querySelectorAll('.opt').forEach(o=>{ if(o.innerText.includes('NO RED')||o.innerText.includes('NO PENALTY')||o.innerText.includes('SHOT')||o.innerText.includes('ALL OPTION')) o.classList.remove('active'); }); el.classList.add('active'); }
+
 async function omba(){
-  let user = document.getElementById('jina').value.trim();
-  let date = dateInput.value;
-  if(!user){ alert('Weka jina lako kwanza'); return; }
+  let user = document.getElementById('showUser').innerText;
   if(!selectedOption){ alert('Chagua Analysis moja kwanza!'); return; }
   document.getElementById('msg').innerHTML = "<div class='card'>⏳ Inatuma ombi...</div>";
-  await fetch(BACKEND + '/api/omba',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user, option: selectedOption, date, sport: selectedSport})});
-  document.getElementById('msg').innerHTML = `<div class='card' style="text-align:center"><b>✅ Ombi limetumwa!</b><br><br>Mchezo: <b>${selectedSport}</b><br>Analysis: <b style="color:#facc15">${selectedOption}</b><br>Tarehe: <b>${date}</b><br><br>⏳ Subiri Admin akuruhusu.</div>`;
+  await fetch(BACKEND + '/api/omba',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user, option:selectedOption, date:selectedDate, sport:selectedSport})});
+  document.getElementById('msg').innerHTML = `<div class='card' style="text-align:center"><b>✅ Ombi limetumwa!</b><br>Mchezo: <b>${selectedSport}</b><br>Analysis: <b style="color:#facc15">${selectedOption}</b><br>Tarehe: <b>${selectedDate}</b><br>⏳ Subiri Admin akuruhusu.</div>`;
 }
 </script>
 </body></html>
