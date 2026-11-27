@@ -3,98 +3,102 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MKAMALIA - Nyumbani</title>
+<title>MKAMALIA - AI Analyzer</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui,Arial;margin:0;padding:0}
-body{background:#0f172a;color:#fff;min-height:100vh;padding-bottom:90px}
-.top{background:#020617;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;border-bottom:2px solid #facc15}
-.logo{font-size:22px;font-weight:900;color:#facc15;letter-spacing:1px}
-.logo span{color:#22c55e}
-.user-box{display:flex;align-items:center;gap:8px}
-.user{font-size:13px;font-weight:700;background:#1e293b;padding:7px 10px;border-radius:20px}
-.logout{background:#ef4444;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:800;cursor:pointer;font-size:13px}
-.banner{margin:15px;border-radius:18px;overflow:hidden;position:relative;height:150px;background:url('money.jpg.jpg') center/cover}
-.banner::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.85),transparent)}
-.banner-text{position:relative;z-index:2;padding:20px}
-.banner-text h2{font-size:24px;color:#facc15}
-.banner-text p{font-size:13px;color:#e2e8f0;margin-top:5px}
-.balance-card{margin:0 15px;background:linear-gradient(135deg,#facc15,#22c55e);color:#000;border-radius:18px;padding:18px;display:flex;justify-content:space-between;align-items:center}
-.balance-card small{font-weight:700;opacity:.7}
-.balance-card h1{font-size:28px}
-.btn-topup{background:#000;color:#fff;border:none;padding:10px 16px;border-radius:12px;font-weight:900;cursor:pointer}
-.section{padding:18px 15px 5px;display:flex;justify-content:space-between;align-items:center}
-.section h3{font-size:17px}
-.section a{color:#facc15;font-size:12px;text-decoration:none}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 15px}
-.card{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:15px;text-align:center}
-.card .icon{font-size:32px}
-.card h4{margin:8px 0 4px;font-size:15px}
-.card p{font-size:12px;color:#94a3b8}
-.card button{margin-top:10px;width:100%;padding:10px;border:none;border-radius:10px;background:#22c55e;font-weight:900;cursor:pointer}
-.card.hot{border-color:#facc15;background:#292524}
-.wag{margin:15px;background:#1e293b;border-radius:16px;padding:15px;border-left:5px solid #facc15}
-.wag h4{color:#facc15}
-.progress{height:10px;background:#0f172a;border-radius:10px;margin-top:10px;overflow:hidden}
-.bar{height:100%;width:65%;background:#22c55e}
+body{background:#0f172a;color:#fff;padding-bottom:90px}
+.top{background:#020617;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:2px solid #facc15}
+.logo{font-size:20px;font-weight:900;color:#facc15}
+.logout{background:#ef4444;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:800;cursor:pointer}
+.ai-box{margin:15px;background:linear-gradient(135deg,#facc15,#22c55e);color:#000;border-radius:18px;padding:18px}
+.ai-box small{font-weight:800;letter-spacing:1px}
+.ai-box h2{font-size:22px;margin:5px 0}
+.bar{height:10px;background:rgba(0,0,0,.2);border-radius:10px;margin:8px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:#000}
+.match{background:#1e293b;margin:12px 15px;border-radius:16px;padding:15px;border:1px solid #334155}
+.match.best{border:2px solid #facc15;background:#292524}
+.row{display:flex;justify-content:space-between;font-size:13px;margin-top:8px}
+.pill{background:#0f172a;padding:5px 9px;border-radius:20px;font-size:12px}
+button{width:100%;padding:12px;border:none;border-radius:12px;background:#22c55e;font-weight:900;margin-top:12px;cursor:pointer}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#020617;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #334155}
-.bottom div{text-align:center;font-size:11px;color:#94a3b8;cursor:pointer}
+.bottom div{text-align:center;font-size:11px;color:#94a3b8}
 .bottom .active{color:#facc15;font-weight:900}
 </style>
 </head>
 <body>
 
 <div class="top">
-  <div class="logo">👑 MKAMALIA<span> BET</span></div>
-  <div class="user-box">
-    <div class="user" id="userName">👤 Mgeni</div>
-    <button class="logout" onclick="logout()">🚪 LOG OUT</button>
-  </div>
+<div class="logo">👑 MKAMALIA AI</div>
+<div><span id="userName">👤</span> <button class="logout" onclick="logout()">LOG OUT</button></div>
 </div>
 
-<div class="banner"><div class="banner-text">
-  <h2>101,564 TZS 🔥</h2>
-  <p>Bonus ya leo inakusubiri.<br>Cheza ukamalize wagering!</p>
-</div></div>
-
-<div class="balance-card">
-  <div><small>SALIO LAKO</small><h1>101,564 TZS</h1><small>Wagering: 65% imekamilika</small></div>
-  <button class="btn-topup" onclick="alert('Weka namba ya malipo ili ku-top up')">+ TOP UP</button>
+<div class="ai-box">
+<small>🤖 MKAMALIA AI ANALYZER - INACHAMBUA YENYEWE</small>
+<h2 id="bestMatch">Inachambua mechi...</h2>
+<p id="bestDesc" style="font-size:13px"></p>
+<div class="bar"><i id="bestBar" style="width:0%"></i></div>
+<p id="bestPct" style="font-weight:900"></p>
+<button onclick="placeBet()" style="background:#000;color:#fff">WEKA BET KWA HII TICKET - 1 CLICK</button>
 </div>
 
-<div class="section"><h3>🎮 Michezo Maarufu</h3><a href="#">Ona Yote →</a></div>
-<div class="grid">
-  <div class="card hot"><div class="icon">🎰</div><h4>Slots Pesa</h4><p>Shinda hadi 500,000</p><button onclick="alert('Slots inaanza...')">CHEZA SASA</button></div>
-  <div class="card"><div class="icon">⚽</div><h4>Mpira - Bet</h4><p>Odds kubwa leo</p><button onclick="alert('Mpira inaanza...')">WEKA BET</button></div>
-  <div class="card"><div class="icon">🃏</div><h4>Kadi - Poker</h4><p>Meza ya 1,000 TZS</p><button onclick="alert('Poker inaanza...')">CHEZA</button></div>
-  <div class="card"><div class="icon">🎲</div><h4>Dice - Bahati</h4><p>Piga mara 1 ushinde</p><button onclick="alert('Dice inaanza...')">PIGA DICE</button></div>
-</div>
-
-<div class="wag">
-  <h4>🎯 WAGERING YAKO</h4>
-  <p style="font-size:13px;color:#cbd5e1;margin-top:5px">Umebakiza 35% ili utoe pesa yako. Endelea kucheza!</p>
-  <div class="progress"><div class="bar"></div></div>
-  <p style="font-size:12px;margin-top:8px">65% / 100% - Uko karibu sana!</p>
-</div>
+<div id="list"></div>
 
 <div class="bottom">
-  <div class="active">🏠<br>Nyumbani</div>
-  <div onclick="alert('Michezo yote')">🎮<br>Michezo</div>
-  <div onclick="alert('Wallet yako: 101,564 TZS')">💰<br>Wallet</div>
-  <div onclick="logout()">🚪<br>Log Out</div>
+<div class="active">🏠<br>Nyumbani</div>
+<div>🎮<br>Michezo</div>
+<div>💰<br>Wallet</div>
+<div onclick="logout()">🚪<br>Log Out</div>
 </div>
 
 <script>
-let user = localStorage.getItem('mkamalia_user');
-if(!user){ window.location.href='login.html'; }
-else { document.getElementById('userName').innerText = '👤 ' + user; }
+// DATA - Hii ndio App inatumia kuchambua, sio wewe
+// cards = kadi kwa mechi, pens = penalty kwa mechi, sot = player amepiga SOT mara ngapi / 10
+let matches = [
+  {home:"Brest", away:"Paris FC", league:"Ligue 1", time:"Leo 19:45", cards:3.1, pens:0.18, player:"Luca Koleosho", sotHits:7, sotTotal:10},
+  {home:"Venezia", away:"Bologna", league:"Serie A", time:"Leo 19:45", cards:4.2, pens:0.32, player:"Orsolini", sotHits:6, sotTotal:10},
+  {home:"Southampton", away:"Middlesbrough", league:"Championship", time:"Leo 20:00", cards:3.8, pens:0.25, player:"Aidan Morris", sotHits:5, sotTotal:10},
+  {home:"Nottingham Forest", away:"Chelsea", league:"Premier League", time:"Leo 20:00", cards:5.1, pens:0.38, player:"Morgan Rogers", sotHits:7, sotTotal:10},
+  {home:"Preston", away:"Norwich", league:"Championship", time:"Kesho", cards:5.8, pens:0.35, player:"Anthony Musaba", sotHits:8, sotTotal:10}
+];
 
-function logout(){
-  if(confirm('Unataka kutoka kweli kaka?')){
-    localStorage.removeItem('mkamalia_user');
-    localStorage.removeItem('mkamalia_admin');
-    window.location.href='login.html';
-  }
+function analyze(m){
+  // APP INAHESABU YENYEWE - Formula:
+  // Kadi chache = No Red Card kubwa. Penalty chache = No Penalty kubwa.
+  let noRed = Math.max(55, 98 - (m.cards * 8)); // kadi 3.1 = 73%
+  let noPen = Math.max(60, 97 - (m.pens * 70)); // penalty 0.18 = 84%
+  let sot = (m.sotHits / m.sotTotal * 100); // 7/10 = 70%
+  let total = Math.round((noRed + noPen + sot) / 3);
+  return {noRed:Math.round(noRed), noPen:Math.round(noPen), sot:Math.round(sot), total};
 }
+
+let sorted = matches.map(m=>({...m, ...analyze(m)})).sort((a,b)=>b.total-a.total);
+let best = sorted[0];
+
+document.getElementById('bestMatch').innerText = best.home + " vs " + best.away;
+document.getElementById('bestDesc').innerText = "AI imechagua hii: No Red Card " + best.noRed + "% | No Penalty " + best.noPen + "% | " + best.player + " SOT " + best.sot + "%";
+document.getElementById('bestBar').style.width = best.total + "%";
+document.getElementById('bestPct').innerText = "Jumla Possibility: " + best.total + "% - MECHI BORA LEO";
+
+let html = "";
+sorted.forEach((m,i)=>{
+  html += `<div class="match ${i==0?'best':''}">
+  <div style="display:flex;justify-content:space-between"><b>${m.home} vs ${m.away}</b><span class="pill">${m.league} - ${m.time}</span></div>
+  <div class="row"><span>🚫 No Red Card</span><b>${m.noRed}%</b></div>
+  <div class="row"><span>🚫 No Penalty</span><b>${m.noPen}%</b></div>
+  <div class="row"><span>🎯 ${m.player} Over 0.5 SOT</span><b>${m.sot}% (${m.sotHits}/${m.sotTotal})</b></div>
+  <div class="row" style="border-top:1px solid #334155;padding-top:8px"><span>🤖 AI SCORE</span><b style="color:#facc15">${m.total}% ${i==0?'⭐ BORA':''}</b></div>
+  <button onclick="placeBet('${m.home} vs ${m.away}')">WEKA BET - ${m.home} vs ${m.away}</button>
+  </div>`;
+});
+document.getElementById('list').innerHTML = html;
+
+function placeBet(name){
+  let n = name || (best.home + " vs " + best.away);
+  alert("Ticket imewekwa: " + n + "\nNo Red Card + No Penalty + Player SOT\nWagering yako inaendelea!");
+}
+let user = localStorage.getItem('mkamalia_user');
+if(!user){ window.location.href='login.html'; } else { document.getElementById('userName').innerText = '👤 ' + user; }
+function logout(){ localStorage.removeItem('mkamalia_user'); window.location.href='login.html'; }
 </script>
 </body>
 </html>
