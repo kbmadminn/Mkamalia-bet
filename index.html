@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mkamalia Bet - Analyzer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>🎯 Mkamalia Bet</h2>
+  <p class="small">Maliza wagering salama - usibahatisha</p>
+
+  <div class="card">
+    <div class="small">Balance Yako</div>
+    <div class="big green" id="balance">101,564 TZS</div>
+    <div class="small">Wagering iliyobaki: <b class="yellow" id="leftText">10,000 TZS</b></div>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div class="small" id="pct">0% imekamilika</div>
+  </div>
+
+  <div class="card" style="border:2px solid #22c55e">
+    <h3>🤖 Mkamalia Analyzer</h3>
+    <p class="small">Chagua mechi - App inakuchambulia: No Red? No Penalty? SOT?</p>
+    <select id="matchSelect" onchange="analyzeMatch()"></select>
+    <div id="matchResult"></div>
+  </div>
+
+  <div class="card">
+    <h3>⚽ Chagua Mchezaji - Shot on Target</h3>
+    <select id="playerSelect" onchange="analyzePlayer()"></select>
+    <div id="playerResult"></div>
+  </div>
+
+  <div class="card">
+    <h3>💰 Weka Bet Mpya</h3>
+    <input id="match" placeholder="Mechi - mfano: Leeds vs Coventry">
+    <input id="pick" placeholder="Ulichagua nini - mfano: DCL SOT + No Red">
+    <input id="odds" type="number" step="0.01" placeholder="Odds - mfano: 1.17">
+    <input id="stake" type="number" placeholder="Dau - mfano: 4000">
+    <button onclick="addBet()">Ongeza Bet</button>
+  </div>
+
+  <div class="card">
+    <h3>Historia ya Bet</h3>
+    <div id="list"></div>
+    <button onclick="resetAll()" style="background:#ef4444;color:#fff">Anza Upya</button>
+  </div>
+
+<script src="players.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
