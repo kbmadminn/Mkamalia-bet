@@ -5,7 +5,7 @@ app.use(cors());
 app.use(express.json());
 const API_KEY = process.env.API_KEY;
 let maombi = [];
-let mikeka = {}; // Code -> Mkeka
+let mikeka = {};
 let idCounter = 1;
 
 app.get('/', (req,res)=>res.send('MKAMALIA Backend Iko Sawa'));
@@ -34,14 +34,12 @@ app.post('/api/ruhusu', (req,res)=>{
   res.json({success:true});
 });
 
-// TENGENEZA MKEKA NA CODE
 app.post('/api/tengeneza-mkeka', (req,res)=>{
   const {user, option, sport, dateText, matches} = req.body;
   let code = "MK-" + Math.floor(1000 + Math.random()*9000);
   mikeka[code] = {code, user, option, sport, dateText, matches, created: new Date().toISOString()};
   res.json({success:true, code});
 });
-// USER ANAINGIZA CODE
 app.get('/api/mkeka/:code', (req,res)=>{
   let m = mikeka[req.params.code.toUpperCase()];
   if(!m) return res.json({success:false, msg:"Code haipo"});
