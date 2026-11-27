@@ -1,113 +1,21 @@
 <!DOCTYPE html>
-<html lang="sw">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MKAMALIA - Omba Mkeka</title>
-<style>
-*{box-sizing:border-box;font-family:system-ui,Arial;margin:0;padding:0}
-body{background:#0f172a;color:#fff;padding-bottom:90px}
-.top{background:#020617;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #facc15;position:sticky;top:0;z-index:10}
-.logo{font-weight:900;color:#facc15}
-.logout{background:#ef4444;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:800;cursor:pointer}
-.box{margin:15px;background:#1e293b;border-radius:16px;padding:15px;border:1px solid #334155}
-.box h3{color:#facc15}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.opt{background:#0f172a;border:2px solid #334155;border-radius:14px;padding:15px;text-align:center;cursor:pointer}
-.opt.sel{border-color:#22c55e;background:#14532d}
-.opt div{font-size:28px}
-.opt b{font-size:13px}
-input[type=date]{width:100%;padding:13px;border-radius:12px;border:1px solid #facc15;background:#0f172a;color:#fff;margin-top:10px;font-size:16px}
-.cal-note{font-size:12px;color:#94a3b8;margin-top:6px}
-button{width:100%;padding:14px;border:none;border-radius:12px;background:#22c55e;font-weight:900;margin-top:12px;cursor:pointer;font-size:16px}
-.ticket{background:#292524;border:2px solid #facc15;border-radius:16px;padding:15px;margin:15px}
-.ticket h3{color:#22c55e}
-.row{display:flex;justify-content:space-between;font-size:13px;margin-top:8px}
-.pending{background:#422006;border:1px solid #f59e0b;border-radius:12px;padding:12px;margin:15px;font-size:13px;text-align:center}
-</style>
-</head>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>MKAMALIA BET</title>
+<style>body{background:#0f172a;color:#fff;font-family:system-ui;padding:15px;text-align:center}h1{color:#facc15}.card{background:#1e293b;padding:15px;border-radius:14px;margin:10px 0}button{padding:14px;width:100%;border:none;border-radius:10px;font-weight:800;background:#facc15;margin-top:10px;cursor:pointer}input{padding:12px;width:95%;border-radius:10px;border:none;margin:5px 0}</style></head>
 <body>
-<div class="top"><div class="logo">👑 MKAMALIA</div><div><span id="userName"></span> <button class="logout" onclick="logout()">LOG OUT</button></div></div>
-
-<div class="box">
-<h3>1. CHAGUA OPTION 1</h3>
-<div class="grid">
-<div class="opt" onclick="selectOpt('NO RED CARD',this)"><div>🚫</div><b>NO RED CARD<br>ANALYSIS</b></div>
-<div class="opt" onclick="selectOpt('NO PENALTY',this)"><div>🚫</div><b>NO PENALTY<br>ANALYSIS</b></div>
-<div class="opt" onclick="selectOpt('PLAYER SOT',this)"><div>🎯</div><b>PLAYER SHORT<br>ON TARGET</b></div>
-<div class="opt" onclick="selectOpt('ALL OPTION',this)"><div>🔥</div><b>ALL OPTION<br>ZOTE 3</b></div>
-</div>
-<p id="selText" style="margin-top:10px;font-size:13px;color:#22c55e">Umechoagua: Hakuna bado</p>
-</div>
-
-<div class="box">
-<h3>2. CHAGUA TAREHE - CALENDAR</h3>
-<input type="date" id="datePick" onchange="showDate()">
-<p class="cal-note">Chagua Leo, Kesho, au siku 3 mbele. Highlight tarehe unayotaka. Mfano: Leo ni 27 Nov, ukichagua 30 Nov, tutakuletea mechi za 30 Nov.</p>
-<p id="dateText" style="font-size:13px;color:#facc15;margin-top:8px"></p>
-</div>
-
-<button onclick="requestTicket()" style="margin:0 15px;width:calc(100% - 30px)">📩 OMBA MKEKA KWA ADMIN</button>
-
-<div id="myTickets"></div>
-
+<h1>⚽ MKAMALIA BET</h1>
+<p>Chagua mkeka, Admin atakuruhusu</p>
+<input id="jina" placeholder="Jina lako">
+<input id="option" placeholder="Mfano: Chelsea Kushinda">
+<button onclick="omba()">📩 OMBA MKEKA</button>
+<div id="msg"></div>
 <script>
-let chosen = "";
-let chosenDate = "";
-let user = localStorage.getItem('mkamalia_user') || 'Mgeni';
-document.getElementById('userName').innerText = '👤 ' + user;
-// Weka leo kama default
-let today = new Date().toISOString().split('T')[0];
-document.getElementById('datePick').value = today;
-chosenDate = today;
-showDate();
-
-function selectOpt(name, el){
-  chosen = name;
-  document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
-  el.classList.add('sel');
-  document.getElementById('selText').innerText = "Umechagua: " + name;
+const BACKEND = "https://mkamalia-bet.onrender.com";
+async function omba(){
+  let user = document.getElementById('jina').value;
+  let option = document.getElementById('option').value;
+  if(!user || !option){ alert('Jaza jina na option'); return; }
+  await fetch(BACKEND + '/api/omba',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user, option, date: new Date().toISOString().split('T')[0]})});
+  document.getElementById('msg').innerHTML = "<div class='card'>✅ Ombi limetumwa! Subiri Admin akuruhusu.</div>";
 }
-function showDate(){
-  chosenDate = document.getElementById('datePick').value;
-  document.getElementById('dateText').innerText = "Umechagua tarehe: " + chosenDate + " - Mechi za siku hii zitaletwa baada ya Admin kurusu.";
-}
-function requestTicket(){
-  if(!chosen){ alert('Chagua Option 1 kwanza kaka!'); return; }
-  if(!chosenDate){ alert('Chagua tarehe!'); return; }
-  let reqs = JSON.parse(localStorage.getItem('mkamalia_requests')||'[]');
-  let id = Date.now();
-  reqs.push({id, user, option:chosen, date:chosenDate, status:'pending'});
-  localStorage.setItem('mkamalia_requests', JSON.stringify(reqs));
-  alert('Ombi limetumwa! Subiri Admin akurusu mkeka wa ' + chosen + ' wa tarehe ' + chosenDate);
-  render();
-}
-function render(){
-  let reqs = JSON.parse(localStorage.getItem('mkamalia_requests')||'[]').filter(r=>r.user===user);
-  let h = "";
-  reqs.reverse().forEach(r=>{
-    if(r.status==='pending'){
-      h += `<div class="pending">⏳ Ombi lako: <b>${r.option}</b> - Tarehe: ${r.date}<br>Inasubiri Admin arusu...</div>`;
-    } else {
-      // MKeka uliochambuliwa na Admin / AI
-      let analysis = getAnalysis(r.option, r.date);
-      h += `<div class="ticket"><h3>✅ MKEKA WAKO UMERUSIWA - ${r.date}</h3>
-      <p style="font-size:13px;margin-top:5px">Option: ${r.option}</p>
-      ${analysis}
-      <button onclick="alert('Mkeka umewekwa!')">WEKA BET SASA</button></div>`;
-    }
-  });
-  document.getElementById('myTickets').innerHTML = h || `<p style="text-align:center;color:#94a3b8;margin-top:15px;font-size:13px">Huna ombi bado. Chagua juu uombe.</p>`;
-}
-function getAnalysis(opt, date){
-  if(opt==='NO RED CARD') return `<div class="row"><span>🚫 No Red Card</span><b>82% - Brest vs Paris FC</b></div><div class="row"><span>Mechi</span><b>Brest vs Paris FC</b></div><div class="row"><span>Tarehe</span><b>${date}</b></div>`;
-  if(opt==='NO PENALTY') return `<div class="row"><span>🚫 No Penalty</span><b>84% - Venezia vs Bologna</b></div><div class="row"><span>Mechi</span><b>Venezia vs Bologna</b></div>`;
-  if(opt==='PLAYER SOT') return `<div class="row"><span>🎯 Koleosho Over 0.5 SOT</span><b>70% (7/10)</b></div><div class="row"><span>Mechi</span><b>Brest vs Paris FC</b></div>`;
-  return `<div class="row"><span>🚫 No Red Card</span><b>82%</b></div><div class="row"><span>🚫 No Penalty</span><b>84%</b></div><div class="row"><span>🎯 Koleosho SOT</span><b>70%</b></div><div class="row"><span>Mechi Bora</span><b>Brest vs Paris FC - ${date}</b></div>`;
-}
-render();
-setInterval(render, 3000);
-function logout(){ localStorage.removeItem('mkamalia_user'); window.location.href='login.html'; }
 </script>
-</body>
-</html>
+</body></html>
