@@ -2,10 +2,9 @@
 <html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MKAMALIA BET</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial;background:#070b18;color:#fff}
-/* LOGIN NA BACKGROUND MONEY.JPG */
 #loginScreen{min-height:100vh;background:url('money.jpg') center/cover no-repeat;position:relative;display:flex;align-items:center;justify-content:center;padding:16px}
 #loginScreen::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,.72)}
-.login-box{position:relative;z-index:2;width:100%;max-width:420px;background:rgba(10,15,30,.92);border:1px solid #ffd700;border-radius:20px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.login-box{position:relative;z-index:2;width:100%;max-width:420px;background:rgba(10,15,30,.92);border:1px solid #ffd700;border-radius:20px;padding:24px}
 .login-box h1{text-align:center;font-size:28px}.login-box h1 span{color:#ffd700}
 .login-box p{text-align:center;color:#cbd5e1;font-size:13px;margin:8px 0 16px}
 .tabs{display:flex;gap:8px;margin-bottom:14px}.tab{flex:1;padding:10px;border-radius:10px;border:1px solid #334155;background:transparent;color:#fff;cursor:pointer}.tab.active{background:#ffd700;color:#000;font-weight:800}
@@ -14,7 +13,6 @@ input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #2d3a5e
 .btn{width:100%;padding:14px;border:none;border-radius:12px;background:#ffd700;font-weight:900;font-size:16px;margin-top:14px;cursor:pointer}.btn-green{background:#00c853;color:#fff}
 .link{color:#ffd700;text-align:center;display:block;margin-top:10px;font-size:13px;cursor:pointer;text-decoration:underline}
 #msg{text-align:center;font-weight:700;margin-top:10px;min-height:20px}
-/* NDANI */
 #mainScreen{display:none}
 .top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#0a0f1e;position:sticky;top:0;z-index:10}.logo{font-weight:900}.logo span{color:#ffd700}
 .wrap{max-width:520px;margin:auto;padding:14px}
@@ -29,73 +27,55 @@ input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #2d3a5e
 </style></head>
 <body>
 
-<!-- ===== 1. LOGIN / REGISTER / FORGOT - BACKGROUND MONEY.JPG ===== -->
-<div id="loginScreen">
-<div class="login-box">
-<h1>⚽ MKAMALIA <span>BET</span></h1>
-<p>Ingia ili uanze kushinda. Mfumo unakutambua ukishajisajili.</p>
-
-<div class="tabs">
-<button class="tab active" id="tabLogin" onclick="showTab('login')">INGIA</button>
-<button class="tab" id="tabRegister" onclick="showTab('register')">JISAJILI</button>
-</div>
-
-<!-- INGIA -->
+<div id="loginScreen"><div class="login-box">
+<h1>⚽ MKAMALIA <span>BET</span></h1><p>Ingia ili uanze kushinda. Mfumo unakutambua ukishajisajili.</p>
+<div class="tabs"><button class="tab active" id="tabLogin" onclick="showTab('login')">INGIA</button><button class="tab" id="tabRegister" onclick="showTab('register')">JISAJILI</button></div>
 <div id="formLogin">
 <label>Namba ya Simu</label><input id="loginSimu" placeholder="0755..." type="tel">
 <label>Password</label><input id="loginPass" placeholder="Password yako" type="password">
 <button class="btn" onclick="doLogin()">INGIA →</button>
-<span class="link" onclick="showTab('forgot')">😢 Umesahau Password? Bonyeza hapa kuirudisha</span>
-</div>
-
-<!-- JISAJILI -->
+<span class="link" onclick="showTab('forgot')">😢 Umesahau Password? Bonyeza hapa kuirudisha</span></div>
 <div id="formRegister" style="display:none">
 <label>Jina Kamili</label><input id="regJina" placeholder="Jina lako">
 <label>Namba ya Simu</label><input id="regSimu" placeholder="0755..." type="tel">
 <label>Tengeneza Password</label><input id="regPass" placeholder="Password mpya" type="password">
 <button class="btn btn-green" onclick="doRegister()">JISAJILI SASA</button>
-<span class="link" onclick="showTab('login')">Tayari una akaunti? Ingia hapa</span>
-</div>
-
-<!-- RUDISHA PASSWORD -->
+<span class="link" onclick="showTab('login')">Tayari una akaunti? Ingia hapa</span></div>
 <div id="formForgot" style="display:none">
 <p style="color:#ffd700">Weka namba uliyojisajilia, na password mpya</p>
 <label>Namba ya Simu Uliyojisajilia</label><input id="forgotSimu" placeholder="0755..." type="tel">
 <label>Password Mpya</label><input id="forgotPass" placeholder="Password mpya" type="password">
 <button class="btn" onclick="doForgot()">BADILISHA PASSWORD</button>
-<span class="link" onclick="showTab('login')">Rudi Kuingia</span>
-</div>
+<span class="link" onclick="showTab('login')">Rudi Kuingia</span></div>
+<div id="msg"></div></div></div>
 
-<div id="msg"></div>
-</div>
-</div>
-
-<!-- ===== 2. NDANI - BAADA YA KUINGIA ===== -->
 <div id="mainScreen">
 <div class="top"><div class="logo">⚽ MKAMALIA <span>BET</span></div><div><span id="userBadge">👤</span> | <span onclick="logout()" style="color:#ff5252;cursor:pointer">Toka</span></div></div>
-<div class="hero"><h1>Karibu, <span id="welcomeName"></span> 👋</h1><p>Chagua mchezo, chagua aina ya mkeka, tuma ombi kwa admin.</p></div>
+<div class="hero"><h1>Karibu, <span id="welcomeName"></span> 👋</h1><p>Chagua mchezo, chagua mechi, chagua aina ya mkeka.</p></div>
 <div class="wrap">
 
-<!-- CHAGUA MCHEZO -->
 <div class="card">
 <h2>1️⃣ Chagua Mchezo</h2>
 <div class="chips" id="mchezoChips">
 <button class="chip active" onclick="setMchezo('football',this)">⚽ Football</button>
 <button class="chip" onclick="setMchezo('basketball',this)">🏀 Basket Ball</button>
 </div>
-<label>Timu / Mechi</label><input id="timu" placeholder="Mfano: Yanga vs Simba">
+<label>📅 Tarehe ya Mechi</label><input id="tareheMechi" type="date">
+<label>⚽ Chagua Mechi - Zinakuja Automatic kutoka API-SPORTS</label>
+<select id="timuSelect" onchange="chaguaMechi()"><option value="">-- Inapakia mechi... --</option></select>
+<div id="mechiInfo" style="font-size:13px;color:#94a3b8;margin-top:6px"></div>
+<div id="aiAuto"></div>
+<button class="btn" style="background:#00c853;color:#fff" onclick="loadMechi()">🔄 PAKIA MECHI ZA LEO</button>
 </div>
 
-<!-- CHAGUA AINA YA MKEKA -->
 <div class="card">
-<h2>2️⃣ Chagua Aina ya Mkeka Unayotaka</h2><p class="sub">Chagua moja au zaidi</p>
+<h2>2️⃣ Chagua Aina ya Mkeka</h2><p class="sub">Chagua moja au zaidi</p>
 <div class="chips" id="ainaChips"></div>
 <label style="margin-top:14px">Kiasi (Tsh)</label><input id="kiasi" type="number" placeholder="5000">
 <button class="btn" onclick="tumaOmbi()">TUMA OMBI KWA ADMIN →</button>
 <div id="msg2"></div><div id="trackBox"></div>
 </div>
 
-<!-- NOTIFICATION YA MAJIBU -->
 <div class="card">
 <h2>🔔 Notification - Majibu kutoka kwa Admin</h2>
 <p class="sub">Weka code yako ya ombi (MB-XXXX) kuona kama admin amekujibu</p>
@@ -104,7 +84,6 @@ input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #2d3a5e
 <div id="trackResult"></div>
 </div>
 
-<!-- COPY CODE + PASTE KUANGALIA MKEKA -->
 <div class="card">
 <h2>📋 Copy Code → Paste Hapa Kuangalia Mkeka</h2>
 <p class="sub">Admin akishakujibu, copy code ya mkeka (MK-XXXX) hapo juu, paste hapa</p>
@@ -113,32 +92,28 @@ input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #2d3a5e
 <div id="mkekaResult"></div>
 </div>
 
-<!-- ADMIN -->
 <div class="card">
 <h2>📋 Admin - Maombi <span id="count"></span></h2>
 <button class="btn" style="background:#fff" onclick="loadMaombi()">ONYESHA MAOMBI</button>
 <div id="maombiList"></div>
 </div>
 
-</div><div class="footer">MKAMALIA BET © 2026 • 18+ Tu</div>
-</div>
+</div><div class="footer">MKAMALIA BET © 2026 • 18+ Tu</div></div>
 
 <script>
 const API='https://mkamalia-bet.onrender.com';
-let mchezo='football'; let ainaMkeka=[];
-let currentUser=null;
-
+let mchezo='football'; let ainaMkeka=[]; let currentUser=null; let mechiZilizochaguliwa='';
 const AINA={
  football:['No Red Card','No Penalty','Shot on Target Player','Over 2.5','Under 2.5','1 - Home Win','X - Draw','2 - Away Win','Both Teams to Score','Over Corners','All Option - Mchanganyiko'],
- basketball:['Over Points','Under Points','1 - Home Win','2 - Away Win','No Red Card (N/A)','Shot on Target Player (N/A)','All Option - Mchanganyiko']
+ basketball:['Over Points','Under Points','1 - Home Win','2 - Away Win','All Option - Mchanganyiko']
 };
 function renderAina(){
   ainaMkeka=[];
   document.getElementById('ainaChips').innerHTML=AINA[mchezo].map(o=>`<button class="chip" onclick="toggleAina(this,'${o}')">${o}</button>`).join('');
 }
-function setMchezo(m,el){ mchezo=m; document.querySelectorAll('#mchezoChips .chip').forEach(c=>c.classList.remove('active')); el.classList.add('active'); renderAina(); }
+function setMchezo(m,el){ mchezo=m; document.querySelectorAll('#mchezoChips .chip').forEach(c=>c.classList.remove('active')); el.classList.add('active'); renderAina(); loadMechi(); }
 function toggleAina(el,opt){
-  if(opt.includes('All Option')){ // All Option inachagua zote
+  if(opt.includes('All Option')){
     ainaMkeka=AINA[mchezo].filter(x=>!x.includes('All Option'));
     document.querySelectorAll('#ainaChips .chip').forEach(c=>{ if(!c.textContent.includes('All Option')) c.classList.add('active'); });
     el.classList.add('active'); return;
@@ -159,7 +134,7 @@ function showMain(user){
   document.getElementById('mainScreen').style.display='block';
   document.getElementById('userBadge').textContent='👤 '+user.jina;
   document.getElementById('welcomeName').textContent=user.jina;
-  renderAina();
+  renderAina(); loadMechi();
 }
 function logout(){ localStorage.removeItem('mk_user'); location.reload(); }
 async function doRegister(){
@@ -171,8 +146,7 @@ async function doRegister(){
   const res=await fetch(API+'/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jina,simu,password})});
   const d=await res.json();
   if(!d.ok){ msg.style.color='red'; msg.textContent=d.error; return; }
-  msg.style.color='#00ff88'; msg.textContent='✅ Umejisajili! Sasa ingia.';
-  showTab('login');
+  msg.style.color='#00ff88'; msg.textContent='✅ Umejisajili! Sasa ingia.'; showTab('login');
 }
 async function doLogin(){
   const simu=document.getElementById('loginSimu').value.trim();
@@ -193,25 +167,43 @@ async function doForgot(){
   msg.style.color=d.ok?'#00ff88':'red'; msg.textContent=d.ok?d.message:d.error;
   if(d.ok) showTab('login');
 }
-window.onload=()=>{
-  const saved=localStorage.getItem('mk_user');
-  if(saved){ try{ showMain(JSON.parse(saved)); }catch(e){} }
-  else renderAina();
-};
-
+async function loadMechi(){
+  const date=document.getElementById('tareheMechi').value||new Date().toISOString().slice(0,10);
+  const sel=document.getElementById('timuSelect');
+  sel.innerHTML='<option>Inapakia mechi kutoka API-SPORTS...</option>';
+  try{
+    const res=await fetch(API+'/api/fixtures/'+mchezo+'?date='+date);
+    const d=await res.json();
+    if(!d.fixtures||!d.fixtures.length){ sel.innerHTML='<option>Hakuna mechi siku hii</option>'; return; }
+    sel.innerHTML='<option value="">-- Chagua Mechi --</option>'+d.fixtures.map(f=>`<option value="${f.home} vs ${f.away}">${f.home} vs ${f.away} - ${f.league} (${f.time})</option>`).join('');
+    document.getElementById('mechiInfo').textContent=d.demo?'⚠️ Mechi za mfano - weka API_SPORTS_KEY kwenye Render ili upate mechi za kweli':'✅ Mechi za kweli kutoka API-SPORTS - '+d.fixtures.length+' mechi';
+  }catch(e){ sel.innerHTML='<option>Hitilafu: '+e.message+'</option>'; }
+}
+async function chaguaMechi(){
+  const val=document.getElementById('timuSelect').value;
+  if(!val) return;
+  mechiZilizochaguliwa=val;
+  const [home,away]=val.split(' vs ');
+  document.getElementById('mechiInfo').textContent='Umechagua: '+val+' - Mfumo unachambua...';
+  try{
+    const res=await fetch(API+'/api/analyze?home='+encodeURIComponent(home)+'&away='+encodeURIComponent(away)+'&mchezo='+mchezo);
+    const d=await res.json();
+    document.getElementById('aiAuto').innerHTML=`<div class="notif"><b>🤖 MFUMO UMECHAMBUA AUTOMATIC</b><br>📊 ${d.analysis.formHome}<br>📊 ${d.analysis.formAway}<br>🟨 ${d.analysis.referee}<br>🟨 ${d.analysis.kadiHome}<br>🟨 ${d.analysis.kadiAway}<br><br>💡 <b>Ushauri:</b> ${d.analysis.ushauri}</div>`;
+  }catch(e){}
+}
 async function tumaOmbi(){
   if(!currentUser){ alert('Ingia kwanza'); return; }
-  const timu=document.getElementById('timu').value.trim();
+  const timu=mechiZilizochaguliwa||document.getElementById('timuSelect').value;
   const kiasi=document.getElementById('kiasi').value.trim();
   const msg=document.getElementById('msg2');
-  if(!timu){ msg.style.color='red'; msg.textContent='Andika timu'; return; }
+  if(!timu){ msg.style.color='red'; msg.textContent='Chagua mechi kwanza kwenye list'; return; }
   if(!ainaMkeka.length){ msg.style.color='red'; msg.textContent='Chagua aina ya mkeka, mfano No Red Card'; return; }
   msg.style.color='#ffd700'; msg.textContent='Inatuma kwa admin...';
-  const res=await fetch(API+'/api/maombi',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jina:currentUser.jina,simu:currentUser.simu,timu,mchezo,ainaMkeka,chaguo:ainaMkeka,kiasi})});
+  const res=await fetch(API+'/api/maombi',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jina:currentUser.jina,simu:currentUser.simu,timu,mchezo,ainaMkeka,kiasi})});
   const d=await res.json();
   if(d.ok){
     msg.style.color='#00ff88'; msg.textContent='✅ Ombi limetumwa kwa Admin!';
-    document.getElementById('trackBox').innerHTML=`<div class="notif"><b>🔔 OMBI LIMETUMWA!</b><br>Code yako ya kufuatilia: <b style="font-size:20px;color:#ffd700">${d.trackCode}</b><br>Subiri admin akujibu. Utapokea notification hapa.</div>`;
+    document.getElementById('trackBox').innerHTML=`<div class="notif"><b>🔔 OMBI LIMETUMWA!</b><br>Code yako ya kufuatilia: <b style="font-size:20px;color:#ffd700">${d.trackCode}</b><br>Subiri admin akujibu.</div>`;
     document.getElementById('trackCode').value=d.trackCode;
   }
 }
@@ -221,16 +213,14 @@ async function fuatilia(){
   if(!code){ el.textContent='Weka code'; return; }
   const res=await fetch(API+'/api/maombi/track/'+code); const d=await res.json();
   if(!res.ok){ el.innerHTML='<div class="ombi">❌ Code haikupatikana</div>'; return; }
-  if(d.status==='answered' && d.mkekaCode){
+  if(d.status==='answered'&&d.mkekaCode){
     el.innerHTML=`<div class="notif"><b>🎉 ADMIN AMEKUJIBU!</b><br>${d.jibu}<br><br>Code ya Mkeka wako:<br><b style="font-size:24px;color:#ffd700">${d.mkekaCode}</b><br><button class="copyBtn" onclick="copyCode('${d.mkekaCode}')">📋 COPY CODE</button><br><small>Copy, halafu paste hapo chini kuangalia mkeka</small></div>`;
     document.getElementById('code').value=d.mkekaCode;
-  } else {
-    el.innerHTML=`<div class="ombi"><b>⏳ Ombi: ${d.trackCode}</b><br>Status: <b>${d.status}</b> - Admin bado hajajibu, subiri kidogo.<br>Timu: ${d.timu}<br>Aina: ${d.ainaMkeka?d.ainaMkeka.join(', '):''}</div>`;
+  }else{
+    el.innerHTML=`<div class="ombi"><b>⏳ Ombi: ${d.trackCode}</b><br>Status: <b>${d.status}</b> - Admin bado hajajibu.<br>Timu: ${d.timu}<br>Aina: ${d.ainaMkeka?d.ainaMkeka.join(', '):''}</div>`;
   }
 }
-function copyCode(code){
-  navigator.clipboard.writeText(code).then(()=>alert('✅ Code '+code+' imecopywa! Sasa paste hapo chini.'));
-}
+function copyCode(code){ navigator.clipboard.writeText(code).then(()=>alert('✅ Code '+code+' imecopywa! Sasa paste hapo chini.')); }
 async function angaliaMkeka(){
   const code=document.getElementById('code').value.trim().toUpperCase();
   const el=document.getElementById('mkekaResult');
@@ -251,9 +241,14 @@ async function jibuOmbi(id){
   const mkekaCode=document.getElementById('mkeka-'+id).value.trim().toUpperCase();
   if(!mkekaCode){ alert('Weka Code ya Mkeka kwanza, mfano MK1234'); return; }
   await fetch(API+'/api/maombi/'+id+'/jibu',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jibu,mkekaCode})});
-  alert('✅ Umemjibu mteja! Sasa ataona notification na atapata code.');
-  loadMaombi();
+  alert('✅ Umemjibu mteja! Sasa ataona notification na atapata code.'); loadMaombi();
 }
 async function futaOmbi(id){ await fetch(API+'/api/maombi/'+id,{method:'DELETE'}); loadMaombi(); }
+window.onload=()=>{
+  document.getElementById('tareheMechi').value=new Date().toISOString().slice(0,10);
+  const saved=localStorage.getItem('mk_user');
+  if(saved){ try{ showMain(JSON.parse(saved)); }catch(e){ renderAina(); } }
+  else renderAina();
+};
 </script>
 </body></html>
