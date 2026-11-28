@@ -6,7 +6,7 @@ const PORT = process.env.PORT || 10000;
 
 app.use(cors());
 app.use(express.json());
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(__dirname));
 
 const BIN_ID = process.env.JSONBIN_ID;
 const BIN_KEY = process.env.JSONBIN_KEY;
@@ -51,14 +51,12 @@ async function saveToBin() {
   }
 }
 
-// Admin check
 function checkAdmin(req, res, next) {
   const key = req.headers['x-api-key'] || req.query.key;
   if (key !== API_KEY) return res.status(401).json({ error: 'Huna ruhusa' });
   next();
 }
 
-// Maombi - mteja anatuma
 app.post('/api/maombi', async (req, res) => {
   const { jina, simu, timu, kiasi } = req.body;
   const ombi = { id: cache.idCounter++, jina, simu, timu, kiasi, tarehe: new Date().toISOString(), status: 'pending' };
@@ -67,12 +65,10 @@ app.post('/api/maombi', async (req, res) => {
   res.json({ ok: true, ombi });
 });
 
-// Admin - ona maombi yote
 app.get('/api/maombi', checkAdmin, (req, res) => {
   res.json(cache.maombi);
 });
 
-// Admin - tengeneza mkeka
 app.post('/api/mikeka', checkAdmin, async (req, res) => {
   const { id, mechi, odds } = req.body;
   const code = 'MK' + Math.floor(1000 + Math.random() * 9000);
@@ -81,14 +77,12 @@ app.post('/api/mikeka', checkAdmin, async (req, res) => {
   res.json({ ok: true, code, mkeka: cache.mikeka[code] });
 });
 
-// Mteja - angalia mkeka kwa code
 app.get('/api/mikeka/:code', (req, res) => {
   const m = cache.mikeka[req.params.code.toUpperCase()];
   if (!m) return res.status(404).json({ error: 'Mkeka haukupatikana' });
   res.json(m);
 });
 
-// Admin - futa ombi
 app.delete('/api/maombi/:id', checkAdmin, async (req, res) => {
   cache.maombi = cache.maombi.filter(m => String(m.id) !== String(req.params.id));
   await saveToBin();
@@ -96,7 +90,7 @@ app.delete('/api/maombi/:id', checkAdmin, async (req, res) => {
 });
 
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+  res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 loadFromBin().then(() => {
