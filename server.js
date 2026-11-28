@@ -6,7 +6,6 @@ const PORT = process.env.PORT || 10000;
 
 app.use(cors());
 app.use(express.json());
-app.use(express.static(__dirname));
 
 const BIN_ID = process.env.JSONBIN_ID;
 const BIN_KEY = process.env.JSONBIN_KEY;
@@ -50,55 +49,56 @@ async function saveToBin() {
   }
 }
 
-// 1. Mteja anatuma ombi - inakubali majina yoyote ya field
+// ===== API KWANZA - MUHIMU =====
 app.post('/api/maombi', async (req, res) => {
   console.log('Ombi jipya limefika:', req.body);
   const b = req.body || {};
   const ombi = {
     id: cache.idCounter++,
-    jina: b.jina || b.name || b.username || 'Mteja',
-    simu: b.simu || b.phone || b.namba || '',
-    timu: b.timu || b.mechi || b.mchezo || b.bet || '',
-    kiasi: b.kiasi || b.amount || b.pesa || '',
-    ujumbe: b.ujumbe || b.message || b.maelezo || '',
+    jina: b.jina || b.name || 'Mteja',
+    simu: b.simu || b.phone || '',
+    timu: b.timu || b.mechi || b.mchezo || '',
+    kiasi: b.kiasi || b.amount || '',
     tarehe: new Date().toISOString(),
-    status: 'pending',
-    raw: b
+    status: 'pending'
   };
   cache.maombi.push(ombi);
   await saveToBin();
   res.json({ ok: true, success: true, ombi });
 });
 
-// 2. Admin anaona maombi yote - HAKUNA kuzuiwa tena
 app.get('/api/maombi', (req, res) => {
   res.json(cache.maombi);
 });
 
-// 3. Admin anatengeneza mkeka
 app.post('/api/mikeka', async (req, res) => {
-  const { id, mechi, odds, michezo } = req.body || {};
+  const { id, mechi, odds } = req.body || {};
   const code = 'MK' + Math.floor(1000 + Math.random() * 9000);
-  cache.mikeka[code] = { id: id || code, code, mechi: mechi || michezo || [], odds, tarehe: new Date().toISOString() };
+  cache.mikeka[code] = { id: id || code, code, mechi: mechi || [], odds, tarehe: new Date().toISOString() };
   await saveToBin();
   res.json({ ok: true, success: true, code, mkeka: cache.mikeka[code] });
 });
 
-// 4. Mteja anaangalia mkeka kwa code
 app.get('/api/mikeka/:code', (req, res) => {
   const m = cache.mikeka[req.params.code.toUpperCase()];
   if (!m) return res.status(404).json({ error: 'Mkeka haukupatikana' });
   res.json(m);
 });
 
-// 5. Admin anafuta ombi
 app.delete('/api/maombi/:id', async (req, res) => {
   cache.maombi = cache.maombi.filter(m => String(m.id) !== String(req.params.id));
   await saveToBin();
   res.json({ ok: true });
 });
 
-// 6. Tovuti kuu
+// API isiyojulikana - rudisha JSON, sio HTML
+app.use('/api', (req, res) => {
+  res.status(404).json({ error: 'API haikupatikana' });
+});
+
+// ===== TOVUTI BAADA YA API =====
+app.use(express.static(__dirname));
+
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
