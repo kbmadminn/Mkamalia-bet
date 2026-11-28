@@ -7,9 +7,8 @@
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0a0f1e;color:#fff;padding:15px}
 h1{text-align:center;color:#ffd700}.card{background:#161d33;padding:18px;border-radius:12px;max-width:500px;margin:15px auto}
-input,select,textarea{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:none;font-size:16px}
+input{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:none;font-size:16px}
 button{width:100%;padding:14px;background:#ffd700;color:#000;font-weight:bold;border:none;border-radius:8px;font-size:17px;cursor:pointer}
-button:active{transform:scale(.98)}
 .ombi{background:#fff;color:#000;padding:12px;border-radius:8px;margin:10px 0}
 .small{text-align:center;color:#aaa;font-size:13px}
 #msg{text-align:center;font-weight:bold;margin:10px}
@@ -44,6 +43,8 @@ button:active{transform:scale(.98)}
 <p class="small">Mkamalia Bet - 2026</p>
 
 <script>
+const API = 'https://mkamalia-bet.onrender.com';
+
 async function tumaOmbi(){
   const jina=document.getElementById('jina').value.trim();
   const simu=document.getElementById('simu').value.trim();
@@ -53,12 +54,14 @@ async function tumaOmbi(){
   if(!jina||!simu||!timu){ msg.style.color='red'; msg.textContent='Jaza jina, simu na timu!'; return; }
   msg.style.color='yellow'; msg.textContent='Inatuma...';
   try{
-    const res=await fetch('/api/maombi',{
+    const res=await fetch(API + '/api/maombi',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({jina,simu,timu,kiasi})
     });
-    const data=await res.json();
+    const text=await res.text();
+    let data;
+    try{ data=JSON.parse(text); }catch(e){ msg.style.color='red'; msg.textContent='Server imerudisha HTML. Hakikisha uko kwenye Render, sio file ya kompyuta.'; return; }
     if(data.ok){
       msg.style.color='#00ff88'; msg.textContent='✅ Ombi limetumwa! Subiri mkeka wako.';
       document.getElementById('jina').value='';document.getElementById('simu').value='';document.getElementById('timu').value='';document.getElementById('kiasi').value='';
@@ -70,7 +73,7 @@ async function loadMaombi(){
   const list=document.getElementById('maombiList');
   list.innerHTML='Inapakia...';
   try{
-    const res=await fetch('/api/maombi');
+    const res=await fetch(API + '/api/maombi');
     const data=await res.json();
     document.getElementById('count').textContent='('+data.length+')';
     if(!data.length){ list.innerHTML='<p style="color:#000">Hakuna maombi bado</p>'; return; }
@@ -79,7 +82,7 @@ async function loadMaombi(){
 }
 
 async function futaOmbi(id){
-  await fetch('/api/maombi/'+id,{method:'DELETE'});
+  await fetch(API + '/api/maombi/'+id,{method:'DELETE'});
   loadMaombi();
 }
 
@@ -88,7 +91,7 @@ async function angaliaMkeka(){
   const el=document.getElementById('mkekaResult');
   if(!code){ el.textContent='Weka code'; return; }
   try{
-    const res=await fetch('/api/mikeka/'+code);
+    const res=await fetch(API + '/api/mikeka/'+code);
     const data=await res.json();
     if(!res.ok){ el.textContent='Mkeka haukupatikana'; return; }
     el.innerHTML=`<div class="ombi"><b>Code: ${data.code}</b><br>Mechi: ${JSON.stringify(data.mechi)}<br>Odds: ${data.odds||'-'}</div>`;
