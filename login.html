@@ -41,13 +41,11 @@ input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #2d3a5e
 </head>
 <body>
 
-<!-- ========== SEHEMU 1: LOGIN ========== -->
 <div id="loginScreen">
 <div class="login-box">
 <h1>MKAMALIA <span>BET</span></h1>
 <p>Chagua kama wewe ni User au Admin</p>
 <img src="money.jpg.jpg" style="width:100%;height:130px;object-fit:cover;border-radius:12px;margin-bottom:12px" alt="Pesa">
-
 <div class="tabs">
 <button class="tab active" id="tabLogin">USER - INGIA</button>
 <button class="tab" id="tabRegister">USER - JISAJILI</button>
@@ -98,12 +96,10 @@ input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #2d3a5e
 </div>
 </div>
 
-<!-- ========== SEHEMU 2: BAADA YA KUINGIA ========== -->
 <div id="mainScreen">
 <div class="top"><div class="logo">MKAMALIA <span>BET</span></div><div><span id="userBadge"></span> | <span id="btnLogout" style="color:#ff5252;cursor:pointer">Toka</span></div></div>
 <div class="hero"><h1>Karibu, <span id="welcomeName"></span></h1><p id="heroText">Chagua aina ya mkeka, tuma ombi.</p></div>
 <div class="wrap">
-
 <div class="card" id="userCard">
 <h2>Omba Mkeka</h2>
 <p class="sub">Chagua tu mchezo na aina ya mkeka</p>
@@ -120,21 +116,18 @@ input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #2d3a5e
 <div id="msg2" style="margin-top:8px;font-weight:700"></div>
 <div id="trackBox"></div>
 </div>
-
 <div class="card" id="notifCard">
 <h2>Notification - Jibu la Admin</h2>
 <input id="trackCode" placeholder="MB-1234">
 <button class="btn btn-green" id="btnFuatilia">ANGALIA JIBU LA ADMIN</button>
 <div id="trackResult"></div>
 </div>
-
 <div class="card">
 <h2>Copy Code - Angalia Mkeka</h2>
 <input id="code" placeholder="Paste MK-XXXX hapa">
 <button class="btn btn-green" id="btnMkeka">ANGALIA MKEKA</button>
 <div id="mkekaResult"></div>
 </div>
-
 <div class="card" style="border-color:#ffd700">
 <h2>Admin - Maombi <span id="count"></span></h2>
 <label>Tarehe ya Mechi</label>
@@ -148,22 +141,16 @@ input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #2d3a5e
 <button class="btn" style="background:#fff" id="btnLoadMaombi">ONYESHA MAOMBI YA WATEJA</button>
 <div id="maombiList"></div>
 </div>
-
 </div>
 <div class="footer">MKAMALIA BET 2026 - 18+ Tu</div>
 </div>
 
-<!-- ========== SCRIPT 1: TAB PEKEE - HII HAIFI KABISA ========== -->
 <script>
 function showTab(t){
-  var login = document.getElementById('formLogin');
-  var reg = document.getElementById('formRegister');
-  var forgot = document.getElementById('formForgot');
-  var admin = document.getElementById('formAdmin');
-  login.style.display = (t==='login') ? 'block' : 'none';
-  reg.style.display = (t==='register') ? 'block' : 'none';
-  forgot.style.display = (t==='forgot') ? 'block' : 'none';
-  admin.style.display = (t==='admin') ? 'block' : 'none';
+  document.getElementById('formLogin').style.display = (t==='login') ? 'block' : 'none';
+  document.getElementById('formRegister').style.display = (t==='register') ? 'block' : 'none';
+  document.getElementById('formForgot').style.display = (t==='forgot') ? 'block' : 'none';
+  document.getElementById('formAdmin').style.display = (t==='admin') ? 'block' : 'none';
   document.getElementById('tabLogin').className = (t==='login') ? 'tab active' : 'tab';
   document.getElementById('tabRegister').className = (t==='register') ? 'tab active' : 'tab';
   document.getElementById('tabAdmin').className = (t==='admin') ? 'tab active' : 'tab';
@@ -177,7 +164,6 @@ document.getElementById('linkBackLogin2').onclick = function(){ showTab('login')
 document.getElementById('linkBackUser').onclick = function(){ showTab('login'); };
 </script>
 
-<!-- ========== SCRIPT 2: USER PEKEE ========== -->
 <script>
 var API = 'https://mkamalia-bet.onrender.com';
 var mchezo = 'football';
@@ -185,7 +171,6 @@ var ainaMkeka = [];
 var currentUser = null;
 var AINA_FOOTBALL = ['No Red Card','No Penalty','Shot on Target Player','Over 2.5','Under 2.5','1 - Home Win','X - Draw','2 - Away Win','Both Teams to Score','Over Corners','All Option'];
 var AINA_BASKET = ['Over Points','Under Points','1 - Home Win','2 - Away Win','All Option'];
-
 function getAinaList(){
   if(mchezo === 'basketball'){ return AINA_BASKET; }
   return AINA_FOOTBALL;
@@ -353,7 +338,6 @@ function angaliaMkeka(){
     el.innerHTML = '<div class="ombi"><b>Mkeka: ' + d.code + '</b><br>Mechi: ' + d.mechi + '</div>';
   });
 }
-
 document.getElementById('btnLogin').onclick = function(){ doLogin(); };
 document.getElementById('btnRegister').onclick = function(){ doRegister(); };
 document.getElementById('btnForgot').onclick = function(){ doForgot(); };
@@ -377,12 +361,10 @@ document.getElementById('chipBasket').onclick = function(){
 renderAina();
 </script>
 
-<!-- ========== SCRIPT 3: ADMIN PEKEE ========== -->
 <script>
 var mechiYaAdmin = '';
 function loadMechi(){
-  var dateEl = document.getElementById('tareheMechi');
-  var date = dateEl.value || new Date().toISOString().slice(0,10);
+  var date = document.getElementById('tareheMechi').value || new Date().toISOString().slice(0,10);
   var sel = document.getElementById('timuSelect');
   sel.innerHTML = '<option>Inapakia...</option>';
   fetch(API + '/api/fixtures/' + mchezo + '?date=' + date)
