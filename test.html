@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TEST</title></head>
+<body style="background:black;color:white;text-align:center;padding:40px;font-family:Arial">
+<h1>TEST YA BUTTON</h1>
+<p>Bonyeza button hapa chini:</p>
+<button id="b1" style="padding:20px;font-size:20px;background:yellow;border:none;border-radius:10px">BONPole sana kaka, sasa tusimame kidogo - tusirudie ku-paste code ile ile. 😤
+
+Kama bado hamna kitu, maana yake **shida sio code tena, shida ni kwingine.** Lazima tuitafute pamoja hatua kwa hatua.
+
+### Fanya jaribio hili dogo - dakika 1 tu, litatuonyesha ukweli:
+
+**1. Tengeneza faili jipya kabisa kwenye GitHub, jina lake `test.html`**
+
+Paste hii code ndogo tu ndani yake:
+
+```html
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TEST</title></head>
+<body style="background:black;color:white;text-align:center;padding:40px;font-family:Arial">
+<h1>TEST YA BUTTON</h1>
+<p>Bonyeza button hapa chini:</p>
+<button id="b1" style="padding:20px;font-size:20px;background:yellow;border:none;border-radius:10px">BON YEZA HAPA</button>
+<p id="matokeo" style="margin-top:20px;color:#00ff88;font-size:20px"></p>
+<script>
+document.getElementById('b1').onclick = function(){
+  document.getElementById('matokeo').textContent = 'BUTTON INAFANYA KAZI! ✅';
+  alert('BUTTON INAFANYA KAZI!');
+};
+</script>
+</body></html>
