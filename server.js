@@ -10,7 +10,6 @@ app.use(express.static(__dirname));
 
 const BIN_ID = process.env.JSONBIN_ID;
 const BIN_KEY = process.env.JSONBIN_KEY;
-const API_KEY = process.env.API_KEY || 'admin123';
 
 let cache = { maombi: [], mikeka: {}, idCounter: 1 };
 let lastSave = 0;
@@ -51,44 +50,55 @@ async function saveToBin() {
   }
 }
 
-function checkAdmin(req, res, next) {
-  const key = req.headers['x-api-key'] || req.query.key;
-  if (key !== API_KEY) return res.status(401).json({ error: 'Huna ruhusa' });
-  next();
-}
-
+// 1. Mteja anatuma ombi - inakubali majina yoyote ya field
 app.post('/api/maombi', async (req, res) => {
-  const { jina, simu, timu, kiasi } = req.body;
-  const ombi = { id: cache.idCounter++, jina, simu, timu, kiasi, tarehe: new Date().toISOString(), status: 'pending' };
+  console.log('Ombi jipya limefika:', req.body);
+  const b = req.body || {};
+  const ombi = {
+    id: cache.idCounter++,
+    jina: b.jina || b.name || b.username || 'Mteja',
+    simu: b.simu || b.phone || b.namba || '',
+    timu: b.timu || b.mechi || b.mchezo || b.bet || '',
+    kiasi: b.kiasi || b.amount || b.pesa || '',
+    ujumbe: b.ujumbe || b.message || b.maelezo || '',
+    tarehe: new Date().toISOString(),
+    status: 'pending',
+    raw: b
+  };
   cache.maombi.push(ombi);
   await saveToBin();
-  res.json({ ok: true, ombi });
+  res.json({ ok: true, success: true, ombi });
 });
 
-app.get('/api/maombi', checkAdmin, (req, res) => {
+// 2. Admin anaona maombi yote - HAKUNA kuzuiwa tena
+app.get('/api/maombi', (req, res) => {
   res.json(cache.maombi);
 });
 
-app.post('/api/mikeka', checkAdmin, async (req, res) => {
-  const { id, mechi, odds } = req.body;
+// 3. Admin anatengeneza mkeka
+app.post('/api/mikeka', async (req, res) => {
+  const { id, mechi, odds, michezo } = req.body || {};
   const code = 'MK' + Math.floor(1000 + Math.random() * 9000);
-  cache.mikeka[code] = { id: id || code, code, mechi, odds, tarehe: new Date().toISOString() };
+  cache.mikeka[code] = { id: id || code, code, mechi: mechi || michezo || [], odds, tarehe: new Date().toISOString() };
   await saveToBin();
-  res.json({ ok: true, code, mkeka: cache.mikeka[code] });
+  res.json({ ok: true, success: true, code, mkeka: cache.mikeka[code] });
 });
 
+// 4. Mteja anaangalia mkeka kwa code
 app.get('/api/mikeka/:code', (req, res) => {
   const m = cache.mikeka[req.params.code.toUpperCase()];
   if (!m) return res.status(404).json({ error: 'Mkeka haukupatikana' });
   res.json(m);
 });
 
-app.delete('/api/maombi/:id', checkAdmin, async (req, res) => {
+// 5. Admin anafuta ombi
+app.delete('/api/maombi/:id', async (req, res) => {
   cache.maombi = cache.maombi.filter(m => String(m.id) !== String(req.params.id));
   await saveToBin();
   res.json({ ok: true });
 });
 
+// 6. Tovuti kuu
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
