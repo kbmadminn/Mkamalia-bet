@@ -51,25 +51,18 @@ input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #2d3a5e
 
 <div id="mainScreen">
 <div class="top"><div class="logo">⚽ MKAMALIA <span>BET</span></div><div><span id="userBadge">👤</span> | <span onclick="logout()" style="color:#ff5252;cursor:pointer">Toka</span></div></div>
-<div class="hero"><h1>Karibu, <span id="welcomeName"></span> 👋</h1><p>Chagua mchezo, chagua mechi, chagua aina ya mkeka.</p></div>
+<div class="hero"><h1>Karibu, <span id="welcomeName"></span> 👋</h1><p>Chagua aina ya mkeka unayotaka, tuma ombi - Admin atakutengenezea.</p></div>
 <div class="wrap">
 
+<!-- ===== USER - HANA MECHI HAPA ===== -->
 <div class="card">
-<h2>1️⃣ Chagua Mchezo</h2>
+<h2>🎯 Omba Mkeka</h2><p class="sub">Chagua tu mchezo na aina ya mkeka, usiandike mechi</p>
+<h2 style="margin-top:10px">1️⃣ Chagua Mchezo</h2>
 <div class="chips" id="mchezoChips">
 <button class="chip active" onclick="setMchezo('football',this)">⚽ Football</button>
 <button class="chip" onclick="setMchezo('basketball',this)">🏀 Basket Ball</button>
 </div>
-<label>📅 Tarehe ya Mechi</label><input id="tareheMechi" type="date">
-<label>⚽ Chagua Mechi - Zinakuja Automatic kutoka API-SPORTS</label>
-<select id="timuSelect" onchange="chaguaMechi()"><option value="">-- Inapakia mechi... --</option></select>
-<div id="mechiInfo" style="font-size:13px;color:#94a3b8;margin-top:6px"></div>
-<div id="aiAuto"></div>
-<button class="btn" style="background:#00c853;color:#fff" onclick="loadMechi()">🔄 PAKIA MECHI ZA LEO</button>
-</div>
-
-<div class="card">
-<h2>2️⃣ Chagua Aina ya Mkeka</h2><p class="sub">Chagua moja au zaidi</p>
+<h2 style="margin-top:14px">2️⃣ Chagua Aina ya Mkeka</h2>
 <div class="chips" id="ainaChips"></div>
 <label style="margin-top:14px">Kiasi (Tsh)</label><input id="kiasi" type="number" placeholder="5000">
 <button class="btn" onclick="tumaOmbi()">TUMA OMBI KWA ADMIN →</button>
@@ -78,7 +71,7 @@ input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #2d3a5e
 
 <div class="card">
 <h2>🔔 Notification - Majibu kutoka kwa Admin</h2>
-<p class="sub">Weka code yako ya ombi (MB-XXXX) kuona kama admin amekujibu</p>
+<p class="sub">Weka code yako ya ombi (MB-XXXX)</p>
 <input id="trackCode" placeholder="MB-1234">
 <button class="btn btn-green" onclick="fuatilia()">ANGALIA JIBU LA ADMIN</button>
 <div id="trackResult"></div>
@@ -92,9 +85,18 @@ input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #2d3a5e
 <div id="mkekaResult"></div>
 </div>
 
-<div class="card">
+<!-- ===== ADMIN - NDIO ANAYEPAKIA MECHI ===== -->
+<div class="card" style="border-color:#ffd700">
 <h2>📋 Admin - Maombi <span id="count"></span></h2>
-<button class="btn" style="background:#fff" onclick="loadMaombi()">ONYESHA MAOMBI</button>
+<p class="sub">Admin: Pakia mechi kutoka API-SPORTS, chagua mechi, chambue, jibu mteja</p>
+<label>📅 Tarehe ya Mechi</label><input id="tareheMechi" type="date">
+<label>⚽ Mechi - Zinakuja Automatic kutoka API-SPORTS (Kazi ya Admin)</label>
+<select id="timuSelect" onchange="chaguaMechiAdmin()"><option value="">-- Bonyeza Pakia Mechi --</option></select>
+<div id="mechiInfo" style="font-size:13px;color:#94a3b8;margin-top:6px"></div>
+<div id="aiAuto"></div>
+<button class="btn" style="background:#00c853;color:#fff" onclick="loadMechi()">🔄 PAKIA MECHI ZA LEO (ADMIN)</button>
+<hr style="margin:16px 0;border-color:#334155">
+<button class="btn" style="background:#fff" onclick="loadMaombi()">ONYESHA MAOMBI YA WATEJA</button>
 <div id="maombiList"></div>
 </div>
 
@@ -102,7 +104,7 @@ input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #2d3a5e
 
 <script>
 const API='https://mkamalia-bet.onrender.com';
-let mchezo='football'; let ainaMkeka=[]; let currentUser=null; let mechiZilizochaguliwa='';
+let mchezo='football'; let ainaMkeka=[]; let currentUser=null; let mechiYaAdmin='';
 const AINA={
  football:['No Red Card','No Penalty','Shot on Target Player','Over 2.5','Under 2.5','1 - Home Win','X - Draw','2 - Away Win','Both Teams to Score','Over Corners','All Option - Mchanganyiko'],
  basketball:['Over Points','Under Points','1 - Home Win','2 - Away Win','All Option - Mchanganyiko']
@@ -111,7 +113,7 @@ function renderAina(){
   ainaMkeka=[];
   document.getElementById('ainaChips').innerHTML=AINA[mchezo].map(o=>`<button class="chip" onclick="toggleAina(this,'${o}')">${o}</button>`).join('');
 }
-function setMchezo(m,el){ mchezo=m; document.querySelectorAll('#mchezoChips .chip').forEach(c=>c.classList.remove('active')); el.classList.add('active'); renderAina(); loadMechi(); }
+function setMchezo(m,el){ mchezo=m; document.querySelectorAll('#mchezoChips .chip').forEach(c=>c.classList.remove('active')); el.classList.add('active'); renderAina(); }
 function toggleAina(el,opt){
   if(opt.includes('All Option')){
     ainaMkeka=AINA[mchezo].filter(x=>!x.includes('All Option'));
@@ -134,7 +136,7 @@ function showMain(user){
   document.getElementById('mainScreen').style.display='block';
   document.getElementById('userBadge').textContent='👤 '+user.jina;
   document.getElementById('welcomeName').textContent=user.jina;
-  renderAina(); loadMechi();
+  renderAina();
 }
 function logout(){ localStorage.removeItem('mk_user'); location.reload(); }
 async function doRegister(){
@@ -167,43 +169,18 @@ async function doForgot(){
   msg.style.color=d.ok?'#00ff88':'red'; msg.textContent=d.ok?d.message:d.error;
   if(d.ok) showTab('login');
 }
-async function loadMechi(){
-  const date=document.getElementById('tareheMechi').value||new Date().toISOString().slice(0,10);
-  const sel=document.getElementById('timuSelect');
-  sel.innerHTML='<option>Inapakia mechi kutoka API-SPORTS...</option>';
-  try{
-    const res=await fetch(API+'/api/fixtures/'+mchezo+'?date='+date);
-    const d=await res.json();
-    if(!d.fixtures||!d.fixtures.length){ sel.innerHTML='<option>Hakuna mechi siku hii</option>'; return; }
-    sel.innerHTML='<option value="">-- Chagua Mechi --</option>'+d.fixtures.map(f=>`<option value="${f.home} vs ${f.away}">${f.home} vs ${f.away} - ${f.league} (${f.time})</option>`).join('');
-    document.getElementById('mechiInfo').textContent=d.demo?'⚠️ Mechi za mfano - weka API_SPORTS_KEY kwenye Render ili upate mechi za kweli':'✅ Mechi za kweli kutoka API-SPORTS - '+d.fixtures.length+' mechi';
-  }catch(e){ sel.innerHTML='<option>Hitilafu: '+e.message+'</option>'; }
-}
-async function chaguaMechi(){
-  const val=document.getElementById('timuSelect').value;
-  if(!val) return;
-  mechiZilizochaguliwa=val;
-  const [home,away]=val.split(' vs ');
-  document.getElementById('mechiInfo').textContent='Umechagua: '+val+' - Mfumo unachambua...';
-  try{
-    const res=await fetch(API+'/api/analyze?home='+encodeURIComponent(home)+'&away='+encodeURIComponent(away)+'&mchezo='+mchezo);
-    const d=await res.json();
-    document.getElementById('aiAuto').innerHTML=`<div class="notif"><b>🤖 MFUMO UMECHAMBUA AUTOMATIC</b><br>📊 ${d.analysis.formHome}<br>📊 ${d.analysis.formAway}<br>🟨 ${d.analysis.referee}<br>🟨 ${d.analysis.kadiHome}<br>🟨 ${d.analysis.kadiAway}<br><br>💡 <b>Ushauri:</b> ${d.analysis.ushauri}</div>`;
-  }catch(e){}
-}
+// ===== USER - HATUMI MECHI, ANATUMA AINA TU =====
 async function tumaOmbi(){
   if(!currentUser){ alert('Ingia kwanza'); return; }
-  const timu=mechiZilizochaguliwa||document.getElementById('timuSelect').value;
   const kiasi=document.getElementById('kiasi').value.trim();
   const msg=document.getElementById('msg2');
-  if(!timu){ msg.style.color='red'; msg.textContent='Chagua mechi kwanza kwenye list'; return; }
-  if(!ainaMkeka.length){ msg.style.color='red'; msg.textContent='Chagua aina ya mkeka, mfano No Red Card'; return; }
+  if(!ainaMkeka.length){ msg.style.color='red'; msg.textContent='Chagua aina ya mkeka kwanza, mfano No Red Card'; return; }
   msg.style.color='#ffd700'; msg.textContent='Inatuma kwa admin...';
-  const res=await fetch(API+'/api/maombi',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jina:currentUser.jina,simu:currentUser.simu,timu,mchezo,ainaMkeka,kiasi})});
+  const res=await fetch(API+'/api/maombi',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jina:currentUser.jina,simu:currentUser.simu,timu:'Admin atachagua mechi',mchezo,ainaMkeka,kiasi})});
   const d=await res.json();
   if(d.ok){
     msg.style.color='#00ff88'; msg.textContent='✅ Ombi limetumwa kwa Admin!';
-    document.getElementById('trackBox').innerHTML=`<div class="notif"><b>🔔 OMBI LIMETUMWA!</b><br>Code yako ya kufuatilia: <b style="font-size:20px;color:#ffd700">${d.trackCode}</b><br>Subiri admin akujibu.</div>`;
+    document.getElementById('trackBox').innerHTML=`<div class="notif"><b>🔔 OMBI LIMETUMWA!</b><br>Code yako ya kufuatilia: <b style="font-size:20px;color:#ffd700">${d.trackCode}</b><br>Admin atachagua mechi na kukujibu.</div>`;
     document.getElementById('trackCode').value=d.trackCode;
   }
 }
@@ -217,7 +194,7 @@ async function fuatilia(){
     el.innerHTML=`<div class="notif"><b>🎉 ADMIN AMEKUJIBU!</b><br>${d.jibu}<br><br>Code ya Mkeka wako:<br><b style="font-size:24px;color:#ffd700">${d.mkekaCode}</b><br><button class="copyBtn" onclick="copyCode('${d.mkekaCode}')">📋 COPY CODE</button><br><small>Copy, halafu paste hapo chini kuangalia mkeka</small></div>`;
     document.getElementById('code').value=d.mkekaCode;
   }else{
-    el.innerHTML=`<div class="ombi"><b>⏳ Ombi: ${d.trackCode}</b><br>Status: <b>${d.status}</b> - Admin bado hajajibu.<br>Timu: ${d.timu}<br>Aina: ${d.ainaMkeka?d.ainaMkeka.join(', '):''}</div>`;
+    el.innerHTML=`<div class="ombi"><b>⏳ Ombi: ${d.trackCode}</b><br>Status: <b>${d.status}</b> - Admin bado hajajibu.<br>Mchezo: ${d.mchezo}<br>Aina: ${d.ainaMkeka?d.ainaMkeka.join(', '):''}</div>`;
   }
 }
 function copyCode(code){ navigator.clipboard.writeText(code).then(()=>alert('✅ Code '+code+' imecopywa! Sasa paste hapo chini.')); }
@@ -229,12 +206,37 @@ async function angaliaMkeka(){
   if(!res.ok){ el.innerHTML='<div class="ombi">❌ Mkeka haukupatikana</div>'; return; }
   el.innerHTML=`<div class="ombi"><b>🎉 Mkeka Wako: ${d.code}</b><br>Mechi: ${d.mechi}<br>Odds: ${d.odds||'-'}</div>`;
 }
+// ===== ADMIN - NDIO ANAYEPAKIA MECHI =====
+async function loadMechi(){
+  const date=document.getElementById('tareheMechi').value||new Date().toISOString().slice(0,10);
+  const sel=document.getElementById('timuSelect');
+  sel.innerHTML='<option>Inapakia mechi kutoka API-SPORTS...</option>';
+  try{
+    const res=await fetch(API+'/api/fixtures/'+mchezo+'?date='+date);
+    const d=await res.json();
+    if(!d.fixtures||!d.fixtures.length){ sel.innerHTML='<option>Hakuna mechi siku hii</option>'; return; }
+    sel.innerHTML='<option value="">-- Chagua Mechi --</option>'+d.fixtures.map(f=>`<option value="${f.home} vs ${f.away}">${f.home} vs ${f.away} - ${f.league} (${f.time})</option>`).join('');
+    document.getElementById('mechiInfo').textContent=d.demo?'⚠️ Mechi za mfano - weka API_SPORTS_KEY kwenye Render ili upate mechi za kweli':'✅ Mechi za kweli kutoka API-SPORTS - '+d.fixtures.length+' mechi';
+  }catch(e){ sel.innerHTML='<option>Hitilafu: '+e.message+'</option>'; }
+}
+async function chaguaMechiAdmin(){
+  const val=document.getElementById('timuSelect').value;
+  if(!val) return;
+  mechiYaAdmin=val;
+  const [home,away]=val.split(' vs ');
+  document.getElementById('mechiInfo').textContent='Admin umechagua: '+val+' - Mfumo unachambua...';
+  try{
+    const res=await fetch(API+'/api/analyze?home='+encodeURIComponent(home)+'&away='+encodeURIComponent(away)+'&mchezo='+mchezo);
+    const d=await res.json();
+    document.getElementById('aiAuto').innerHTML=`<div class="notif"><b>🤖 MFUMO UMECHAMBUA AUTOMATIC (ADMIN)</b><br>📊 ${d.analysis.formHome}<br>📊 ${d.analysis.formAway}<br>🟨 ${d.analysis.referee}<br>🟨 ${d.analysis.kadiHome}<br>🟨 ${d.analysis.kadiAway}<br><br>💡 <b>Ushauri:</b> ${d.analysis.ushauri}<br><br>Mechi uliyochagua: <b>${val}</b> - itumie kujibu mteja hapo chini.</div>`;
+  }catch(e){}
+}
 async function loadMaombi(){
   const list=document.getElementById('maombiList'); list.innerHTML='Inapakia...';
   const res=await fetch(API+'/api/maombi'); const data=await res.json();
   document.getElementById('count').textContent='('+data.length+')';
   if(!data.length){ list.innerHTML='<div class="ombi">Hakuna maombi</div>'; return; }
-  list.innerHTML=data.map(m=>`<div class="ombi"><b>${m.jina} (${m.trackCode})</b><br>📞 ${m.simu}<br>${m.mchezo==='basketball'?'🏀':'⚽'} ${m.timu}<br>🎯 Aina: ${m.ainaMkeka?m.ainaMkeka.join(', '):''}<br>💰 ${m.kiasi||'-'} | Status: ${m.status}<br><input id="jibu-${m.id}" placeholder="Jibu la admin" style="color:#000;padding:8px;margin-top:6px"><input id="mkeka-${m.id}" placeholder="Code ya Mkeka - MK1234" style="color:#000;padding:8px;margin-top:4px"><button onclick="jibuOmbi('${m.id}')" style="background:#00c853;color:#fff;border:none;padding:9px;border-radius:8px;margin-top:6px;width:100%">JIBU + TUMA MKEKA CODE</button><button onclick="futaOmbi('${m.id}')" style="background:red;color:#fff;border:none;padding:6px;border-radius:6px;margin-top:6px">Futa</button></div>`).join('');
+  list.innerHTML=data.map(m=>`<div class="ombi"><b>${m.jina} (${m.trackCode})</b><br>📞 ${m.simu}<br>${m.mchezo==='basketball'?'🏀':'⚽'} ${m.mchezo}<br>🎯 Aina aliyoomba: ${m.ainaMkeka?m.ainaMkeka.join(', '):''}<br>💰 ${m.kiasi||'-'} | Status: ${m.status}<br><small>Mechi uliyochagua kama Admin: ${mechiYaAdmin||'Bado hujachagua'}</small><br><input id="jibu-${m.id}" placeholder="Jibu la admin - mfano: Yanga vs Simba - No Red Card" style="color:#000;padding:8px;margin-top:6px" value="${mechiYaAdmin?mechiYaAdmin+' - '+(m.ainaMkeka?m.ainaMkeka.join(', ')):''}"><input id="mkeka-${m.id}" placeholder="Code ya Mkeka - MK1234" style="color:#000;padding:8px;margin-top:4px"><button onclick="jibuOmbi('${m.id}')" style="background:#00c853;color:#fff;border:none;padding:9px;border-radius:8px;margin-top:6px;width:100%">JIBU + TUMA MKEKA CODE</button><button onclick="futaOmbi('${m.id}')" style="background:red;color:#fff;border:none;padding:6px;border-radius:6px;margin-top:6px">Futa</button></div>`).join('');
 }
 async function jibuOmbi(id){
   const jibu=document.getElementById('jibu-'+id).value||'Mkeka wako umetengenezwa';
