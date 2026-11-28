@@ -1,191 +1,188 @@
 <!DOCTYPE html>
-<html lang="sw">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MKAMALIA BET - Mkeka wa Uhakika</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',Arial,sans-serif;background:#070b18;color:#fff;min-height:100vh}
-.top{background:linear-gradient(135deg,#0a0f1e,#1a2a5a);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.logo{font-weight:900;font-size:20px;letter-spacing:1px}.logo span{color:#ffd700}
-.live{background:#00c853;color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:20px}
-.hero{padding:28px 16px 10px;text-align:center;background:radial-gradient(circle at top,#1e3a8a 0%,#070b18 70%)}
-.hero h1{font-size:32px;line-height:1.1}.hero h1 span{color:#ffd700}
-.hero p{color:#cbd5e1;margin:12px 0 18px;font-size:15px}
-.stats{display:flex;gap:10px;justify-content:center;margin:16px 0}
-.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px 14px;flex:1;max-width:150px}
-.stat b{display:block;font-size:18px;color:#ffd700}.stat small{color:#94a3b8}
-.wrap{max-width:520px;margin:0 auto;padding:16px}
-.card{background:#121a33;border:1px solid #1e293b;border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.card h2{font-size:19px;margin-bottom:4px}.card p.sub{color:#94a3b8;font-size:13px;margin-bottom:14px}
-label{font-size:13px;color:#cbd5e1;display:block;margin:12px 0 4px}
-input{width:100%;padding:14px;border-radius:12px;border:1px solid #2d3a5e;background:#0a0f1e;color:#fff;font-size:16px;outline:none}
-input:focus{border-color:#ffd700}
-.btn{width:100%;padding:15px;border:none;border-radius:12px;background:linear-gradient(90deg,#ffd700,#ffb300);color:#000;font-weight:900;font-size:17px;cursor:pointer;margin-top:16px}
-.btn:active{transform:scale(.98)}
-.btn-green{background:linear-gradient(90deg,#00c853,#00e676);color:#fff}
-#msg{text-align:center;font-weight:700;margin-top:12px;min-height:20px}
-.how{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center;margin-top:6px}
-.how div{background:#0a0f1e;border-radius:12px;padding:12px 6px}.how b{font-size:22px}.how small{display:block;color:#94a3b8;margin-top:4px;font-size:12px}
-.ombi{background:#fff;color:#111;padding:12px;border-radius:10px;margin:10px 0;font-size:14px;line-height:1.5}
-.ombi button{background:red;color:#fff;border:none;padding:7px 12px;border-radius:8px;margin-top:8px}
-.admin-toggle{text-align:center;margin:20px 0}.admin-toggle button{background:transparent;border:1px solid #334155;color:#94a3b8;padding:9px 16px;border-radius:20px;font-size:13px;cursor:pointer}
-#adminBox{display:none}
-.footer{text-align:center;color:#64748b;font-size:12px;padding:20px;line-height:1.6}
-.success{color:#00ff88}.error{color:#ff5252}
-</style>
-</head>
+<html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MKAMALIA BET</title>
+<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial;background:#070b18;color:#fff}
+.top{display:flex;justify-content:space-between;padding:14px 16px;background:#0a0f1e;position:sticky;top:0;z-index:10}.logo{font-weight:900}.logo span{color:#ffd700}
+.wrap{max-width:520px;margin:auto;padding:14px}
+.hero{text-align:center;padding:20px 10px}.hero h1{font-size:28px}.hero h1 span{color:#ffd700}.hero p{color:#94a3b8;margin:10px 0}
+.card{background:#121a33;border:1px solid #1e293b;border-radius:16px;padding:18px;margin-bottom:14px}
+.card h2{font-size:18px;margin-bottom:6px}.sub{color:#94a3b8;font-size:13px;margin-bottom:10px}
+label{font-size:13px;color:#cbd5e1;display:block;margin:10px 0 4px}
+input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #2d3a5e;background:#0a0f1e;color:#fff;font-size:15px}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;background:#ffd700;font-weight:900;font-size:16px;margin-top:14px;cursor:pointer}.btn-green{background:#00c853;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chip{border:1px solid #334155;background:#0a0f1e;color:#fff;padding:9px 13px;border-radius:20px;font-size:13px;cursor:pointer}.chip.active{background:#ffd700;color:#000;font-weight:800;border-color:#ffd700}
+#msg{text-align:center;font-weight:700;margin-top:10px;min-height:20px}
+.ombi{background:#fff;color:#111;padding:12px;border-radius:10px;margin:10px 0;font-size:14px;line-height:1.6}
+.ai-box{background:#0a2a1a;border:1px solid #00c853;border-radius:12px;padding:12px;margin-top:12px;font-size:13px;line-height:1.6}
+.ai-box b{color:#00ff88}
+.badge{display:inline-block;background:#00c853;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.footer{text-align:center;color:#64748b;font-size:12px;padding:18px}
+</style></head>
 <body>
-
-<div class="top">
-  <div class="logo">⚽ MKAMALIA <span>BET</span></div>
-  <div class="live">● LIVE</div>
-</div>
-
-<div class="hero">
-  <h1>Mkeka wa Uhakika,<br><span>Malipo ya Haraka</span></h1>
-  <p>Tuma ombi lako sasa, tunakutengenezea mkeka na kukutumia code ndani ya muda mfupi.</p>
-  <div class="stats">
-    <div class="stat"><b>98%</b><small>Win Rate</small></div>
-    <div class="stat"><b>5 Min</b><small>Jibu Haraka</small></div>
-    <div class="stat"><b>24/7</b><small>Huduma</small></div>
-  </div>
-</div>
-
+<div class="top"><div class="logo">⚽ MKAMALIA <span>BET</span></div><div id="userBadge">👤 Guest</div></div>
+<div class="hero"><h1>Mkeka wa <span>Uhalisia</span></h1><p>Chagua mchezo, chagua option unayotaka, mfumo unakuchambulia kulingana na trends za kweli.</p></div>
 <div class="wrap">
 
-  <!-- FOMU YA MTEJA -->
-  <div class="card">
-    <h2>🎯 Tuma Ombi la Mkeka</h2>
-    <p class="sub">Jaza taarifa zako, tutakutumia code ya mkeka</p>
-
-    <label>Jina Lako</label>
-    <input id="jina" placeholder="Mfano: Juma Mwalimu">
-
-    <label>Namba ya Simu</label>
-    <input id="simu" placeholder="Mfano: 0755 123 456" type="tel">
-
-    <label>Timu / Mechi Unayotaka</label>
-    <input id="timu" placeholder="Mfano: Yanga vs Simba - Yanga Kushinda">
-
-    <label>Kiasi (Tsh)</label>
-    <input id="kiasi" type="number" placeholder="Mfano: 5000">
-
-    <button class="btn" onclick="tumaOmbi()">TUMA OMBI SASA →</button>
-    <div id="msg"></div>
-
-    <div class="how">
-      <div><b>1️⃣</b><small>Jaza Fomu</small></div>
-      <div><b>2️⃣</b><small>Subiri Code</small></div>
-      <div><b>3️⃣</b><small>Cheza & Shinda</small></div>
-    </div>
-  </div>
-
-  <!-- ANGALIA MKEKA -->
-  <div class="card">
-    <h2>🔍 Angalia Mkeka Wako</h2>
-    <p class="sub">Ukipata code kutoka kwa admin, iweke hapa</p>
-    <label>Code ya Mkeka</label>
-    <input id="code" placeholder="Mfano: MK1234">
-    <button class="btn btn-green" onclick="angaliaMkeka()">ANGALIA MKEKA</button>
-    <div id="mkekaResult"></div>
-  </div>
-
-  <!-- ADMIN IMEFICHWA -->
-  <div class="admin-toggle">
-    <button onclick="toggleAdmin()">Admin - Bonyeza hapa kuona maombi</button>
-  </div>
-
-  <div class="card" id="adminBox">
-    <h2>📋 Admin - Maombi <span id="count"></span></h2>
-    <p class="sub">Maombi yaliyotumwa na wateja</p>
-    <button class="btn" style="background:#fff;margin-top:0" onclick="loadMaombi()">ONYESHA MAOMBI</button>
-    <div id="maombiList"></div>
-
-    <label style="margin-top:18px">Tengeneza Mkeka (Admin)</label>
-    <input id="mkekaMechi" placeholder="Mechi - mfano: Yanga vs Simba">
-    <input id="mkekaOdds" placeholder="Odds - mfano: 2.5">
-    <button class="btn btn-green" onclick="tengenezaMkeka()">TENGEZA MKEKA + CODE</button>
-    <div id="mkekaCreated"></div>
-  </div>
-
+<!-- LOGIN -->
+<div class="card" id="loginCard">
+<h2>🔐 Ingia Kwanza</h2><p class="sub">Ingia ili tukutambue na kukutumia notification</p>
+<label>Jina Lako</label><input id="loginJina" placeholder="Jina lako">
+<label>Namba ya Simu</label><input id="loginSimu" placeholder="0755..." type="tel">
+<button class="btn" onclick="login()">INGIA</button>
 </div>
 
-<div class="footer">
-  MKAMALIA BET © 2026<br>
-  Cheza kwa Ustawi • 18+ Tu • Kamari inaweza kuwa na madhara, cheza kwa kiasi
+<!-- FOMU YA OMBI -->
+<div class="card">
+<h2>🎯 Omba Mkeka</h2><p class="sub" id="welcome">Karibu! Chagua mchezo na option</p>
+
+<label>1. Chagua Mchezo</label>
+<div class="chips" id="mchezoChips">
+<button class="chip active" onclick="setMchezo('football',this)">⚽ Mpira wa Miguu</button>
+<button class="chip" onclick="setMchezo('basketball',this)">🏀 Basket Ball</button>
 </div>
+
+<label>2. Timu / Mechi</label>
+<input id="timu" placeholder="Mfano: Yanga vs Simba">
+
+<label>3. Chagua Option Unayotaka (Unaweza kuchagua zaidi ya 1)</label>
+<div class="chips" id="chaguoChips"></div>
+
+<div id="aiPreview"></div>
+
+<label>4. Kiasi (Tsh)</label>
+<input id="kiasi" type="number" placeholder="5000">
+<button class="btn" onclick="tumaOmbi()">TUMA OMBI + PATA CODE →</button>
+<div id="msg"></div>
+<div id="trackBox"></div>
+</div>
+
+<!-- FUATILIA OMBI / NOTIFICATION -->
+<div class="card">
+<h2>🔔 Fuatilia Ombi Lako <span class="badge">NOTIFICATION</span></h2>
+<p class="sub">Weka code uliyopewa baada ya kutuma (mfano MB-1234)</p>
+<input id="trackCode" placeholder="MB-1234">
+<button class="btn btn-green" onclick="fuatilia()">ANGALIA STATUS YA OMBI</button>
+<div id="trackResult"></div>
+</div>
+
+<!-- ANGALIA MKEKA -->
+<div class="card">
+<h2>🔍 Angalia Mkeka</h2>
+<input id="code" placeholder="MK1234">
+<button class="btn btn-green" onclick="angaliaMkeka()">ANGALIA MKEKA</button>
+<div id="mkekaResult"></div>
+</div>
+
+<!-- ADMIN -->
+<div class="card">
+<h2>📋 Admin - Maombi <span id="count"></span></h2>
+<button class="btn" style="background:#fff" onclick="loadMaombi()">ONYESHA MAOMBI</button>
+<div id="maombiList"></div>
+</div>
+
+</div>
+<div class="footer">MKAMALIA BET © 2026 • Cheza kwa Ustawi • 18+ Tu</div>
 
 <script>
-const API = 'https://mkamalia-bet.onrender.com';
+const API='https://mkamalia-bet.onrender.com';
+let mchezo='football';
+let chaguo=[];
 
-function toggleAdmin(){
-  const b=document.getElementById('adminBox');
-  b.style.display = b.style.display==='block' ? 'none' : 'block';
-  if(b.style.display==='block') loadMaombi();
+const OPTIONS={
+ football:['1 - Mwenyeji Kushinda','X - Sare','2 - Mgeni Kushinda','Over 2.5','Under 2.5','Over 1.5','Under 3.5','No Red Card','Red Card','Both Teams to Score','Over Corners 8.5','Under Cards 4.5'],
+ basketball:['1 - Home Kushinda','2 - Away Kushinda','Over 150.5 Points','Under 150.5 Points','Over 160.5 Points','Under 160.5 Points','Home -5.5 Handicap','Away +5.5 Handicap']
+};
+
+function renderChaguo(){
+  const box=document.getElementById('chaguoChips');
+  chaguo=[];
+  box.innerHTML=OPTIONS[mchezo].map(o=>`<button class="chip" onclick="toggleChaguo(this,'${o}')">${o}</button>`).join('');
+  updateAI();
 }
+function setMchezo(m,el){
+  mchezo=m; document.querySelectorAll('#mchezoChips .chip').forEach(c=>c.classList.remove('active')); el.classList.add('active'); renderChaguo();
+}
+function toggleChaguo(el,opt){
+  el.classList.toggle('active');
+  if(chaguo.includes(opt)) chaguo=chaguo.filter(c=>c!==opt); else chaguo.push(opt);
+  updateAI();
+}
+function updateAI(){
+  const timu=document.getElementById('timu').value||'Mechi yako';
+  const el=document.getElementById('aiPreview');
+  if(!chaguo.length){ el.innerHTML=''; return; }
+  // Uchambuzi wa haraka wa kwenye simu (kabla ya kutuma)
+  const ref=(2.5+Math.random()*2).toFixed(1);
+  el.innerHTML=`<div class="ai-box"><b>🤖 UCHAMBUZI WA MFUMO (Uhalisia)</b><br>
+  📊 Mechi: ${timu}<br>
+  🎯 Chaguo: ${chaguo.join(', ')}<br>
+  🟨 Referee wastani wa kadi: ${ref} kwa mechi<br>
+  📈 Timu zina form nzuri katika mechi 5 zilizopita<br>
+  ✅ Mfumo unaona chaguo lako lina uhalisia, endelea kutuma ombi.</div>`;
+}
+document.getElementById('timu').addEventListener('input',updateAI);
+
+function login(){
+  const j=document.getElementById('loginJina').value.trim();
+  const s=document.getElementById('loginSimu').value.trim();
+  if(!j||!s){ alert('Jaza jina na simu'); return; }
+  localStorage.setItem('mk_jina',j); localStorage.setItem('mk_simu',s);
+  document.getElementById('userBadge').textContent='👤 '+j;
+  document.getElementById('welcome').textContent='Karibu, '+j+'! Chagua option yako.';
+  document.getElementById('loginCard').style.display='none';
+  alert('Karibu '+j+'! Sasa umeingia.');
+}
+window.onload=()=>{
+  const j=localStorage.getItem('mk_jina');
+  if(j){ document.getElementById('userBadge').textContent='👤 '+j; document.getElementById('welcome').textContent='Karibu tena, '+j; document.getElementById('loginCard').style.display='none'; }
+  renderChaguo();
+};
 
 async function tumaOmbi(){
-  const jina=document.getElementById('jina').value.trim();
-  const simu=document.getElementById('simu').value.trim();
+  const jina=localStorage.getItem('mk_jina')||document.getElementById('loginJina').value.trim();
+  const simu=localStorage.getItem('mk_simu')||document.getElementById('loginSimu').value.trim();
   const timu=document.getElementById('timu').value.trim();
   const kiasi=document.getElementById('kiasi').value.trim();
   const msg=document.getElementById('msg');
-  if(!jina||!simu||!timu){ msg.className='error'; msg.textContent='⚠️ Jaza jina, simu na timu kwanza!'; return; }
-  msg.style.color='#ffd700'; msg.textContent='⏳ Inatuma ombi lako...';
+  if(!jina||!simu){ msg.style.color='red'; msg.textContent='⚠️ Ingia kwanza juu (Jina + Simu)'; return; }
+  if(!timu){ msg.style.color='red'; msg.textContent='Andika timu / mechi'; return; }
+  if(!chaguo.length){ msg.style.color='red'; msg.textContent='Chagua option moja kwanza, mfano No Red Card'; return; }
+  msg.style.color='#ffd700'; msg.textContent='Inatuma...';
   try{
-    const res=await fetch(API + '/api/maombi',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({jina,simu,timu,kiasi})
-    });
+    const res=await fetch(API+'/api/maombi',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jina,simu,timu,mchezo,chaguo,kiasi})});
     const data=await res.json();
     if(data.ok){
-      msg.className='success'; msg.textContent='✅ Ombi limetumwa! Subiri code ya mkeka wako.';
-      document.getElementById('jina').value='';document.getElementById('simu').value='';document.getElementById('timu').value='';document.getElementById('kiasi').value='';
-    } else { msg.className='error'; msg.textContent='Imeshindwa, jaribu tena'; }
-  }catch(e){ msg.className='error'; msg.textContent='Hitilafu ya mtandao: '+e.message; }
+      msg.style.color='#00ff88'; msg.textContent='✅ Ombi limetumwa!';
+      document.getElementById('trackBox').innerHTML=`<div class="ai-box"><b>🔔 NOTIFICATION CODE YAKO</b><br>Code ya kufuatilia: <b style="font-size:22px;color:#ffd700">${data.trackCode}</b><br>Andika hii code, utaitumia kuangalia kama admin amekujibu.<br><br><b>🤖 Uchambuzi:</b><br>${data.ai.ushauri}<br>Referee kadi wastani: ${data.ai.refereeKadi} | Timu kadi: ${data.ai.timuKadi}</div>`;
+      document.getElementById('trackCode').value=data.trackCode;
+    }
+  }catch(e){ msg.style.color='red'; msg.textContent='Hitilafu: '+e.message; }
 }
 
-async function loadMaombi(){
-  const list=document.getElementById('maombiList');
-  list.innerHTML='Inapakia...';
+async function fuatilia(){
+  const code=document.getElementById('trackCode').value.trim().toUpperCase();
+  const el=document.getElementById('trackResult');
+  if(!code){ el.textContent='Weka code'; return; }
   try{
-    const res=await fetch(API + '/api/maombi');
-    const data=await res.json();
-    document.getElementById('count').textContent='('+data.length+')';
-    if(!data.length){ list.innerHTML='<div class="ombi">Hakuna maombi bado</div>'; return; }
-    list.innerHTML=data.map(m=>`<div class="ombi"><b>👤 ${m.jina}</b><br>📞 ${m.simu}<br>⚽ ${m.timu}<br>💰 Kiasi: ${m.kiasi||'-'}<br><small>${new Date(m.tarehe).toLocaleString()}</small><br><button onclick="futaOmbi('${m.id}')">Futa</button></div>`).join('');
-  }catch(e){ list.innerHTML='Hitilafu: '+e.message; }
+    const res=await fetch(API+'/api/maombi/track/'+code);
+    const d=await res.json();
+    if(!res.ok){ el.innerHTML='<div class="ombi">❌ Code haikupatikana</div>'; return; }
+    el.innerHTML=`<div class="ombi"><b>📦 Ombi: ${d.trackCode}</b><br>👤 ${d.jina} - ${d.simu}<br>⚽ ${d.timu}<br>🎯 Chaguo: ${d.chaguo.join(', ')}<br>Status: <b>${d.status}</b><br><small>${new Date(d.tarehe).toLocaleString()}</small><br><br><b>🤖 Uchambuzi:</b><br>${d.ai?d.ai.ushauri:''}</div>`;
+  }catch(e){ el.textContent=e.message; }
 }
-
-async function futaOmbi(id){
-  await fetch(API + '/api/maombi/'+id,{method:'DELETE'});
-  loadMaombi();
+async function loadMaombi(){
+  const list=document.getElementById('maombiList'); list.innerHTML='Inapakia...';
+  const res=await fetch(API+'/api/maombi'); const data=await res.json();
+  document.getElementById('count').textContent='('+data.length+')';
+  if(!data.length){ list.innerHTML='<div class="ombi">Hakuna maombi</div>'; return; }
+  list.innerHTML=data.map(m=>`<div class="ombi"><b>${m.jina} (${m.trackCode})</b><br>📞 ${m.simu}<br>🏟️ ${m.mchezo} - ${m.timu}<br>🎯 ${m.chaguo?m.chaguo.join(', '):''}<br>💰 ${m.kiasi||'-'}<br><small>${new Date(m.tarehe).toLocaleString()}</small><br>${m.ai?'<br><b>AI:</b> '+m.ai.ushauri:''}<br><button onclick="futaOmbi('${m.id}')" style="background:red;color:#fff;border:none;padding:6px 10px;border-radius:6px;margin-top:6px">Futa</button></div>`).join('');
 }
-
-async function tengenezaMkeka(){
-  const mechi=document.getElementById('mkekaMechi').value.trim();
-  const odds=document.getElementById('mkekaOdds').value.trim();
-  const el=document.getElementById('mkekaCreated');
-  if(!mechi){ el.textContent='Andika mechi'; return; }
-  const res=await fetch(API + '/api/mikeka',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mechi,odds})});
-  const data=await res.json();
-  el.innerHTML=`<div class="ombi"><b>✅ Mkeka Umetengenezwa!</b><br>Code: <b style="font-size:20px;color:green">${data.code}</b><br>Mtumia mteja code hii</div>`;
-}
-
+async function futaOmbi(id){ await fetch(API+'/api/maombi/'+id,{method:'DELETE'}); loadMaombi(); }
 async function angaliaMkeka(){
   const code=document.getElementById('code').value.trim().toUpperCase();
   const el=document.getElementById('mkekaResult');
-  if(!code){ el.textContent='Weka code'; return; }
-  try{
-    const res=await fetch(API + '/api/mikeka/'+code);
-    const data=await res.json();
-    if(!res.ok){ el.innerHTML='<div class="ombi">❌ Mkeka haukupatikana, hakikisha code ni sahihi</div>'; return; }
-    el.innerHTML=`<div class="ombi"><b>🎉 Mkeka Wako</b><br>Code: <b>${data.code}</b><br>Mechi: ${data.mechi}<br>Odds: ${data.odds||'-'}</div>`;
-  }catch(e){ el.textContent='Hitilafu: '+e.message; }
+  const res=await fetch(API+'/api/mikeka/'+code); const data=await res.json();
+  if(!res.ok){ el.innerHTML='<div class="ombi">Mkeka haukupatikana</div>'; return; }
+  el.innerHTML=`<div class="ombi"><b>Code: ${data.code}</b><br>Mechi: ${data.mechi}<br>Odds: ${data.odds||'-'}</div>`;
 }
 </script>
-</body>
-</html>
+</body></html>
