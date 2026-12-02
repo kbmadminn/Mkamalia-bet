@@ -5,136 +5,86 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ADMIN SMART - MKAMALIA BET</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial;background:#070b18;color:#fff}
-.top{background:#000;padding:16px;text-align:center;border-bottom:2px solid #ffd700}
-.top h1{color:#ffd700;font-size:26px}
-.wrap{max-width:600px;margin:auto;padding:14px}
-.card{background:#0a0f1e;border:2px solid #ffd700;border-radius:16px;padding:16px;margin-bottom:14px}
-.card h2{font-size:18px;margin-bottom:10px}
-label{font-size:13px;color:#cbd5e1;display:block;margin:10px 0 4px}
-input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #2d3a5e;background:#fff;color:#000;font-size:15px}
-.btn{width:100%;padding:14px;border:none;border-radius:12px;background:#ffd700;font-weight:900;font-size:16px;margin-top:14px;cursor:pointer}
-.btn-green{background:#00c853;color:#fff}
-.ombi{background:#fff;color:#111;padding:12px;border-radius:10px;margin:10px 0;font-size:14px;line-height:1.7}
-.notif{background:#0a2a1a;border:1px solid #00c853;border-radius:12px;padding:14px;margin-top:12px;line-height:1.6}
-.small{color:#94a3b8;font-size:13px}
+*{box-sizing:border-box;margin:0;padding:0} body{font-family:Arial;background:#070b18;color:#fff}
+#adminLogin{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.box{width:100%;max-width:420px;background:#0a0f1e;border:2px solid #ffd700;border-radius:20px;padding:22px}
+h1{text-align:center} h1 span{color:#ffd700}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #2d3a5e;margin-top:10px;background:#fff;color:#000}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;background:#ffd700;font-weight:900;margin-top:14px;cursor:pointer}
+#adminMain{display:none;max-width:800px;margin:auto;padding:14px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px;background:#0a0f1e}
+.card{background:#121a33;border:1px solid #1e293b;border-radius:16px;padding:16px;margin-top:14px}
+.ombi{background:#fff;color:#111;padding:12px;border-radius:10px;margin:10px 0;line-height:1.6}
+select{width:100%;padding:12px;border-radius:8px;margin-top:8px}
 </style>
 </head>
 <body>
-<div class="top"><h1>👑 ADMIN SMART 💰</h1></div>
-<div class="wrap">
-<div class="card">
-<h2>📩 1. Chagua User - Maombi ya Wateja</h2>
-<label>Chagua User:</label>
-<select id="userSelect"><option value="">-- Inapakia Maombi... --</option></select>
-<div id="selectedInfo" style="color:#ffd700;font-weight:700;margin-top:8px"></div>
-<div id="maombiList"></div>
-<button class="btn" id="btnReload">🔄 PAKIA MAOMBI TENA</button>
-</div>
-<div class="card">
-<h2>📊 2. Matokeo ya Uchambuzi Halisi</h2>
-<label>Analysis:</label><input id="analysisInput" placeholder="Mfumo utajaza hapa...">
-<label>Mchezo:</label><input id="mchezoInput" placeholder="Mfumo utajaza hapa...">
-<label>Kuanzia:</label><input type="date" id="kuanzia">
-<label>Mwisho:</label><input type="date" id="mwisho">
-<label>IDADI YA MECHI?</label><input type="number" id="idadi" value="3">
-<button class="btn" id="btnOmba">🤖 OMBA MECHI NA CHAMBUA AUTOMATIC</button>
-<div id="aiResult"></div>
-</div>
-<div class="card">
-<h2>🔥 3. Mkeka + Chagua Njia ya Kutuma</h2>
-<p class="small">Chagua User hapo juu kwanza, halafu jaza hapa chini</p>
-<label>Jibu kwa User:</label><input id="jibuInput" placeholder="Mkeka wako umetengenezwa...">
-<label>Code ya Mkeka - MK-XXXX:</label><input id="mkekaCodeInput" placeholder="MF: MK1234">
-<button class="btn btn-green" id="btnJibu">✅ JIBU USER NA TUMA MKEKA</button>
-<div id="msgAdmin" style="margin-top:10px;font-weight:700"></div>
+<div id="adminLogin">
+<div class="box">
+<h1>ADMIN <span>SMART</span></h1>
+<p style="text-align:center;color:#94a3b8;margin-top:8px">Ingia kama Admin kuona maombi</p>
+<input id="aUser" placeholder="Admin Username">
+<input id="aPass" type="password" placeholder="Admin Password">
+<button class="btn" id="btnAdminLogin">INGIA KAMA ADMIN</button>
+<div id="aMsg" style="text-align:center;color:#ff5252;margin-top:10px"></div>
+<p style="text-align:center;color:#64748b;font-size:12px;margin-top:12px">Default: admin / 1234</p>
 </div>
 </div>
+
+<div id="adminMain">
+<div class="top"><div>ADMIN <span style="color:#ffd700">SMART</span></div><span id="btnAdminLogout" style="color:#ff5252;cursor:pointer">Toka</span></div>
+<div class="card"><h2>👤 Chagua User</h2><select id="userSelect"><option value="">Wote</option></select><p id="userInfo" style="margin-top:10px;color:#94a3b8">Chagua user kuona taarifa</p></div>
+<div class="card"><h2>📊 Matokeo ya Uchambuzi Halisi - Maombi ya Wateja</h2><button class="btn" id="btnRefresh">REFRESH MAOMBI</button><div id="maombiList"></div></div>
+<div class="card"><h2>✍️ Jibu Ombi</h2><input id="jibuTrack" placeholder="Track Code ya ombi"><input id="jibuText" placeholder="Andika jibu lako kwa mteja"><input id="mkekaCode" placeholder="Weka Mkeka Code"><button class="btn" id="btnJibu" style="background:#00c853;color:#fff">TUMA JIBU</button><div id="jibuMsg" style="margin-top:10px"></div></div>
+</div>
+
 <script>
 var API = 'https://mkamalia-bet.onrender.com';
-var maombiData = [];
-var selectedOmbi = null;
-function safe(v){ if(v === undefined || v === null || v === '') return 'Hakuna'; return v; }
-function getJina(m){ return m.jina || m.name || m.userName || m.username || 'Hakuna'; }
-function getSimu(m){ return m.simu || m.phone || m.tel || m.namba || 'Hakuna'; }
-function getTrack(m){ return m.trackCode || m.code || m.track || m.idCode || 'Hakuna'; }
-function getAina(m){
-  if(m.ainaMkeka && m.ainaMkeka.length) return m.ainaMkeka.join(', ');
-  if(m.aina && m.aina.length) return m.aina.join(', ');
-  if(typeof m.ainaMkeka === 'string') return m.ainaMkeka;
-  return 'Hakuna';
+function showAdminMain(){
+  document.getElementById('adminLogin').style.display='none';
+  document.getElementById('adminMain').style.display='block';
+  loadMaombi();
 }
-function getMchezo(m){ return m.mchezo || m.game || m.sport || 'Hakuna'; }
+function doAdminLogin(){
+  var u = document.getElementById('aUser').value.trim();
+  var p = document.getElementById('aPass').value.trim();
+  if(u==='admin' && p==='1234'){
+    try{ localStorage.setItem('mk_admin','1'); localStorage.removeItem('mk_user'); }catch(e){}
+    showAdminMain();
+  } else { document.getElementById('aMsg').textContent='Username au Password si sahihi'; }
+}
 function loadMaombi(){
-  var sel = document.getElementById('userSelect');
-  var list = document.getElementById('maombiList');
-  sel.innerHTML = '<option value="">Inapakia...</option>';
-  list.innerHTML = '<p class="small">Inapakia maombi...</p>';
-  fetch(API + '/api/maombi')
-  .then(function(r){ return r.json(); })
-  .then(function(data){
-    maombiData = data || [];
-    if(maombiData.length === 0){
-      sel.innerHTML = '<option value="">Hakuna maombi bado</option>';
-      list.innerHTML = '<div class="ombi">Hakuna maombi ya wateja bado. Mteja akituma ombi, litaonekana hapa.</div>';
-      return;
-    }
-    sel.innerHTML = '<option value="">-- Chagua User --</option>';
-    list.innerHTML = '';
-    for(var i=0;i<maombiData.length;i++){
-      var m = maombiData[i];
-      var jina = getJina(m);
-      var simu = getSimu(m);
-      var track = getTrack(m);
-      var aina = getAina(m);
-      var mchezo = getMchezo(m);
-      var kiasi = m.kiasi || m.amount || 'Hakuna';
-      var opt = document.createElement('option');
-      opt.value = m.id;
-      opt.textContent = jina + ' - ' + simu + ' - ' + track + ' - ' + aina;
-      sel.appendChild(opt);
-      var div = document.createElement('div');
-      div.className = 'ombi';
-      div.innerHTML = '<b>' + jina + ' (' + track + ')</b><br>Tel: ' + simu + '<br>Mchezo: ' + mchezo + '<br>Aina: ' + aina + '<br>Kiasi: ' + kiasi + '<br>Status: ' + safe(m.status);
-      list.appendChild(div);
-    }
-  })
-  .catch(function(e){ list.innerHTML = '<div class="ombi">Hitilafu: ' + e.message + '</div>'; });
-}
-function onSelectUser(){
-  var sel = document.getElementById('userSelect');
-  var id = parseInt(sel.value);
-  if(!id){ selectedOmbi = null; document.getElementById('selectedInfo').textContent = ''; return; }
-  for(var i=0;i<maombiData.length;i++){ if(maombiData[i].id === id){ selectedOmbi = maombiData[i]; break; } }
-  if(selectedOmbi){
-    var aina = getAina(selectedOmbi);
-    document.getElementById('selectedInfo').textContent = '✅ Umemchagua: ' + getJina(selectedOmbi) + ' | ' + getSimu(selectedOmbi) + ' | ' + getTrack(selectedOmbi);
-    document.getElementById('mchezoInput').value = getMchezo(selectedOmbi) + ' - ' + aina;
-    document.getElementById('jibuInput').value = getMchezo(selectedOmbi) + ' - ' + aina;
-    document.getElementById('analysisInput').value = 'Mteja: ' + getJina(selectedOmbi) + ' anaomba ' + aina;
-  }
-}
-function jibuUser(){
-  if(!selectedOmbi){ alert('Chagua User kwanza hapo juu!'); return; }
-  var jibu = document.getElementById('jibuInput').value.trim();
-  var mkekaCode = document.getElementById('mkekaCodeInput').value.trim().toUpperCase();
-  var msg = document.getElementById('msgAdmin');
-  if(!mkekaCode){ alert('Weka Code ya Mkeka - MF: MK1234'); return; }
-  if(!jibu){ jibu = 'Mkeka wako umetengenezwa'; }
-  msg.style.color = '#ffd700'; msg.textContent = 'Inatuma jibu...';
-  fetch(API + '/api/maombi/' + selectedOmbi.id + '/jibu', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({jibu:jibu, message:jibu, mkekaCode:mkekaCode, codeMkeka:mkekaCode, mkCode:mkekaCode}) })
+  fetch(API + '/api/admin/maombi')
   .then(function(r){ return r.json(); })
   .then(function(d){
-    if(d.ok){ msg.style.color = '#00ff88'; msg.textContent = '✅ Umemjibu ' + getJina(selectedOmbi) + ' na Code ' + mkekaCode; loadMaombi(); }
-    else { msg.textContent = 'Hitilafu: ' + (d.error || 'Imeshindikana'); }
-  });
+    var list = d.maombi || d || [];
+    var box = document.getElementById('maombiList');
+    var sel = document.getElementById('userSelect');
+    if(!list.length){ box.innerHTML='<div class="ombi">Hakuna maombi bado</div>'; return; }
+    box.innerHTML = list.map(function(m){ return '<div class="ombi"><b>'+(m.jina||'')+'</b> - '+(m.simu||'')+'<br>Mchezo: '+(m.mchezo||'')+'<br>Aina: '+(m.ainaMkeka?m.ainaMkeka.join(', '):'')+'<br>Track: <b>'+(m.trackCode||'')+'</b> | Status: '+(m.status||'')+'<br><button onclick="document.getElementById(\'jibuTrack\').value=\''+(m.trackCode||'')+'\'" style="margin-top:8px;padding:8px;border-radius:8px;border:none;background:#ffd700;font-weight:700;cursor:pointer">Jibu Hili</button></div>'; }).join('');
+    sel.innerHTML = '<option value="">Wote</option>' + list.map(function(m){ return '<option value="'+m.simu+'">'+m.jina+' - '+m.simu+'</option>'; }).join('');
+  }).catch(function(e){ document.getElementById('maombiList').innerHTML='<div class="ombi">Hitilafu ku-load: '+e.message+'</div>'; });
 }
-document.getElementById('userSelect').onchange = function(){ onSelectUser(); };
-document.getElementById('btnReload').onclick = function(){ loadMaombi(); };
-document.getElementById('btnJibu').onclick = function(){ jibuUser(); };
-document.getElementById('btnOmba').onclick = function(){ document.getElementById('aiResult').innerHTML = '<div class="notif"><b>MFUMO UMECHAMBUA</b><br>Mchezo umechaguliwa, angalia maombi ya User hapo juu na jibu na Mkeka.</div>'; };
-loadMaombi();
+document.getElementById('btnAdminLogin').onclick = doAdminLogin;
+document.getElementById('btnAdminLogout').onclick = function(){ try{ localStorage.removeItem('mk_admin'); }catch(e){} location.reload(); };
+document.getElementById('btnRefresh').onclick = loadMaombi;
+document.getElementById('btnJibu').onclick = function(){
+  var track = document.getElementById('jibuTrack').value.trim();
+  var jibu = document.getElementById('jibuText').value.trim();
+  var code = document.getElementById('mkekaCode').value.trim();
+  if(!track || !jibu || !code){ document.getElementById('jibuMsg').textContent='Jaza Track, Jibu na Mkeka Code'; return; }
+  fetch(API + '/api/admin/jibu', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({trackCode:track, jibu:jibu, mkekaCode:code})})
+  .then(function(r){ return r.json(); })
+  .then(function(d){ document.getElementById('jibuMsg').textContent = d.ok ? 'Jibu limetumwa!' : (d.error||'Imeshindikana'); if(d.ok) loadMaombi(); });
+};
+try{
+  if(localStorage.getItem('mk_admin')==='1'){ showAdminMain(); }
+  else { document.getElementById('adminLogin').style.display='flex'; document.getElementById('adminMain').style.display='none'; }
+}catch(e){}
+document.getElementById('userSelect').onchange = function(){
+  var v = this.value;
+  document.getElementById('userInfo').textContent = v ? 'Umechagua: '+v : 'Wote wamechaguliwa';
+};
 </script>
 </body>
 </html>
