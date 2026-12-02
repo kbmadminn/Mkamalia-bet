@@ -5,45 +5,91 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ADMIN SMART - MKAMALIA BET</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0} body{font-family:Arial;background:#070b18;color:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial;background:#070b18;color:#fff}
 #adminLogin{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
-.box{width:100%;max-width:420px;background:#0a0f1e;border:2px solid #ffd700;border-radius:20px;padding:22px}
-h1{text-align:center} h1 span{color:#ffd700}
-input{width:100%;padding:13px;border-radius:10px;border:1px solid #2d3a5e;margin-top:10px;background:#fff;color:#000}
-.btn{width:100%;padding:14px;border:none;border-radius:12px;background:#ffd700;font-weight:900;margin-top:14px;cursor:pointer}
-#adminMain{display:none;max-width:800px;margin:auto;padding:14px}
-.top{display:flex;justify-content:space-between;align-items:center;padding:14px;background:#0a0f1e}
-.card{background:#121a33;border:1px solid #1e293b;border-radius:16px;padding:16px;margin-top:14px}
+.login-box{width:100%;max-width:420px;background:#0a0f1e;border:2px solid #ffd700;border-radius:20px;padding:22px}
+.login-box h1{text-align:center}.login-box h1 span{color:#ffd700}
+input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #2d3a5e;background:#fff;color:#000;font-size:15px;margin-top:6px}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;background:#ffd700;font-weight:900;font-size:16px;margin-top:14px;cursor:pointer}
+#adminMain{display:none;max-width:600px;margin:auto;padding:14px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px;background:#0a0f1e;border-bottom:2px solid #ffd700}
+.card{background:#0a0f1e;border:2px solid #ffd700;border-radius:16px;padding:16px;margin-top:14px}
+.card h2{font-size:18px;margin-bottom:8px}
+label{font-size:13px;color:#cbd5e1;display:block;margin:10px 0 2px}
 .ombi{background:#fff;color:#111;padding:12px;border-radius:10px;margin:10px 0;line-height:1.6}
-select{width:100%;padding:12px;border-radius:8px;margin-top:8px}
+.notif{background:#0a2a1a;border:1px solid #00c853;border-radius:12px;padding:14px;margin-top:12px;line-height:1.6}
 </style>
 </head>
 <body>
+
+<!-- LOGIN YA ADMIN -->
 <div id="adminLogin">
-<div class="box">
+<div class="login-box">
 <h1>ADMIN <span>SMART</span></h1>
-<p style="text-align:center;color:#94a3b8;margin-top:8px">Ingia kama Admin kuona maombi</p>
-<input id="aUser" placeholder="Admin Username">
-<input id="aPass" type="password" placeholder="Admin Password">
+<p style="text-align:center;color:#94a3b8;margin-top:8px">Ingia kama Admin</p>
+<label>Admin Username</label><input id="aUser" placeholder="admin">
+<label>Admin Password</label><input id="aPass" type="password" placeholder="1234">
 <button class="btn" id="btnAdminLogin">INGIA KAMA ADMIN</button>
 <div id="aMsg" style="text-align:center;color:#ff5252;margin-top:10px"></div>
-<p style="text-align:center;color:#64748b;font-size:12px;margin-top:12px">Default: admin / 1234</p>
 </div>
 </div>
 
+<!-- ADMIN MAIN - KAMA YA ZAMANI -->
 <div id="adminMain">
-<div class="top"><div>ADMIN <span style="color:#ffd700">SMART</span></div><span id="btnAdminLogout" style="color:#ff5252;cursor:pointer">Toka</span></div>
-<div class="card"><h2>👤 Chagua User</h2><select id="userSelect"><option value="">Wote</option></select><p id="userInfo" style="margin-top:10px;color:#94a3b8">Chagua user kuona taarifa</p></div>
-<div class="card"><h2>📊 Matokeo ya Uchambuzi Halisi - Maombi ya Wateja</h2><button class="btn" id="btnRefresh">REFRESH MAOMBI</button><div id="maombiList"></div></div>
-<div class="card"><h2>✍️ Jibu Ombi</h2><input id="jibuTrack" placeholder="Track Code ya ombi"><input id="jibuText" placeholder="Andika jibu lako kwa mteja"><input id="mkekaCode" placeholder="Weka Mkeka Code"><button class="btn" id="btnJibu" style="background:#00c853;color:#fff">TUMA JIBU</button><div id="jibuMsg" style="margin-top:10px"></div></div>
+<div class="top"><div><b>ADMIN <span style="color:#ffd700">SMART</span></b></div><span id="btnAdminLogout" style="color:#ff5252;cursor:pointer">Toka</span></div>
+
+<!-- 1. CHAGUA USER -->
+<div class="card">
+<h2>📩 1. Chagua User - Maombi ya Wateja</h2>
+<label>Chagua User:</label>
+<select id="userSelect"><option>Hakuna maombi bado</option></select>
+<div id="userInfo" class="ombi">Hakuna maombi ya wateja bado. Mteja akituma ombi, litaonekana hapa.</div>
+<button class="btn" id="btnPakia">🔄 PAKIA MAOMBI TENA</button>
 </div>
 
+<!-- 2. MATOKEO YA UCHAMBUZI HALISI -->
+<div class="card">
+<h2>📊 2. Matokeo ya Uchambuzi Halisi</h2>
+<label>Analysis:</label><input id="analysisInput" placeholder="Mfumo utajaza hapa...">
+<label>Mchezo:</label><input id="mchezoInput" placeholder="Mfumo utajaza hapa...">
+<label>Kuanzia:</label><input id="kuanzia" type="date">
+<label>Mwisho:</label><input id="mwisho" type="date">
+<label>IDADI YA MECHI?</label><input id="idadiMechi" type="number" value="3">
+<button class="btn" id="btnOmba">🤖 OMBA MECHI NA CHAMBUA AUTOMATIC</button>
+<div id="chambuaResult"></div>
+</div>
+
+<!-- 3. JIBU OMBI -->
+<div class="card">
+<h2>✍️ 3. Jibu Ombi la Mteja</h2>
+<label>Track Code ya Ombi</label><input id="jibuTrack" placeholder="Mf: MK1234">
+<label>Jibu lako kwa Mteja</label><input id="jibuText" placeholder="Andika jibu">
+<label>Mkeka Code</label><input id="mkekaCode" placeholder="Weka Mkeka Code">
+<button class="btn" id="btnJibu" style="background:#00c853;color:#fff">TUMA JIBU KWA MTEJA</button>
+<div id="jibuMsg" style="margin-top:10px;font-weight:700"></div>
+</div>
+
+<!-- 4. WAGER TRACKER - KUTOKA KWENYE app.js -->
+<div class="card">
+<h2>💰 Wager Tracker</h2>
+<p id="leftText">10,000 TZS</p>
+<div style="background:#1e293b;height:14px;border-radius:20px;overflow:hidden;margin:10px 0"><div id="fill" style="background:#ffd700;height:100%;width:0%"></div></div>
+<p id="pct">0% imekamilika</p>
+<div id="list" style="margin-top:10px"></div>
+<button class="btn" id="btnReset" style="background:#ef4444;color:#fff">ANZA UPYA</button>
+</div>
+
+</div>
+
+<script src="app.js"></script>
 <script>
 var API = 'https://mkamalia-bet.onrender.com';
+
 function showAdminMain(){
   document.getElementById('adminLogin').style.display='none';
   document.getElementById('adminMain').style.display='block';
-  loadMaombi();
+  pakiaMaombi();
 }
 function doAdminLogin(){
   var u = document.getElementById('aUser').value.trim();
@@ -53,21 +99,27 @@ function doAdminLogin(){
     showAdminMain();
   } else { document.getElementById('aMsg').textContent='Username au Password si sahihi'; }
 }
-function loadMaombi(){
+function pakiaMaombi(){
   fetch(API + '/api/admin/maombi')
   .then(function(r){ return r.json(); })
   .then(function(d){
     var list = d.maombi || d || [];
-    var box = document.getElementById('maombiList');
     var sel = document.getElementById('userSelect');
-    if(!list.length){ box.innerHTML='<div class="ombi">Hakuna maombi bado</div>'; return; }
-    box.innerHTML = list.map(function(m){ return '<div class="ombi"><b>'+(m.jina||'')+'</b> - '+(m.simu||'')+'<br>Mchezo: '+(m.mchezo||'')+'<br>Aina: '+(m.ainaMkeka?m.ainaMkeka.join(', '):'')+'<br>Track: <b>'+(m.trackCode||'')+'</b> | Status: '+(m.status||'')+'<br><button onclick="document.getElementById(\'jibuTrack\').value=\''+(m.trackCode||'')+'\'" style="margin-top:8px;padding:8px;border-radius:8px;border:none;background:#ffd700;font-weight:700;cursor:pointer">Jibu Hili</button></div>'; }).join('');
-    sel.innerHTML = '<option value="">Wote</option>' + list.map(function(m){ return '<option value="'+m.simu+'">'+m.jina+' - '+m.simu+'</option>'; }).join('');
-  }).catch(function(e){ document.getElementById('maombiList').innerHTML='<div class="ombi">Hitilafu ku-load: '+e.message+'</div>'; });
+    var info = document.getElementById('userInfo');
+    if(!list.length){
+      sel.innerHTML = '<option>Hakuna maombi bado</option>';
+      info.innerHTML = 'Hakuna maombi ya wateja bado. Mteja akituma ombi, litaonekana hapa.';
+      return;
+    }
+    sel.innerHTML = list.map(function(m){ return '<option value="'+m.trackCode+'">'+m.jina+' - '+m.simu+' - '+(m.ainaMkeka?m.ainaMkeka.join(', '):'')+'</option>'; }).join('');
+    info.innerHTML = list.map(function(m){ return '<b>'+m.jina+'</b> ('+m.simu+')<br>Mchezo: '+m.mchezo+'<br>Aina: '+(m.ainaMkeka?m.ainaMkeka.join(', '):'')+'<br>Track: <b>'+m.trackCode+'</b> | Status: '+m.status+'<br><br>'; }).join('');
+  }).catch(function(e){
+    document.getElementById('userInfo').innerHTML = 'Hitilafu ku-pakia: '+e.message;
+  });
 }
 document.getElementById('btnAdminLogin').onclick = doAdminLogin;
 document.getElementById('btnAdminLogout').onclick = function(){ try{ localStorage.removeItem('mk_admin'); }catch(e){} location.reload(); };
-document.getElementById('btnRefresh').onclick = loadMaombi;
+document.getElementById('btnPakia').onclick = pakiaMaombi;
 document.getElementById('btnJibu').onclick = function(){
   var track = document.getElementById('jibuTrack').value.trim();
   var jibu = document.getElementById('jibuText').value.trim();
@@ -75,16 +127,26 @@ document.getElementById('btnJibu').onclick = function(){
   if(!track || !jibu || !code){ document.getElementById('jibuMsg').textContent='Jaza Track, Jibu na Mkeka Code'; return; }
   fetch(API + '/api/admin/jibu', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({trackCode:track, jibu:jibu, mkekaCode:code})})
   .then(function(r){ return r.json(); })
-  .then(function(d){ document.getElementById('jibuMsg').textContent = d.ok ? 'Jibu limetumwa!' : (d.error||'Imeshindikana'); if(d.ok) loadMaombi(); });
+  .then(function(d){ document.getElementById('jibuMsg').textContent = d.ok ? 'Jibu limetumwa!' : (d.error||'Imeshindikana'); if(d.ok) pakiaMaombi(); });
+};
+document.getElementById('btnOmba').onclick = function(){
+  var analysis = document.getElementById('analysisInput').value;
+  var mchezo = document.getElementById('mchezoInput').value;
+  var idadi = document.getElementById('idadiMechi').value || 3;
+  var kuanzia = document.getElementById('kuanzia').value;
+  var mwisho = document.getElementById('mwisho').value;
+  document.getElementById('chambuaResult').innerHTML = '<div class="notif">🤖 Inachambua Automatic...<br>Analysis: '+(analysis||'Auto')+'<br>Mchezo: '+(mchezo||'Football')+'<br>Kuanzia: '+kuanzia+' hadi '+mwisho+'<br>Idadi ya Mechi: '+idadi+'<br><br>Subiri kidogo, mfumo unatafuta mechi bora...</div>';
+  if(typeof analyzeMatch === 'function'){ try{ analyzeMatch(); }catch(e){} }
+};
+document.getElementById('userSelect').onchange = function(){
+  var v = this.value;
+  document.getElementById('jibuTrack').value = v;
+  if(v){ document.getElementById('userInfo').innerHTML = 'Umechagua Track: <b>'+v+'</b> - Weka jibu hapo chini na Tuma.'; }
 };
 try{
   if(localStorage.getItem('mk_admin')==='1'){ showAdminMain(); }
   else { document.getElementById('adminLogin').style.display='flex'; document.getElementById('adminMain').style.display='none'; }
 }catch(e){}
-document.getElementById('userSelect').onchange = function(){
-  var v = this.value;
-  document.getElementById('userInfo').textContent = v ? 'Umechagua: '+v : 'Wote wamechaguliwa';
-};
 </script>
 </body>
 </html>
