@@ -139,7 +139,6 @@ function toggleAina(el, opt){
 function showMain(user){
   currentUser = user;
   try{ localStorage.setItem('mk_user', JSON.stringify(user)); }catch(e){}
-  try{ localStorage.setItem('mk_admin', '0'); }catch(e){}
   try{ myTrackCode = localStorage.getItem('mk_track') || ''; }catch(e){}
   document.getElementById('loginScreen').style.display = 'none';
   document.getElementById('mainScreen').style.display = 'block';
@@ -191,14 +190,14 @@ function tumaOmbi(){
   var msg = document.getElementById('msg2');
   if(ainaMkeka.length === 0){ msg.style.color='red'; msg.textContent = 'Chagua aina ya mkeka kwanza'; return; }
   msg.style.color = '#ffd700'; msg.textContent = 'Inatuma kwa admin...';
-  fetch(API + '/api/maombi', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({jina:currentUser.jina, simu:currentUser.simu, name:currentUser.jina, phone:currentUser.simu, timu:'Admin atachagua mechi', mchezo:mchezo, ainaMkeka:ainaMkeka}) })
+  fetch(API + '/api/maombi', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({jina:currentUser.jina, simu:currentUser.simu, mchezo:mchezo, ainaMkeka:ainaMkeka}) })
   .then(function(r){ return r.json(); })
   .then(function(d){
     if(d.ok){
       msg.style.color = '#00ff88'; msg.textContent = 'Ombi limetumwa! Subiri jibu kwenye Notification hapo chini.';
-      myTrackCode = d.trackCode || d.code || '';
+      myTrackCode = d.trackCode;
       try{ localStorage.setItem('mk_track', myTrackCode); }catch(e){}
-      document.getElementById('trackResult').innerHTML = '<div class="ombi">Ombi lako limetumwa. Admin akijibu, jibu + Copy Code vitatokea hapa. Bonyeza ANGALIA JIBU LA ADMIN.</div>';
+      document.getElementById('trackResult').innerHTML = '<div class="ombi">Ombi lako limetumwa. Admin akijibu, jibu + Copy Code vitatokea hapa.</div>';
     }
   });
 }
@@ -219,21 +218,20 @@ function fuatilia(){
   fetch(API + '/api/maombi/track/' + myTrackCode)
   .then(function(r){ return r.json(); })
   .then(function(d){
-    if(d.error || (!d.trackCode && !d.code)){ el.innerHTML = '<div class="ombi">Ombi halikupatikana</div>'; return; }
-    var mkCode = d.mkekaCode || d.codeMkeka || d.mkCode || '';
-    if((d.status === 'answered' || mkCode) && mkCode){
-      lastMkekaCode = mkCode;
-      el.innerHTML = '<div class="notif"><b>✅ ADMIN AMEKUJIBU!</b><br>' + (d.jibu || d.message || 'Mkeka wako umetengenezwa') + '<br><br>Code yako ya Mkeka: <b id="mkCodeShow" style="font-size:22px;color:#ffd700">' + mkCode + '</b><br><br><button class="btn btn-copy" id="btnCopyNotif" type="button">📋 COPY CODE</button><br><small>Bonyeza COPY CODE ku-copy, halafu ucheze nayo</small></div>';
+    if(d.error || !d.trackCode){ el.innerHTML = '<div class="ombi">Ombi halikupatikana</div>'; return; }
+    if(d.status === 'answered' && d.mkekaCode){
+      lastMkekaCode = d.mkekaCode;
+      el.innerHTML = '<div class="notif"><b>✅ ADMIN AMEKUJIBU!</b><br>' + d.jibu + '<br><br>Code yako ya Mkeka: <b style="font-size:22px;color:#ffd700">' + d.mkekaCode + '</b><br><br><button class="btn btn-copy" id="btnCopyNotif" type="button">📋 COPY CODE</button></div>';
       document.getElementById('btnCopyNotif').onclick = function(){ copyMkeka(); };
     } else {
-      el.innerHTML = '<div class="ombi">Ombi lako limetumwa. Status: ' + (d.status || 'pending') + ' - Admin bado hajajibu. Ngoja kidogo halafu bonyeza tena.</div>';
+      el.innerHTML = '<div class="ombi">Ombi lako limetumwa. Status: ' + d.status + ' - Admin bado hajajibu. Ngoja kidogo halafu bonyeza tena.</div>';
     }
   });
 }
 document.getElementById('btnLogin').onclick = function(){ doLogin(); };
 document.getElementById('btnRegister').onclick = function(){ doRegister(); };
 document.getElementById('btnForgot').onclick = function(){ doForgot(); };
-document.getElementById('btnLogout').onclick = function(){ try{ localStorage.removeItem('mk_user'); localStorage.removeItem('mk_admin'); }catch(e){} location.reload(); };
+document.getElementById('btnLogout').onclick = function(){ try{ localStorage.removeItem('mk_user'); }catch(e){} location.reload(); };
 document.getElementById('btnTuma').onclick = function(){ tumaOmbi(); };
 document.getElementById('btnFuatilia').onclick = function(){ fuatilia(); };
 document.getElementById('chipFootball').onclick = function(){ mchezo = 'football'; document.getElementById('chipFootball').className = 'chip active'; document.getElementById('chipBasket').className = 'chip'; renderAina(); };
@@ -241,8 +239,8 @@ document.getElementById('chipBasket').onclick = function(){ mchezo = 'basketball
 renderAina();
 try{
   var saved = localStorage.getItem('mk_user');
-  var adm = localStorage.getItem('mk_admin');
-  if(saved && adm !== '1'){ var u = JSON.parse(saved); showMain(u); }
+  var isAdminNow = localStorage.getItem('mk_admin') === '1';
+  if(saved && !isAdminNow){ var u = JSON.parse(saved); showMain(u); }
 }catch(e){}
 </script>
 </body>
