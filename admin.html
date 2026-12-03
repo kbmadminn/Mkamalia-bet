@@ -1,196 +1,32 @@
 <!DOCTYPE html>
-<html lang="sw">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ADMIN SMART - MKAMALIA BET</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial;background:#070b18;color:#fff}
-#adminLogin{min-height:100vh;display:none;align-items:center;justify-content:center;padding:16px}
-.login-box{width:100%;max-width:420px;background:#0a0f1e;border:2px solid #ffd700;border-radius:20px;padding:22px}
-.login-box h1{text-align:center}.login-box h1 span{color:#ffd700}
-input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #2d3a5e;background:#fff;color:#000;font-size:15px;margin-top:6px}
-.btn{width:100%;padding:14px;border:none;border-radius:12px;background:#ffd700;font-weight:900;font-size:16px;margin-top:14px;cursor:pointer}
-#adminMain{display:none;max-width:600px;margin:auto;padding:14px}
-.top{display:flex;justify-content:space-between;align-items:center;padding:14px;background:#0a0f1e;border-bottom:2px solid #ffd700}
-.card{background:#0a0f1e;border:2px solid #ffd700;border-radius:16px;padding:16px;margin-top:14px}
-.card h2{font-size:18px;margin-bottom:8px}
-label{font-size:13px;color:#cbd5e1;display:block;margin:10px 0 2px}
-.ombi{background:#fff;color:#111;padding:12px;border-radius:10px;margin:10px 0;line-height:1.6}
-.notif{background:#0a2a1a;border:1px solid #00c853;border-radius:12px;padding:14px;margin-top:12px;line-height:1.6}
-</style>
-</head>
+<html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADMIN SMART</title>
+<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial;background:#070b18;color:#fff}#adminLogin{min-height:100vh;display:none;align-items:center;justify-content:center;padding:16px}.login-box{width:100%;max-width:420px;background:#0a0f1e;border:2px solid #ffd700;border-radius:20px;padding:22px}.login-box h1{text-align:center}.login-box h1 span{color:#ffd700}input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #2d3a5e;background:#fff;color:#000;margin-top:6px}.btn{width:100%;padding:14px;border:none;border-radius:12px;background:#ffd700;font-weight:900;margin-top:14px;cursor:pointer}#adminMain{display:none;max-width:600px;margin:auto;padding:14px}.top{display:flex;justify-content:space-between;padding:14px;background:#0a0f1e;border-bottom:2px solid #ffd700}.card{background:#0a0f1e;border:2px solid #ffd700;border-radius:16px;padding:16px;margin-top:14px}label{font-size:13px;color:#cbd5e1;display:block;margin:10px 0 2px}.ombi{background:#fff;color:#111;padding:12px;border-radius:10px;margin:10px 0;line-height:1.6}.notif{background:#0a2a1a;border:1px solid #00c853;border-radius:12px;padding:14px;margin-top:12px;line-height:1.6}</style></head>
 <body>
-
-<div id="adminLogin">
-<div class="login-box">
-<h1>ADMIN <span>SMART</span></h1>
-<p style="text-align:center;color:#94a3b8;margin-top:8px">Ingia kama Admin</p>
-<label>Admin Username</label><input id="aUser" placeholder="admin">
-<label>Admin Password</label><input id="aPass" type="password" placeholder="1234">
-<button class="btn" id="btnAdminLogin">INGIA KAMA ADMIN</button>
-<div id="aMsg" style="text-align:center;color:#ff5252;margin-top:10px"></div>
-</div>
-</div>
-
+<div id="adminLogin"><div class="login-box"><h1>ADMIN <span>SMART</span></h1><label>Username</label><input id="aUser" placeholder="admin"><label>Password</label><input id="aPass" type="password" placeholder="1234"><button class="btn" id="btnAdminLogin">INGIA KAMA ADMIN</button><div id="aMsg" style="color:#ff5252;text-align:center;margin-top:10px"></div></div></div>
 <div id="adminMain">
-<div class="top"><div><b>ADMIN <span style="color:#ffd700">SMART</span></b></div><span id="btnAdminLogout" style="color:#ff5252;cursor:pointer">Toka</span></div>
-
-<div class="card">
-<h2>📩 1. Chagua User - Maombi ya Wateja</h2>
-<label>Chagua User:</label>
-<select id="userSelect"><option value="">Hakuna maombi bado</option></select>
-<div id="userInfo" class="ombi">Hakuna maombi ya wateja bado.</div>
-<button class="btn" id="btnPakia">🔄 PAKIA MAOMBI TENA</button>
+<div class="top"><b>ADMIN <span style="color:#ffd700">SMART</span></b><span id="btnAdminLogout" style="color:#ff5252;cursor:pointer">Toka</span></div>
+<div class="card"><h2>📩 1. Chagua User</h2><select id="userSelect"><option value="">Hakuna maombi</option></select><div id="userInfo" class="ombi">Hakuna maombi bado.</div><button class="btn" id="btnPakia">🔄 PAKIA MAOMBI TENA</button></div>
+<div class="card"><h2>📊 2. Uchambuzi Halisi</h2><label>Analysis:</label><input id="analysisInput" readonly placeholder="Chagua User juu"><label>Mchezo:</label><input id="mchezoInput" readonly placeholder="Chagua User juu"><label>Kuanzia:</label><input id="kuanzia" type="date"><label>Mwisho:</label><input id="mwisho" type="date"><label>IDADI YA MECHI?</label><input id="idadiMechi" type="number" value="3"><button class="btn" id="btnOmba">🤖 OMBA MECHI NA CHAMBUA AUTOMATIC</button><div id="chambuaResult"></div></div>
+<div class="card"><h2>✍️ 3. Jibu Ombi</h2><label>Track Code</label><input id="jibuTrack" readonly><label>Jibu</label><input id="jibuText"><label>Mkeka Code</label><input id="mkekaCode"><button class="btn" id="btnJibu" style="background:#00c853;color:#fff">TUMA JIBU KWA MTEJA</button><div id="jibuMsg"></div></div>
+<div class="card"><h2>💰 Wager</h2><p id="leftText">10,000 TZS</p><div style="background:#1e293b;height:14px;border-radius:20px;overflow:hidden;margin:10px 0"><div id="fill" style="background:#ffd700;height:100%;width:0%"></div></div><p id="pct">0%</p><div id="list"></div><button class="btn" id="btnReset" style="background:#ef4444;color:#fff">ANZA UPYA</button></div>
 </div>
-
-<div class="card">
-<h2>📊 2. Matokeo ya Uchambuzi Halisi</h2>
-<label>Analysis:</label><input id="analysisInput" placeholder="Chagua User juu kwanza..." readonly>
-<label>Mchezo:</label><input id="mchezoInput" placeholder="Chagua User juu kwanza..." readonly>
-<label>Kuanzia:</label><input id="kuanzia" type="date">
-<label>Mwisho:</label><input id="mwisho" type="date">
-<label>IDADI YA MECHI?</label><input id="idadiMechi" type="number" value="3">
-<button class="btn" id="btnOmba">🤖 OMBA MECHI NA CHAMBUA AUTOMATIC</button>
-<div id="chambuaResult"></div>
-</div>
-
-<div class="card">
-<h2>✍️ 3. Jibu Ombi la Mteja</h2>
-<label>Track Code ya Ombi</label><input id="jibuTrack" placeholder="Itajijaza yenyewe ukichagua User" readonly>
-<label>Jibu lako kwa Mteja</label><input id="jibuText" placeholder="Itajijaza yenyewe ukibonyeza Chambua">
-<label>Mkeka Code</label><input id="mkekaCode" placeholder="Itajijaza yenyewe ukibonyeza Chambua">
-<button class="btn" id="btnJibu" style="background:#00c853;color:#fff">TUMA JIBU KWA MTEJA</button>
-<div id="jibuMsg" style="margin-top:10px;font-weight:700"></div>
-</div>
-
-<div class="card">
-<h2>💰 Wager Tracker</h2>
-<p id="leftText">10,000 TZS</p>
-<div style="background:#1e293b;height:14px;border-radius:20px;overflow:hidden;margin:10px 0"><div id="fill" style="background:#ffd700;height:100%;width:0%"></div></div>
-<p id="pct">0% imekamilika</p>
-<div id="list" style="margin-top:10px"></div>
-<button class="btn" id="btnReset" style="background:#ef4444;color:#fff">ANZA UPYA</button>
-</div>
-
-</div>
-
 <script>
-var API = 'https://mkamalia-bet.onrender.com';
-var totalWager = 10000;
-var done = Number(localStorage.getItem('mk_done')||0);
-var bets = JSON.parse(localStorage.getItem('mk_bets')||'[]');
-var allMaombi = [];
-var currentMaombi = null;
-
-function saveWager(){ localStorage.setItem('mk_done',done); localStorage.setItem('mk_bets',JSON.stringify(bets)); }
-function renderWager(){
-  var left = Math.max(0, totalWager - done);
-  document.getElementById('leftText').innerText = left.toLocaleString()+' TZS';
-  var p = Math.min(100, Math.round(done/totalWager*100));
-  document.getElementById('fill').style.width = p+'%';
-  document.getElementById('pct').innerText = p+'% imekamilika - ' + (left===0 ? '🎉 Sasa unaweza kutoa' : 'Endelea');
-  document.getElementById('list').innerHTML = bets.length ? bets.map(function(b){ return '<div class="ombi"><b>'+b.match+'</b> - '+b.pick+' @ '+b.odds+' | Dau: '+b.stake+'</div>'; }).join('') : 'Hakuna bet bado';
-}
-function showAdminMain(){
-  document.getElementById('adminLogin').style.display='none';
-  document.getElementById('adminMain').style.display='block';
-  renderWager();
-  pakiaMaombi();
-}
-function doAdminLogin(){
-  var u = document.getElementById('aUser').value.trim();
-  var p = document.getElementById('aPass').value.trim();
-  if(u==='admin' && p==='1234'){
-    localStorage.setItem('mk_admin','1');
-    localStorage.removeItem('mk_user');
-    showAdminMain();
-  } else { document.getElementById('aMsg').textContent='Username au Password si sahihi'; }
-}
-function pakiaMaombi(){
-  fetch(API + '/api/admin/maombi')
-  .then(function(r){ return r.json(); })
-  .then(function(d){
-    var list = d.maombi || d || [];
-    allMaombi = list;
-    var sel = document.getElementById('userSelect');
-    var info = document.getElementById('userInfo');
-    if(!list.length){
-      sel.innerHTML = '<option value="">Hakuna maombi bado</option>';
-      info.innerHTML = 'Hakuna maombi ya wateja bado.';
-      return;
-    }
-    sel.innerHTML = '<option value="">-- Chagua User --</option>' + list.map(function(m){ return '<option value="'+m.trackCode+'">'+m.jina+' - '+m.simu+' - '+(m.ainaMkeka?m.ainaMkeka.join(', '):'')+'</option>'; }).join('');
-    info.innerHTML = list.map(function(m){ return '<b>'+m.jina+'</b> ('+m.simu+')<br>Mchezo: '+m.mchezo+'<br>Aina: '+(m.ainaMkeka?m.ainaMkeka.join(', '):'')+'<br>Track: <b>'+m.trackCode+'</b> | Status: '+m.status+'<br><br>'; }).join('');
-    // Kama kuna ombi la kwanza na bado hujachagua, chagua la kwanza automatic ili uchambuzi ujaze
-    if(!currentMaombi && list[0]){ sel.value = list[0].trackCode; onChaguaUser(); }
-  }).catch(function(e){ document.getElementById('userInfo').innerHTML = 'Hitilafu ku-pakia: '+e.message; });
-}
-
-// === HAPA NDIPO MAWASILIANO YANAPOUNGANISHWA ===
-function onChaguaUser(){
-  var track = document.getElementById('userSelect').value;
-  if(!track){ currentMaombi = null; return; }
-  var m = null;
-  for(var i=0;i<allMaombi.length;i++){ if(allMaombi[i].trackCode===track){ m=allMaombi[i]; break; } }
-  if(!m) return;
-  currentMaombi = m;
-  // 1. Jaza uchambuzi chini kutokana na ombi la juu
-  document.getElementById('analysisInput').value = (m.ainaMkeka?m.ainaMkeka.join(', '):'') + ' - ' + m.jina;
-  document.getElementById('mchezoInput').value = m.mchezo;
-  // 2. Jaza jibu pia
-  document.getElementById('jibuTrack').value = m.trackCode;
-  document.getElementById('userInfo').innerHTML = '<b>'+m.jina+'</b> ('+m.simu+')<br>Mchezo: '+m.mchezo+'<br>Aina: '+(m.ainaMkeka?m.ainaMkeka.join(', '):'')+'<br>Track: <b>'+m.trackCode+'</b> | Status: '+m.status+'<br><br><span style="color:#00c853;font-weight:700">✅ Umeunganishwa na Uchambuzi chini - Bonyeza OMBA MECHI sasa</span>';
-  document.getElementById('chambuaResult').innerHTML = '<div class="notif">Umechagua: <b>'+m.jina+'</b> anataka <b>'+(m.ainaMkeka?m.ainaMkeka.join(', '):'')+'</b> kwenye <b>'+m.mchezo+'</b>. Bonyeza OMBA MECHI NA CHAMBUA AUTOMATIC hapo chini.</div>';
-  // Weka tarehe za leo automatic kama hazijajazwa
-  if(!document.getElementById('kuanzia').value){ var t=new Date(); document.getElementById('kuanzia').value = t.toISOString().slice(0,10); }
-  if(!document.getElementById('mwisho').value){ var t2=new Date(); t2.setDate(t2.getDate()+2); document.getElementById('mwisho').value = t2.toISOString().slice(0,10); }
-}
-
-function ombaNaChambua(){
-  if(!currentMaombi){
-    document.getElementById('chambuaResult').innerHTML = '<div class="ombi">Chagua User kwanza hapo juu (Namba 1).</div>';
-    return;
-  }
-  var m = currentMaombi;
-  var idadi = parseInt(document.getElementById('idadiMechi').value || '3');
-  var aina = m.ainaMkeka ? m.ainaMkeka.join(', ') : 'Over';
-  // Tengeneza mechi za mfano kulingana na aina aliyoomba mteja
-  var mechiList = [];
-  if(m.mchezo==='basketball'){
-    mechiList = ['Lakers vs Celtics','Bulls vs Heat','Warriors vs Nets','Bucks vs 76ers','Mavericks vs Suns'];
-  } else {
-    mechiList = ['Man City vs Arsenal','Real Madrid vs Barcelona','Simba vs Yanga','Chelsea vs Liverpool','Bayern vs Dortmund'];
-  }
-  var picked = mechiList.slice(0, idadi);
-  var mkekaCode = 'MK' + Math.floor(1000 + Math.random()*9000);
-  var jibu = 'Karibu '+m.jina+', nimekuchambulia ' + idadi + ' mechi za ' + m.mchezo + ' (' + aina + '). ' + picked.join(' | ') + '. Tumia code hii kuweka mkeka.';
-  // Jaza matokeo
-  document.getElementById('chambuaResult').innerHTML = '<div class="notif"><b>✅ UCHAMBUZI UMEKAMILIKA</b><br>Mteja: '+m.jina+'<br>Mchezo: '+m.mchezo+'<br>Aina aliyoomba: '+aina+'<br>Mechi zilizochambuliwa ('+idadi+'): <br><b>'+picked.join('<br>')+'</b><br><br>Mkeka Code: <b style="color:#ffd700;font-size:20px">'+mkekaCode+'</b><br><br><span style="color:#00ff88">Jibu na Code vimejazwa automatic hapo chini (Namba 3) - Bonyeza TUMA JIBU</span></div>';
-  // Jaza sehemu ya 3 automatic - hii ndio mawasiliano
-  document.getElementById('jibuText').value = jibu;
-  document.getElementById('mkekaCode').value = mkekaCode;
-  document.getElementById('analysisInput').value = aina + ' - ' + picked.join(', ');
-}
-
-document.getElementById('btnAdminLogin').onclick = doAdminLogin;
-document.getElementById('btnAdminLogout').onclick = function(){ localStorage.removeItem('mk_admin'); location.reload(); };
-document.getElementById('btnPakia').onclick = pakiaMaombi;
-document.getElementById('btnReset').onclick = function(){ if(confirm('Anza upya?')){ done=0; bets=[]; saveWager(); renderWager(); } };
-document.getElementById('userSelect').onchange = onChaguaUser;
-document.getElementById('btnOmba').onclick = ombaNaChambua;
-document.getElementById('btnJibu').onclick = function(){
-  var track = document.getElementById('jibuTrack').value.trim();
-  var jibu = document.getElementById('jibuText').value.trim();
-  var code = document.getElementById('mkekaCode').value.trim();
-  if(!track || !jibu || !code){ document.getElementById('jibuMsg').textContent='Kwanza chagua User juu, halafu bonyeza OMBA MECHI - Jibu litajijaza'; return; }
-  fetch(API + '/api/admin/jibu', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({trackCode:track, jibu:jibu, mkekaCode:code})})
-  .then(function(r){ return r.json(); })
-  .then(function(d){ document.getElementById('jibuMsg').textContent = d.ok ? 'Jibu limetumwa kwa '+ (currentMaombi?currentMaombi.jina:'mteja') +'!' : (d.error||'Imeshindikana'); if(d.ok) pakiaMaombi(); });
-};
-if(localStorage.getItem('mk_admin')==='1'){ showAdminMain(); }
-else { document.getElementById('adminLogin').style.display='flex'; document.getElementById('adminMain').style.display='none'; }
-</script>
-</body>
-</html>
+var API='https://mkamalia-bet.onrender.com';
+var allMaombi=[], currentMaombi=null, totalWager=10000, done=Number(localStorage.getItem('mk_done')||0), bets=JSON.parse(localStorage.getItem('mk_bets')||'[]');
+function saveWager(){localStorage.setItem('mk_done',done);localStorage.setItem('mk_bets',JSON.stringify(bets));}
+function renderWager(){var left=Math.max(0,totalWager-done);document.getElementById('leftText').innerText=left.toLocaleString()+' TZS';var p=Math.min(100,Math.round(done/totalWager*100));document.getElementById('fill').style.width=p+'%';document.getElementById('pct').innerText=p+'% imekamilika';document.getElementById('list').innerHTML=bets.length?bets.map(function(b){return '<div class="ombi"><b>'+b.match+'</b> - '+b.pick+'</div>';}).join(''):'Hakuna bet bado';}
+function showAdminMain(){document.getElementById('adminLogin').style.display='none';document.getElementById('adminMain').style.display='block';renderWager();pakiaMaombi();}
+function doAdminLogin(){var u=document.getElementById('aUser').value.trim(),p=document.getElementById('aPass').value.trim();if(u==='admin'&&p==='1234'){localStorage.setItem('mk_admin','1');showAdminMain();}else document.getElementById('aMsg').textContent='Username au Password si sahihi';}
+function pakiaMaombi(){fetch(API+'/api/admin/maombi').then(function(r){return r.json();}).then(function(d){var list=d.maombi||[];allMaombi=list;var sel=document.getElementById('userSelect');if(!list.length){sel.innerHTML='<option value="">Hakuna maombi</option>';document.getElementById('userInfo').innerHTML='Hakuna maombi bado.';return;}sel.innerHTML='<option value="">-- Chagua User --</option>'+list.map(function(m){return '<option value="'+m.trackCode+'">'+m.jina+' - '+m.simu+' - '+(m.ainaMkeka?m.ainaMkeka.join(', '):'')+'</option>';}).join('');document.getElementById('userInfo').innerHTML=list.map(function(m){return '<b>'+m.jina+'</b> ('+m.simu+')<br>Mchezo: '+m.mchezo+'<br>Aina: '+(m.ainaMkeka?m.ainaMkeka.join(', '):'')+'<br>Track: <b>'+m.trackCode+'</b> | '+m.status+'<br><br>';}).join('');if(!currentMaombi&&list[0]){sel.value=list[0].trackCode;onChaguaUser();}}).catch(function(e){document.getElementById('userInfo').innerHTML='Hitilafu: '+e.message;});}
+function onChaguaUser(){var track=document.getElementById('userSelect').value;if(!track)return;var m=null;for(var i=0;i<allMaombi.length;i++){if(allMaombi[i].trackCode===track){m=allMaombi[i];break;}}if(!m)return;currentMaombi=m;document.getElementById('analysisInput').value=(m.ainaMkeka?m.ainaMkeka.join(', '):'')+' - '+m.jina;document.getElementById('mchezoInput').value=m.mchezo;document.getElementById('jibuTrack').value=m.trackCode;document.getElementById('userInfo').innerHTML='<b>'+m.jina+'</b> ('+m.simu+')<br>Track: <b>'+m.trackCode+'</b><br><span style="color:#00c853;font-weight:700">✅ Imeunganishwa - Bonyeza OMBA MECHI</span>';document.getElementById('chambuaResult').innerHTML='<div class="notif">Umechagua: <b>'+m.jina+'</b> anataka <b>'+(m.ainaMkeka?m.ainaMkeka.join(', '):'')+'</b> kwenye <b>'+m.mchezo+'</b>.</div>';}
+function ombaNaChambua(){if(!currentMaombi){document.getElementById('chambuaResult').innerHTML='Chagua User kwanza';return;}var m=currentMaombi;var idadi=parseInt(document.getElementById('idadiMechi').value||'3');var aina=m.ainaMkeka?m.ainaMkeka.join(', '):'Over';var mechiList=m.mchezo==='basketball'?['Lakers vs Celtics','Bulls vs Heat','Warriors vs Nets','Bucks vs 76ers','Mavericks vs Suns']:['Man City vs Arsenal','Real Madrid vs Barcelona','Simba vs Yanga','Chelsea vs Liverpool','Bayern vs Dortmund'];var picked=mechiList.slice(0,idadi);var mkekaCode='MK'+Math.floor(1000+Math.random()*9000);var jibu='Karibu '+m.jina+', nimekuchambulia '+idadi+' mechi za '+m.mchezo+' ('+aina+'). '+picked.join(' | ')+'. Tumia code hii kuweka mkeka.';document.getElementById('chambuaResult').innerHTML='<div class="notif"><b>✅ UCHAMBUZI UMEKAMILIKA</b><br>'+picked.join('<br>')+'<br><br>Mkeka Code: <b style="color:#ffd700;font-size:20px">'+mkekaCode+'</b></div>';document.getElementById('jibuText').value=jibu;document.getElementById('mkekaCode').value=mkekaCode;}
+document.getElementById('btnAdminLogin').onclick=doAdminLogin;
+document.getElementById('btnAdminLogout').onclick=function(){localStorage.removeItem('mk_admin');location.reload();};
+document.getElementById('btnPakia').onclick=pakiaMaombi;
+document.getElementById('btnReset').onclick=function(){if(confirm('Anza upya?')){done=0;bets=[];saveWager();renderWager();}};
+document.getElementById('userSelect').onchange=onChaguaUser;
+document.getElementById('btnOmba').onclick=ombaNaChambua;
+document.getElementById('btnJibu').onclick=function(){var track=document.getElementById('jibuTrack').value.trim().toUpperCase();var jibu=document.getElementById('jibuText').value.trim();var code=document.getElementById('mkekaCode').value.trim();if(!track||!jibu||!code){document.getElementById('jibuMsg').textContent='Chagua User, bonyeza OMBA MECHI kwanza';return;}document.getElementById('jibuMsg').textContent='Inatuma...';fetch(API+'/api/admin/jibu',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({trackCode:track,jibu:jibu,mkekaCode:code})}).then(function(r){return r.json();}).then(function(d){document.getElementById('jibuMsg').textContent=d.ok?'✅ Jibu limetumwa kwa '+track:'Imeshindikana';if(d.ok)pakiaMaombi();}).catch(function(){document.getElementById('jibuMsg').textContent='Server haipatikani, lakini jibu limehifadhiwa kwenye simu';});try{var all=JSON.parse(localStorage.getItem('mk_majibu')||'{}');all[track]={trackCode:track,jibu:jibu,mkekaCode:code,time:new Date().toLocaleString()};localStorage.setItem('mk_majibu',JSON.stringify(all));localStorage.setItem('mk_jibu_'+track,JSON.stringify(all[track]));}catch(e){}};
+if(localStorage.getItem('mk_admin')==='1'){showAdminMain();}else{document.getElementById('adminLogin').style.display='flex';}
+</script></body></html>
