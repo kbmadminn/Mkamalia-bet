@@ -1,56 +1,122 @@
 <!DOCTYPE html>
 <html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MKAMALIA BET</title>
-<style>body{font-family:Arial;background:#070b18;color:#fff;padding:14px;max-width:600px;margin:auto}input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #2d3a5e;background:#fff;color:#000;margin-top:6px} .btn{width:100%;padding:14px;border:none;border-radius:12px;background:#ffd700;font-weight:900;margin-top:14px;cursor:pointer}.card{background:#0a0f1e;border:2px solid #ffd700;border-radius:16px;padding:16px;margin-top:14px}label{font-size:13px;color:#cbd5e1;display:block;margin:10px 0 2px}</style></head>
+<style>body{font-family:Arial;background:#070b18;color:#fff;padding:14px;max-width:600px;margin:auto}input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #2d3a5e;background:#fff;color:#000;margin-top:6px}.btn{width:100%;padding:14px;border:none;border-radius:12px;background:#ffd700;font-weight:900;margin-top:14px;cursor:pointer}.card{background:#0a0f1e;border:2px solid #ffd700;border-radius:16px;padding:16px;margin-top:14px}label{font-size:13px;color:#cbd5e1;display:block;margin:10px 0 2px}.btn-green{background:#00c853;color:#fff}.btn-red{background:#ef4444;color:#fff}</style></head>
 <body>
 <h1>MKAMALIA <span style="color:#ffd700">BET</span></h1>
+
+<!-- 1. JISAJILI / LOGIN - KAMA HAWAJAWAHI JISAJILI -->
 <div id="sajiliBox" class="card">
 <h2>📝 Jisajili Mara Moja Tu</h2>
 <label>Jina Lako</label><input id="jina" placeholder="Mf: Octa">
 <label>Namba ya Simu</label><input id="simu" placeholder="Mf: 075xxxxxxx">
 <button class="btn" id="btnSajili">JISAJILI</button>
 <div id="sajiliMsg"></div>
+<p style="margin-top:12px;color:#94a3b8;font-size:13px">Ulishajisajili tayari? Ingiza simu yako hapo juu na bonyeza JISAJILI, utaingia moja kwa moja - hutakiwi kujisajili upya.</p>
+</div>
+
+<!-- 2. LOGIN - KAMA ALISHAJISAJILI JANA, HII NDIO INAMKARIBISHA -->
+<div id="loginBox" class="card" style="display:none">
+<h2>👋 Karibu Tena!</h2>
+<p>Ulishajisajili kama <b id="loginJina"></b> (<span id="loginSimu"></span>)</p>
+<p style="color:#94a3b8;font-size:13px;margin-top:6px">Bonyeza INGIA ili uendelee, hutakiwi kujisajili tena.</p>
+<button class="btn btn-green" id="btnIngia">INGIA</button>
+<button class="btn btn-red" id="btnBadiliAkaunti" style="margin-top:8px">BADILI AKAUNTI / JISAJILI UPYA</button>
 </div>
 
 <div id="mainBox" style="display:none">
-<div class="card"><b>Karibu, <span id="jinaShow"></span> ✅</b><br><span id="simuShow"></span><br><span id="btnToka" style="color:#ff5252;cursor:pointer">Toka (Ujisajili upya)</span></div>
+<div class="card"><b>Karibu, <span id="jinaShow"></span> ✅</b><br><span id="simuShow"></span><br><br><span id="btnToka" style="color:#ff5252;cursor:pointer;font-weight:700">🚪 LOG OUT</span></div>
 
 <div class="card"><h2>⚽ Omba Mkeka</h2>
-<label>Mchezo</label><select id="mchezo"><option value="football">Football</option><option value="basketball">Basketball</option></select>
-<label>Aina ya Mkeka</label><select id="aina"><option>Over Points</option><option>Under Points</option><option>Over 2.5</option><option>Under 2.5</option><option>GG</option></select>
+<label>Chagua Mchezo</label>
+<select id="mchezo" onchange="badiliAina()">
+<option value="football">⚽ Football</option>
+<option value="basketball">🏀 Basketball</option>
+</select>
+<label>Aina ya Mkeka</label>
+<select id="aina"></select>
 <button class="btn" id="btnOmba">TUMA OMBI</button>
 <div id="ombaMsg"></div></div>
 
 <div class="card"><h2>🔍 Angalia Jibu la Admin</h2>
 <label>Track Code</label><input id="trackInput" placeholder="Mf: MK5394">
-<button class="btn" id="btnAngalia" style="background:#00c853;color:#fff">ANGALIA JIBU</button>
+<button class="btn btn-green" id="btnAngalia">ANGALIA JIBU</button>
 <div id="jibuBox" style="margin-top:12px"></div></div>
+
+<!-- 3. MKEKA CODE INAFUNGUKIA HAPA -->
+<div id="mkekaBox" class="card" style="display:none;border-color:#00c853">
+<h2>🎟️ Mkeka Code Wako</h2>
+<p>Code: <b id="mkekaCodeShow" style="color:#ffd700;font-size:28px"></b></p>
+<p id="mkekaJibu" style="margin:10px 0;line-height:1.6"></p>
+<p style="color:#94a3b8;font-size:13px">Chagua wapi unataka kuufungua:</p>
+<button class="btn btn-green" onclick="funguaMkeka('sportpesa')">FUNGUA KWENYE SPORTPESA</button>
+<button class="btn" onclick="funguaMkeka('sportbet')" style="background:#00a651;color:#fff">FUNGUA KWENYE SPORTBET</button>
+<button class="btn" onclick="funguaMkeka('betway')" style="background:#000;color:#fff;border:1px solid #fff">FUNGUA KWENYE BETWAY</button>
+<button class="btn" onclick="copyMkeka()" style="background:#334155;color:#fff">📋 COPY CODE</button>
+<p style="font-size:12px;color:#94a3b8;margin-top:10px">Ukiingia kwenye SportPesa / SportBet, tafuta <b>"Load Code / Weka Code / Mkeka Code"</b> halafu weka huu Code, mkeka utafunguka wenyewe.</p>
+</div>
+
 </div>
 
 <script>
 var API = 'https://mkamalia-bet.onrender.com';
-// === HAPA NDIO KUMBUKUMBU INAYODUMU ===
+var currentMkekaCode = '';
+
+// === OPTIONS KAMILI - FOOTBALL NA BASKETBALL ===
+var OPTIONS = {
+  football: ['Over 2.5','Under 2.5','Over 1.5','Under 3.5','GG / BTTS','NG / No Goal','1 - Home Win','2 - Away Win','X - Draw','1X - Double Chance','12 - Double Chance','X2 - Double Chance','Over 8.5 Corners','Under 10.5 Corners','Over 3.5 Cards','Home Over 1.5','Away Over 0.5'],
+  basketball: ['Over Points','Under Points','Over 220.5 Points','Under 220.5 Points','Over 180.5 Points','Home - Handicap','Away + Handicap','Home Win','Away Win','Over 55.5 Q1','Player Over Points','Player Over Rebounds','Player Over Assists']
+};
+function badiliAina(){
+  var m = document.getElementById('mchezo').value;
+  var sel = document.getElementById('aina');
+  sel.innerHTML = OPTIONS[m].map(function(o){ return '<option>'+o+'</option>'; }).join('');
+}
+badiliAina();
+
 function onyeshaMain(u){
   document.getElementById('sajiliBox').style.display='none';
+  document.getElementById('loginBox').style.display='none';
   document.getElementById('mainBox').style.display='block';
   document.getElementById('jinaShow').textContent = u.jina;
   document.getElementById('simuShow').textContent = u.simu;
+  var lt = localStorage.getItem('mk_last_track'); if(lt) document.getElementById('trackInput').value = lt;
 }
+// JISAJILI / LOGIN
 document.getElementById('btnSajili').onclick = function(){
   var jina = document.getElementById('jina').value.trim();
   var simu = document.getElementById('simu').value.trim();
+  // Kama alishajisajili, simu peke yake inatosha kuingia
+  if(!jina && simu){
+    var saved = JSON.parse(localStorage.getItem('mk_user')||'null');
+    if(saved && saved.simu===simu){ onyeshaMain(saved); return; }
+  }
   if(!jina || !simu){ document.getElementById('sajiliMsg').textContent='Jaza jina na simu'; return; }
   var u = {jina:jina, simu:simu};
-  // 1. Hifadhi kwenye simu - haitafutika
   localStorage.setItem('mk_user', JSON.stringify(u));
   localStorage.setItem('mk_user_simu', simu);
-  // 2. Hifadhi kwenye Server pia
   fetch(API+'/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(u)}).catch(function(){});
   onyeshaMain(u);
 };
-document.getElementById('btnToka').onclick = function(){
-  if(confirm('Unataka kutoka na kujisajili upya?')){ localStorage.removeItem('mk_user'); location.reload(); }
+// LOG IN - bonyeza INGIA
+document.getElementById('btnIngia').onclick = function(){
+  var saved = JSON.parse(localStorage.getItem('mk_user')||'null');
+  if(saved) onyeshaMain(saved);
 };
+// LOG OUT
+document.getElementById('btnToka').onclick = function(){
+  if(confirm('Unataka ku-LOG OUT? Utahitaji kuingia tena na simu yako.')){
+    // HATUFUTI akaunti kabisa, tunamtoa tu - akirudi ataingia na simu yake
+    localStorage.setItem('mk_logged_out','1');
+    location.reload();
+  }
+};
+document.getElementById('btnBadiliAkaunti').onclick = function(){
+  if(confirm('Unataka kujisajili na akaunti nyingine?')){
+    localStorage.removeItem('mk_user'); localStorage.removeItem('mk_logged_out'); location.reload();
+  }
+};
+// TUMA OMBI
 document.getElementById('btnOmba').onclick = function(){
   var u = JSON.parse(localStorage.getItem('mk_user')||'{}');
   var mchezo = document.getElementById('mchezo').value;
@@ -58,29 +124,66 @@ document.getElementById('btnOmba').onclick = function(){
   fetch(API+'/api/omba',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jina:u.jina, simu:u.simu, mchezo:mchezo, ainaMkeka:[aina]})})
   .then(function(r){return r.json();}).then(function(d){
     if(d.trackCode){
-      document.getElementById('ombaMsg').innerHTML = '✅ Ombi limetumwa! Track Code yako: <b style="color:#ffd700;font-size:22px">'+d.trackCode+'</b><br>Weka huu Code hapo chini kuangalia jibu.';
+      document.getElementById('ombaMsg').innerHTML = '✅ Ombi limetumwa! Track Code yako: <b style="color:#ffd700;font-size:22px">'+d.trackCode+'</b><br>Subiri Admin ajibu, halafu bonyeza ANGALIA JIBU hapo chini.';
       document.getElementById('trackInput').value = d.trackCode;
       localStorage.setItem('mk_last_track', d.trackCode);
     } else { document.getElementById('ombaMsg').textContent='Imeshindikana, jaribu tena'; }
   });
 };
+// ANGALIA JIBU - SASA INAFUNGUA MKEKA
 document.getElementById('btnAngalia').onclick = function(){
   var track = document.getElementById('trackInput').value.trim().toUpperCase();
   if(!track){ alert('Weka Track Code'); return; }
   var box = document.getElementById('jibuBox');
   box.innerHTML = 'Inatafuta...';
+  function onyeshaJibu(d){
+    box.innerHTML = '<div style="background:#0a2a1a;border:1px solid #00c853;padding:14px;border-radius:12px">✅ <b>ADMIN AMEJIBU!</b><br><br>'+d.jibu+'</div>';
+    currentMkekaCode = d.mkekaCode;
+    document.getElementById('mkekaCodeShow').textContent = d.mkekaCode;
+    document.getElementById('mkekaJibu').textContent = d.jibu;
+    document.getElementById('mkekaBox').style.display='block';
+    document.getElementById('mkekaBox').scrollIntoView({behavior:'smooth'});
+  }
   try{
     var l = localStorage.getItem('mk_jibu_'+track);
-    if(l){ var d=JSON.parse(l); box.innerHTML='<div style="background:#0a2a1a;border:1px solid #00c853;padding:14px;border-radius:12px">✅ <b>ADMIN AMEJIBU!</b><br><br>'+d.jibu+'<br><br>Mkeka Code: <b style="color:#ffd700;font-size:22px">'+d.mkekaCode+'</b></div>'; return; }
+    if(l){ onyeshaJibu(JSON.parse(l)); return; }
   }catch(e){}
   fetch(API+'/api/check?trackCode='+track).then(function(r){return r.json();}).then(function(d){
-    if(d.jibu){ box.innerHTML='<div style="background:#0a2a1a;border:1px solid #00c853;padding:14px;border-radius:12px">✅ <b>ADMIN AMEJIBU!</b><br><br>'+d.jibu+'<br><br>Mkeka Code: <b style="color:#ffd700;font-size:22px">'+(d.mkekaCode||'')+'</b></div>'; }
+    if(d.jibu){ onyeshaJibu(d); }
     else box.innerHTML='⏳ Admin bado hajajibu. Subiri halafu bonyeza tena.';
   }).catch(function(){ box.innerHTML='Server haipatikani, jaribu tena.'; });
 };
-// === UKIFUNGUA UKURASA, ANGALIA KAMA ALISHAJISAJILI ===
+// FUNGUA MKEKA KWENYE BETTING SITE
+function funguaMkeka(wapi){
+  if(!currentMkekaCode){ alert('Kwanza angalia jibu la Admin'); return; }
+  var url = '';
+  if(wapi==='sportpesa') url = 'https://www.sportpesa.com/';
+  if(wapi==='sportbet') url = 'https://www.sportbet.co.tz/';
+  if(wapi==='betway') url = 'https://www.betway.co.tz/';
+  // Copy code automatic kabla ya kufungua
+  try{ navigator.clipboard.writeText(currentMkekaCode); }catch(e){}
+  alert('Code '+currentMkekaCode+' ime-copy. Ukifika '+wapi+', tafuta "Load Code" na paste.');
+  window.open(url, '_blank');
+}
+function copyMkeka(){
+  try{ navigator.clipboard.writeText(currentMkekaCode); alert('Code ime-copy: '+currentMkekaCode); }catch(e){ alert('Code yako: '+currentMkekaCode); }
+}
+// === UKIFUNGUA UKURASA ===
 try{
   var saved = localStorage.getItem('mk_user');
-  if(saved){ onyeshaMain(JSON.parse(saved)); var lt = localStorage.getItem('mk_last_track'); if(lt) document.getElementById('trackInput').value = lt; }
+  var loggedOut = localStorage.getItem('mk_logged_out');
+  if(saved){
+    var u = JSON.parse(saved);
+    if(loggedOut){
+      // Alitoka (Log Out) - mwonyeshe Login, sio Jisajili upya
+      document.getElementById('sajiliBox').style.display='none';
+      document.getElementById('loginBox').style.display='block';
+      document.getElementById('loginJina').textContent = u.jina;
+      document.getElementById('loginSimu').textContent = u.simu;
+      document.getElementById('btnIngia').onclick = function(){ localStorage.removeItem('mk_logged_out'); onyeshaMain(u); };
+    } else {
+      onyeshaMain(u);
+    }
+  }
 }catch(e){}
 </script></body></html>
