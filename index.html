@@ -1,114 +1,207 @@
 <!DOCTYPE html>
-<html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MKAMALIA BET</title>
-<meta name="theme-color" content="#070b18">
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M-KOBA - Kikoba</title>
+<style>
+body{font-family:Arial;background:#0f766e;margin:0;padding:0}
+.C{background:#fff;padding:15px;border-radius:10px;margin-bottom:10px}
+input,select,textarea{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{padding:11px 14px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;margin:3px 2px}
+.G{background:#16a34a;color:#fff}.B{background:#2563eb;color:#fff}.R{background:#dc2626;color:#fff}.Y{background:#f59e0b;color:#000}.T{background:#0f766e;color:#fff}
+table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid #ddd;padding:7px;font-size:13px;text-align:center}
+.comp{font-size:22px;font-weight:bold;text-align:center;color:#0f766e}
+.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 15px;background:#fff;position:sticky;top:0;z-index:10}
+.layout{display:flex;gap:10px;padding:10px}.sidebar{width:230px;min-width:230px;background:#0f766e;border-radius:12px;padding:10px}.sidebar h3{color:#fff;text-align:center}
+.sbtn{display:flex;gap:10px;width:100%;text-align:left;background:#fff;padding:11px 10px;border-radius:9px;margin-bottom:7px;border:none;cursor:pointer}
+.main{flex:1;min-width:0}
+.loginWrap{min-height:100vh;display:flex;background:#0f766e}.loginLeft{flex:1.2;color:#fff;padding:40px 30px;display:flex;flex-direction:column;justify-content:center}.loginRight{flex:1;background:#fff;padding:40px 30px;display:flex;flex-direction:column;justify-content:center;max-width:520px;margin:25px;border-radius:16px}
+.loginBtn{background:#facc15;color:#000;width:100%;padding:13px;font-size:16px}
+.flex{display:flex;gap:10px;flex-wrap:wrap}.flex>div{flex:1;min-width:240px}
+@media(max-width:750px){.layout{flex-direction:column}.sidebar{width:100%}.loginWrap{flex-direction:column}}
+</style></head><body>
+<div id="loginBox" class="loginWrap"><div class="loginLeft"><h1>M-KOBA<br>KIKOBA CHA<br>WANACHAMA</h1><p>Mwaka: Oktoba hadi Septemba<br>Hisa • Mikopo • Fine • Balance</p></div>
+<div class="loginRight"><h2>Karibu<br><span style="color:#0f766e">Ingia Kwenye M-KOBA</span></h2><label>Username</label><input id="u" placeholder="admin"><label>Password</label><input id="p" type="password" placeholder="1234"><button class="loginBtn" onclick="ingia()">INGIA →</button><p id="msg" style="color:red"></p><div style="background:#fefce8;padding:10px;border-radius:8px">Username: <b>admin</b><br>Password: <b>1234</b></div></div></div>
+<div id="main" style="display:none"><div class="topbar"><div><div class="comp" style="text-align:left">M-KOBA</div><div style="font-size:13px">Mwaka wa Koba: <b id="fyLabel"></b> • <b id="who"></b></div></div><div><button class="B" onclick="downloadBackup()">💾 BACKUP</button><button class="R" onclick="toka()">🚪 LOG OUT</button></div></div><div class="layout"><div class="sidebar"><h3>📂 MENU YA M-KOBA</h3><div id="sideMenu"></div></div><div class="main"><div id="app"></div></div></div></div>
 <script>
-var mf={"name":"MKAMALIA BET","short_name":"MKAMALIA BET","start_url":"./index.html","display":"standalone","background_color":"#070b18","theme_color":"#070b18"};
-var ml=document.createElement('link'); ml.rel='manifest'; ml.href='data:application/json,[STRIPPED] document.head.appendChild(ml);
+var MONTHS=['Okt','Nov','Des','Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ago','Sep'];
+var MONTH_KEYS=['10','11','12','01','02','03','04','05','06','07','08','09'];
+var DB=JSON.parse(localStorage.getItem('MKOBA_V1')||'{}');
+if(!DB.fy)DB.fy='2025/26';
+if(!DB.members)DB.members=[];
+if(!DB.cats)DB.cats=[{name:'Mwanachama wa Kawaida'},{name:'Mwanzilishi'},{name:'Kiongozi'}];
+if(!DB.contrib)DB.contrib=[];
+if(!DB.exp)DB.exp=[];
+if(!DB.formInc)DB.formInc=[];
+if(!DB.loans)DB.loans=[];
+if(!DB.repay)DB.repay=[];
+if(!DB.fines)DB.fines=[];
+if(!DB.users)DB.users=[{u:'admin',p:'1234',role:'Admin',name:'Admin'}];
+if(!DB.nextId)DB.nextId=1;
+var CUR=null;
+function save(){localStorage.setItem('MKOBA_V1',JSON.stringify(DB));}
+function F(n){return Number(n||0).toLocaleString('en-US');}
+function esc(s){return String(s||'').replace(/</g,'&lt;');}
+function today(){var d=new Date(),mm=String(d.getMonth()+1).padStart(2,'0'),dd=String(d.getDate()).padStart(2,'0');return d.getFullYear()+'-'+mm+'-'+dd;}
+function val(id){var e=document.getElementById(id);return e?e.value.trim():'';}
+function num(id){return Number(val(id)||0);}
+function tbl(h,rows){var s='<table><tr>';h.forEach(function(x){s+='<th>'+x+'</th>';});s+='</tr>'+rows.join('')+'</table>';return s;}
+function monthKeyFromDate(d){return String(d||'').slice(5,7);}
+function monthLabelFromDate(d){var k=monthKeyFromDate(d);var i=MONTH_KEYS.indexOf(k);return i===-1?'?':MONTHS[i];}
+function memberById(id){return DB.members.find(function(m){return m.id===id;})||{name:'?'};}
+function catById(id){return DB.cats.find(function(c){return c.id===id;})||{};}
+// ===== BALANCE YA KILA MTU - HII NDIO MOYO WA M-KOBA =====
+function memberBalance(mid){
+var hisa=0,fine=0,loanTaken=0,loanPaid=0;
+DB.contrib.forEach(function(x){if(x.mid===mid)hisa+=Number(x.amt);});
+DB.fines.forEach(function(x){if(x.mid===mid)fine+=Number(x.amt);});
+DB.loans.forEach(function(x){if(x.mid===mid)loanTaken+=Number(x.amt);});
+DB.repay.forEach(function(x){if(x.mid===mid)loanPaid+=Number(x.amt);});
+var loanBal=loanTaken-loanPaid;
+var totalBal=hisa-fine-loanBal;
+return {hisa:hisa,fine:fine,loanTaken:loanTaken,loanPaid:loanPaid,loanBal:loanBal,total:totalBal};
+}
+function kobaTotals(){
+var tHisa=0,tFine=0,tLoan=0,tPaid=0,tExp=0,tForm=0;
+DB.contrib.forEach(function(x){tHisa+=Number(x.amt);});
+DB.fines.forEach(function(x){tFine+=Number(x.amt);});
+DB.loans.forEach(function(x){tLoan+=Number(x.amt);});
+DB.repay.forEach(function(x){tPaid+=Number(x.amt);});
+DB.exp.forEach(function(x){tExp+=Number(x.amt);});
+DB.formInc.forEach(function(x){tForm+=Number(x.amt);});
+var loanBal=tLoan-tPaid;
+var cash=tHisa+tFine+tPaid+tForm-tLoan-tExp;
+return {hisa:tHisa,fine:tFine,loan:tLoan,paid:tPaid,loanBal:loanBal,exp:tExp,form:tForm,cash:cash};
+}
+function ingia(){var u=val('u').toLowerCase(),p=val('p');var f=DB.users.find(function(x){return x.u===u&&x.p===p;});if(!f){document.getElementById('msg').innerText='Username au Password sio sahihi!';return;}CUR=f;localStorage.setItem('MKOBA_SES','1');fungua();}
+function toka(){CUR=null;localStorage.removeItem('MKOBA_SES');location.reload();}
+function fungua(){document.getElementById('loginBox').style.display='none';document.getElementById('main').style.display='block';document.getElementById('who').innerText=CUR.name+' ('+CUR.role+')';document.getElementById('fyLabel').innerText=DB.fy+' (Okt - Sep)';renderMenu();show('dash');}
+function renderMenu(){
+var items=[
+{k:'dash',l:'🏠 DASHBOARD'},
+{k:'members',l:'👥 Wanachama'},
+{k:'cats',l:'🏷 Jamii ya Mwanachama'},
+{k:'contrib',l:'💰 Michango (Hisa)'},
+{k:'contribTable',l:'📊 Table ya Michango - Mwaka Mzima'},
+{k:'loans',l:'💸 Mikopo ya Wanachama'},
+{k:'repay',l:'💵 Marejesho'},
+{k:'fines',l:'⚠ Fine'},
+{k:'exp',l:'➖ Matumizi'},
+{k:'formInc',l:'➕ Mapato ya Form'},
+{k:'balance',l:'⚖ Balance - Kila Mtu'},
+{k:'users',l:'👥 Multi User'},
+];
+var h='';items.forEach(function(it){h+='<button class="sbtn" onclick="show(\''+it.k+'\')">'+it.l+'</button>';});
+document.getElementById('sideMenu').innerHTML=h;
+}
+ function show(p){
+var h='';
+if(p==='dash'){
+var t=kobaTotals();
+h='<div class="flex"><div class="C">👥 Wanachama<br><b>'+DB.members.length+'</b></div><div class="C">💰 Jumla Hisa<br><b>'+F(t.hisa)+'</b></div><div class="C">💸 Mikopo Iliyotolewa<br><b>'+F(t.loan)+'</b></div><div class="C">💵 Marejesho<br><b>'+F(t.paid)+'</b></div><div class="C">⚠ Fine<br><b>'+F(t.fine)+'</b></div><div class="C">➖ Matumizi<br><b>'+F(t.exp)+'</b></div><div class="C">➕ Mapato ya Form<br><b>'+F(t.form)+'</b></div><div class="C">💰 Cash Iliyopo<br><b style="color:'+(t.cash>=0?'green':'red')+'">'+F(t.cash)+'</b></div></div>';
+h+='<div class="C"><h3>👥 Wanachama 5 wa Mwisho</h3>'+tbl(['Jina','Simu','Jamii','Hisa','Mkopo','Balance'],DB.members.slice(-5).map(function(m){var b=memberBalance(m.id);var cat=DB.cats.find(function(c){return c.id===m.catId;});return '<tr><td>'+esc(m.name)+'</td><td>'+esc(m.phone||'')+'</td><td>'+esc(cat?cat.name:'-')+'</td><td>'+F(b.hisa)+'</td><td>'+F(b.loanBal)+'</td><td><b>'+F(b.total)+'</b></td></tr>';}))+'</div>';
+h+='<div class="C"><h3>📊 Table Fupi - Michango ya Mwezi Huu ('+monthLabelFromDate(today())+')</h3><p>Table kamili ya mwaka mzima iko kwenye MENU: <b>📊 Table ya Michango - Mwaka Mzima</b></p></div>';
+}
+if(p==='members'){
+h='<div class="C"><h3>👥 Ingiza Mwanachama Mpya</h3><input id="mName" placeholder="Jina Kamili - mfano Juma Kabume"><input id="mPhone" placeholder="Simu - 07xx xxx xxx"><input id="mNida" placeholder="NIDA / Kitambulisho (hiari)"><select id="mCat">'+DB.cats.map(function(c){return '<option value="'+c.id+'">'+esc(c.name)+'</option>';}).join('')+'</select><input id="mJoin" type="date" value="'+today()+'"><button class="G" onclick="addMember()">➕ ONGEZA MWANACHAMA</button></div>';
+h+='<div class="C"><h3>Orodha ya Wanachama - Bonyeza Jina kuona Michango + Mikopo yake</h3>'+tbl(['#','Jina','Simu','Jamii','Tarehe ya Kujiunga','Hisa','Mkopo','Fine','Balance','Angalia','Futa'],DB.members.map(function(m,i){var b=memberBalance(m.id);var cat=DB.cats.find(function(c){return c.id===m.catId;});return '<tr><td>'+(i+1)+'</td><td><b>'+esc(m.name)+'</b></td><td>'+esc(m.phone||'')+'</td><td>'+esc(cat?cat.name:'-')+'</td><td>'+(m.joinDate||'')+'</td><td>'+F(b.hisa)+'</td><td>'+F(b.loanBal)+'</td><td>'+F(b.fine)+'</td><td><b>'+F(b.total)+'</b></td><td><button class="B" onclick="viewMember('+m.id+')">👁 VIEW</button></td><td><button class="R" onclick="delMember('+m.id+')">🗑</button></td></tr>';}))+'</div><div id="memberViewArea"></div>';
+}
+if(p==='cats'){
+h='<div class="C"><h3>🏷 Ingiza Jamii ya Mwanachama</h3><input id="catName" placeholder="Jina la Jamii - mfano Mwanachama wa Kawaida, Mwanzilishi, Kiongozi"><input id="catDesc" placeholder="Maelezo - mfano Hisa ya chini 20,000"><button class="G" onclick="addCat()">➕ ONGEZA JAMII</button></div>';
+h+='<div class="C">'+tbl(['Jamii','Maelezo','Wanachama','Futa'],DB.cats.map(function(c){var cnt=DB.members.filter(function(m){return m.catId===c.id;}).length;return '<tr><td>'+esc(c.name)+'</td><td>'+esc(c.desc||'')+'</td><td>'+cnt+'</td><td><button class="R" onclick="delCat('+c.id+')">🗑</button></td></tr>';}))+'</div>';
+}
+if(p==='contrib'){
+h='<div class="C"><h3>💰 Ingiza Mchango wa Mwanachama (Hisa)</h3><label>Mwanachama</label><select id="cMember">'+DB.members.map(function(m){return '<option value="'+m.id+'">'+esc(m.name)+'</option>';}).join('')+'</select><label>Mwezi wa Mchango - Chagua kwenye Calendar</label><input id="cDate" type="date" value="'+today()+'"><input id="cAmt" type="number" placeholder="Kiasi cha Hisa - mfano 20000"><input id="cNote" placeholder="Maelezo - mfano Hisa ya Oktoba"><button class="G" onclick="addContrib()">💰 WEKA MCHANGO</button><p style="font-size:13px;color:#0f766e">Mchango ukiwekwa, unaenda moja kwa moja kwenye <b>Balance ya huyo mtu</b> na kwenye <b>Table ya Mwaka Mzima</b>.</p></div>';
+h+='<div class="C"><h3>Michango ya Hivi Karibuni</h3>'+tbl(['Tarehe','Mwezi','Mwanachama','Kiasi','Maelezo','Futa'],DB.contrib.slice(-20).reverse().map(function(x){var m=memberById(x.mid);return '<tr><td>'+x.date+'</td><td>'+monthLabelFromDate(x.date)+'</td><td>'+esc(m.name)+'</td><td>'+F(x.amt)+'</td><td>'+esc(x.note||'')+'</td><td><button class="R" onclick="delContrib('+x.id+')">🗑</button></td></tr>';}))+'</div>';
+}
+if(p==='contribTable'){
+h='<div class="C"><h3>📊 TABLE YA MICHANGO NA JAMII - MWAKA MZIMA</h3><p>Mwaka wa Koba: <b>'+DB.fy+' - Oktoba hadi Septemba</b> | Kila safu ni mwezi mmoja, kila mstari ni mwanachama mmoja + Jamii yake.</p><label>Badilisha Mwaka wa Koba</label><input id="fyInput" value="'+DB.fy+'"><button class="B" onclick="changeFY()">BADILISHA FY</button> <button class="G" onclick="printContribTable()">🖨 PRINT TABLE</button></div>';
+var header='<tr><th>Mwanachama</th><th>Jamii</th>';MONTHS.forEach(function(mo){header+='<th>'+mo+'</th>';});header+='<th><b>Jumla Mwaka</b></th><th><b>Balance</b></th></tr>';
+var rows=DB.members.map(function(m){
+var cat=DB.cats.find(function(c){return c.id===m.catId;});
+var row='<tr><td><b>'+esc(m.name)+'</b></td><td>'+esc(cat?cat.name:'-')+'</td>';
+var total=0;
+MONTH_KEYS.forEach(function(k){
+var sum=0;
+DB.contrib.forEach(function(x){if(x.mid===m.id && monthKeyFromDate(x.date)===k) sum+=Number(x.amt);});
+total+=sum;
+row+='<td>'+(sum?F(sum):'-')+'</td>';
+});
+var b=memberBalance(m.id);
+row+='<td><b>'+F(total)+'</b></td><td><b>'+F(b.total)+'</b></td></tr>';
+return row;
+}).join('');
+var foot='<tr><td><b>JUMLA</b></td><td></td>';
+var grand=0;
+MONTH_KEYS.forEach(function(k){
+var s=0;DB.contrib.forEach(function(x){if(monthKeyFromDate(x.date)===k) s+=Number(x.amt);});
+grand+=s;foot+='<td><b>'+F(s)+'</b></td>';
+});
+foot+='<td><b>'+F(grand)+'</b></td><td></td></tr>';
+h+='<div class="C" style="overflow:auto"><table>'+header+rows+foot+'</table></div>';
+h+='<div class="C"><p><b>Maelezo:</b> Okt = Oktoba, Nov = Novemba, Des = Desemba, Jan = Januari, Feb = Februari, Mac = Machi, Apr = Aprili, Mei = Mei, Jun = Juni, Jul = Julai, Ago = Agosti, Sep = Septemba. Mwaka unaisha mwezi wa 9 (Septemba).</p></div>';
+}
+function addMember(){var n=val('mName');if(!n){alert('Weka Jina');return;}if(!DB.members.length && !DB.nextId) DB.nextId=1;var id=DB.nextId++;DB.members.push({id:id,name:n,phone:val('mPhone'),nida:val('mNida'),catId:Number(val('mCat')),joinDate:val('mJoin')||today()});save();show('members');alert('Mwanachama '+n+' ameongezwa!');}
+function delMember(id){if(!confirm('Futa mwanachama huyu? Michango yake haitafutika, itabaki kama historia.'))return;DB.members=DB.members.filter(function(m){return m.id!==id;});save();show('members');}
+function addCat(){var n=val('catName');if(!n){alert('Weka Jina la Jamii');return;}var id=Date.now();DB.cats.push({id:id,name:n,desc:val('catDesc')});save();show('cats');}
+function delCat(id){if(DB.members.some(function(m){return m.catId===id;})){alert('Jamii hii ina wanachama! Hamisha wanachama kwanza.');return;}DB.cats=DB.cats.filter(function(c){return c.id!==id;});save();show('cats');}
+function addContrib(){var mid=Number(val('cMember'));if(!mid){alert('Weka Wanachama kwanza!');return;}var amt=num('cAmt');if(!amt){alert('Weka Kiasi');return;}DB.contrib.push({id:Date.now(),mid:mid,amt:amt,date:val('cDate')||today(),note:val('cNote')});save();show('contrib');var m=memberById(mid);var b=memberBalance(mid);alert('✅ Mchango '+F(amt)+' umewekwa kwa '+m.name+'!\nBalance yake sasa ni: '+F(b.total));}
+function delContrib(id){if(!confirm('Futa mchango huu? Balance itapungua.'))return;DB.contrib=DB.contrib.filter(function(x){return x.id!==id;});save();show('contrib');}
+function changeFY(){var nf=val('fyInput');if(!nf)return;DB.fy=nf;save();show('contribTable');}
+function printContribTable(){var html='<h2 style="text-align:center">M-KOBA - TABLE YA MICHANGO - FY '+DB.fy+'</h2>';var header='<tr><th>Mwanachama</th><th>Jamii</th>';MONTHS.forEach(function(mo){header+='<th>'+mo+'</th>';});header+='<th>Jumla</th></tr>';var rows=DB.members.map(function(m){var cat=DB.cats.find(function(c){return c.id===m.catId;});var row='<tr><td>'+esc(m.name)+'</td><td>'+esc(cat?cat.name:'-')+'</td>';var total=0;MONTH_KEYS.forEach(function(k){var sum=0;DB.contrib.forEach(function(x){if(x.mid===m.id && monthKeyFromDate(x.date)===k) sum+=Number(x.amt);});total+=sum;row+='<td>'+(sum?F(sum):'-')+'</td>';});row+='<td><b>'+F(total)+'</b></td></tr>';return row;}).join('');var pa=document.createElement('div');pa.innerHTML='<div style="background:#fff;padding:15px">'+html+'<table border="1" style="width:100%;border-collapse:collapse">'+header+rows+'</table><p style="margin-top:20px">Sahihi ya Katibu: ___________________ &nbsp; Sahihi ya Mwenyekiti: ___________________</p></div>';document.body.appendChild(pa);window.print();pa.remove();}
+function viewMember(mid){
+var m=memberById(mid);var b=memberBalance(mid);
+var html='<div class="C" style="border:2px solid #0f766e"><h3>👁 '+esc(m.name)+' - Michango + Mikopo Yake Yote</h3><p>Simu: '+esc(m.phone||'-')+' | Balance: <b>'+F(b.total)+'</b> | Hisa: '+F(b.hisa)+' | Fine: '+F(b.fine)+' | Mkopo: '+F(b.loanBal)+' (Alichukua '+F(b.loanTaken)+' - Amelipa '+F(b.loanPaid)+')</p>';
+html+='<h4>💰 Michango Yake</h4>'+tbl(['Tarehe','Mwezi','Kiasi','Maelezo'],DB.contrib.filter(function(x){return x.mid===mid;}).map(function(x){return '<tr><td>'+x.date+'</td><td>'+monthLabelFromDate(x.date)+'</td><td>'+F(x.amt)+'</td><td>'+esc(x.note||'')+'</td></tr>';}));
+html+='<h4>💸 Mikopo Yake</h4>'+tbl(['Tarehe','Kiasi','Riba %','Jumla ya Kulipa','Hali'],DB.loans.filter(function(x){return x.mid===mid;}).map(function(x){return '<tr><td>'+x.date+'</td><td>'+F(x.amt)+'</td><td>'+(x.rate||0)+'%</td><td>'+F(x.totalDue)+'</td><td>'+x.status+'</td></tr>';}));
+html+='<h4>💵 Marejesho Yake</h4>'+tbl(['Tarehe','Kiasi'],DB.repay.filter(function(x){return x.mid===mid;}).map(function(x){return '<tr><td>'+x.date+'</td><td>'+F(x.amt)+'</td></tr>';}));
+html+='<h4>⚠ Fine Zake</h4>'+tbl(['Tarehe','Kiasi','Sababu'],DB.fines.filter(function(x){return x.mid===mid;}).map(function(x){return '<tr><td>'+x.date+'</td><td>'+F(x.amt)+'</td><td>'+esc(x.reason||'')+'</td></tr>';}));
+html+='</div>';
+document.getElementById('memberViewArea').innerHTML=html;
+document.getElementById('memberViewArea').scrollIntoView();
+} 
+if(p==='loans'){
+h='<div class="C"><h3>💸 Mikopo ya Wanachama</h3><select id="lMember">'+DB.members.map(function(m){var b=memberBalance(m.id);return '<option value="'+m.id+'">'+esc(m.name)+' - Balance: '+F(b.total)+'</option>';}).join('')+'</select><input id="lAmt" type="number" placeholder="Kiasi cha Mkopo"><input id="lRate" type="number" placeholder="Riba % - mfano 10" value="10"><input id="lDate" type="date" value="'+today()+'"><input id="lNote" placeholder="Maelezo"><button class="G" onclick="addLoan()">💸 TOA MKOPO</button></div>';
+h+='<div class="C">'+tbl(['Tarehe','Mwanachama','Mkopo','Riba %','Jumla ya Kulipa','Amelipa','Baki','Hali','Lipia','Futa'],DB.loans.map(function(x){var m=memberById(x.mid);var paid=0;DB.repay.forEach(function(r){if(r.loanId===x.id)paid+=Number(r.amt);});return '<tr><td>'+x.date+'</td><td>'+esc(m.name)+'</td><td>'+F(x.amt)+'</td><td>'+x.rate+'%</td><td>'+F(x.totalDue)+'</td><td>'+F(paid)+'</td><td>'+F(x.totalDue-paid)+'</td><td>'+x.status+'</td><td><button class="G" onclick="quickRepay('+x.id+')">Lipia</button></td><td><button class="R" onclick="delLoan('+x.id+')">🗑</button></td></tr>';}))+'</div>';
+}
+if(p==='repay'){
+h='<div class="C"><h3>💵 Marejesho ya Mkopo</h3><select id="rLoan">'+DB.loans.filter(function(x){return x.status!=='Imelipwa';}).map(function(x){var m=memberById(x.mid);var paid=0;DB.repay.forEach(function(r){if(r.loanId===x.id)paid+=Number(r.amt);});return '<option value="'+x.id+'">'+esc(m.name)+' - Baki: '+F(x.totalDue-paid)+'</option>';}).join('')+'</select><input id="rAmt" type="number" placeholder="Kiasi Anacholipa"><input id="rDate" type="date" value="'+today()+'"><button class="G" onclick="addRepay()">💵 WEKA MAREJESHO</button></div>';
+h+='<div class="C">'+tbl(['Tarehe','Mwanachama','Kiasi','Mkopo gani'],DB.repay.slice(-30).reverse().map(function(x){var m=memberById(x.mid);var ln=DB.loans.find(function(l){return l.id===x.loanId;});return '<tr><td>'+x.date+'</td><td>'+esc(m.name)+'</td><td>'+F(x.amt)+'</td><td>'+(ln?'Mkopo '+F(ln.amt)+' - '+ln.date:'-')+'</td></tr>';}))+'</div>';
+}
+if(p==='fines'){
+h='<div class="C"><h3>⚠ Fine</h3><select id="fMember">'+DB.members.map(function(m){return '<option value="'+m.id+'">'+esc(m.name)+'</option>';}).join('')+'</select><input id="fAmt" type="number" placeholder="Kiasi cha Fine"><input id="fReason" placeholder="Sababu - mfano Kuchelewa mkutano, Kuchelewa hisa"><input id="fDate" type="date" value="'+today()+'"><button class="G" onclick="addFine()">⚠ WEKA FINE</button><p>Fine inapunguza Balance ya huyo mtu moja kwa moja.</p></div>';
+h+='<div class="C">'+tbl(['Tarehe','Mwanachama','Kiasi','Sababu','Futa'],DB.fines.map(function(x){var m=memberById(x.mid);return '<tr><td>'+x.date+'</td><td>'+esc(m.name)+'</td><td>'+F(x.amt)+'</td><td>'+esc(x.reason||'')+'</td><td><button class="R" onclick="delFine('+x.id+')">🗑</button></td></tr>';}))+'</div>';
+}
+if(p==='exp'){
+h='<div class="C"><h3>➖ Matumizi ya Koba</h3><input id="eDesc" placeholder="Matumizi ya nini? - mfano Karatasi, Chai ya mkutano"><input id="eAmt" type="number" placeholder="Kiasi"><input id="eDate" type="date" value="'+today()+'"><button class="G" onclick="addExp()">WEKA MATUMIZI</button></div>';
+h+='<div class="C">'+tbl(['Tarehe','Maelezo','Kiasi','Futa'],DB.exp.map(function(x){return '<tr><td>'+x.date+'</td><td>'+esc(x.desc)+'</td><td>'+F(x.amt)+'</td><td><button class="R" onclick="delExp('+x.id+')">🗑</button></td></tr>';}))+'</div>';
+}
+if(p==='formInc'){
+h='<div class="C"><h3>➕ Mapato ya Form</h3><input id="fiDesc" placeholder="Form ya nini? - mfano Form ya kujiunga, Form ya mkopo"><input id="fiAmt" type="number" placeholder="Kiasi"><input id="fiMember" placeholder="Jina la Aliyelipa (hiari)"><input id="fiDate" type="date" value="'+today()+'"><button class="G" onclick="addFormInc()">WEKA MAPATO</button></div>';
+h+='<div class="C">'+tbl(['Tarehe','Maelezo','Aliyelipa','Kiasi','Futa'],DB.formInc.map(function(x){return '<tr><td>'+x.date+'</td><td>'+esc(x.desc)+'</td><td>'+esc(x.member||'')+'</td><td>'+F(x.amt)+'</td><td><button class="R" onclick="delFormInc('+x.id+')">🗑</button></td></tr>';}))+'</div>';
+}
+if(p==='balance'){
+var t=kobaTotals();
+h='<div class="C"><h3>⚖ Balance - Kila Mtu</h3><p>Cash ya Koba: <b>'+F(t.cash)+'</b> | Jumla Hisa: '+F(t.hisa)+' | Fine: '+F(t.fine)+' | Mikopo iliyobaki: '+F(t.loanBal)+'</p></div>';
+h+='<div class="C">'+tbl(['Mwanachama','Jamii','Hisa','Fine','Mkopo Alichukua','Amelipa','Mkopo Baki','Balance Yake','View'],DB.members.map(function(m){var b=memberBalance(m.id);var cat=DB.cats.find(function(c){return c.id===m.catId;});return '<tr><td>'+esc(m.name)+'</td><td>'+esc(cat?cat.name:'-')+'</td><td>'+F(b.hisa)+'</td><td>'+F(b.fine)+'</td><td>'+F(b.loanTaken)+'</td><td>'+F(b.loanPaid)+'</td><td>'+F(b.loanBal)+'</td><td><b>'+F(b.total)+'</b></td><td><button class="B" onclick="viewMember('+m.id+')">👁</button></td></tr>';}))+'</div><div id="memberViewArea"></div>';
+}
+if(p==='users'){
+h='<div class="C"><h3>👥 Multi User - Ongeza Watumiaji</h3><input id="nuName" placeholder="Jina Kamili"><input id="nuUser" placeholder="Username"><input id="nuPass" placeholder="Password"><select id="nuRole"><option>Mhasibu</option><option>Katibu</option><option>Mwenyekiti</option><option>Admin</option></select><button class="G" onclick="addUser()">ONGEZA USER</button></div>';
+h+='<div class="C">'+tbl(['Jina','Username','Role'],DB.users.map(function(u){return '<tr><td>'+esc(u.name)+'</td><td>'+u.u+'</td><td>'+u.role+'</td></tr>';}))+'</div>';
+}
+document.getElementById('app').innerHTML=h;
+}
+function addLoan(){var mid=Number(val('lMember'));var amt=num('lAmt');if(!mid||!amt){alert('Chagua mtu na kiasi');return;}var rate=num('lRate')||0;var totalDue=Math.round(amt*(1+rate/100));DB.loans.push({id:Date.now(),mid:mid,amt:amt,rate:rate,totalDue:totalDue,date:val('lDate')||today(),note:val('lNote'),status:'Hajalipa'});save();show('loans');alert('Mkopo '+F(amt)+' umetolewa! Jumla ya kulipa na riba: '+F(totalDue));}
+function delLoan(id){if(!confirm('Futa mkopo huu? Marejesho yake yatabaki.'))return;DB.loans=DB.loans.filter(function(x){return x.id!==id;});save();show('loans');}
+function quickRepay(loanId){var ln=DB.loans.find(function(x){return x.id===loanId;});if(!ln)return;show('repay');setTimeout(function(){var s=document.getElementById('rLoan');if(s)s.value=loanId;},300);}
+function addRepay(){var lid=Number(val('rLoan'));var amt=num('rAmt');if(!lid||!amt){alert('Chagua mkopo na kiasi');return;}var ln=DB.loans.find(function(x){return x.id===lid;});if(!ln)return;DB.repay.push({id:Date.now(),loanId:lid,mid:ln.mid,amt:amt,date:val('rDate')||today()});var paid=0;DB.repay.forEach(function(r){if(r.loanId===lid)paid+=Number(r.amt);});if(paid>=ln.totalDue)ln.status='Imelipwa';else ln.status='Analipa';save();show('repay');alert('Marejesho '+F(amt)+' yamewekwa!');}
+function addFine(){var mid=Number(val('fMember'));var amt=num('fAmt');if(!mid||!amt){alert('Chagua mtu na kiasi');return;}DB.fines.push({id:Date.now(),mid:mid,amt:amt,reason:val('fReason'),date:val('fDate')||today()});save();show('fines');var b=memberBalance(mid);alert('Fine imewekwa! Balance ya '+memberById(mid).name+' sasa ni '+F(b.total));}
+function delFine(id){DB.fines=DB.fines.filter(function(x){return x.id!==id;});save();show('fines');}
+function addExp(){var amt=num('eAmt');if(!amt){alert('Weka kiasi');return;}DB.exp.push({id:Date.now(),desc:val('eDesc'),amt:amt,date:val('eDate')||today()});save();show('exp');}
+function delExp(id){DB.exp=DB.exp.filter(function(x){return x.id!==id;});save();show('exp');}
+function addFormInc(){var amt=num('fiAmt');if(!amt){alert('Weka kiasi');return;}DB.formInc.push({id:Date.now(),desc:val('fiDesc'),amt:amt,member:val('fiMember'),date:val('fiDate')||today()});save();show('formInc');}
+function delFormInc(id){DB.formInc=DB.formInc.filter(function(x){return x.id!==id;});save();show('formInc');}
+function addUser(){var nm=val('nuName'),u=val('nuUser').toLowerCase(),p=val('nuPass');if(!nm||!u||!p){alert('Jaza zote');return;}DB.users.push({u:u,p:p,role:val('nuRole'),name:nm});save();show('users');alert('User '+nm+' ameongezwa!');}
+function downloadBackup(){var blob=new Blob([JSON.stringify(DB)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='MKOBA-BACKUP.json';a.click();}
+if(localStorage.getItem('MKOBA_SES')){fungua();}
 </script>
-<style>body{font-family:Arial;background:#070b18;color:#fff;padding:14px;max-width:600px;margin:auto}input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #2d3a5e;background:#fff;color:#000;margin-top:6px}.btn{width:100%;padding:14px;border:none;border-radius:12px;background:#ffd700;font-weight:900;margin-top:14px;cursor:pointer}.card{background:#0a0f1e;border:2px solid #ffd700;border-radius:16px;padding:16px;margin-top:14px}label{font-size:13px;color:#cbd5e1;display:block;margin:10px 0 2px}.btn-green{background:#00c853;color:#fff}.btn-red{background:#ef4444;color:#fff}.btn-blue{background:#2563eb;color:#fff}.mrow{border-left:5px solid #22c55e;background:#070b18;padding:10px;border-radius:10px;margin-bottom:8px}.prow{border-left:5px solid #22c55e;background:#070b18;padding:10px;border-radius:10px;margin-bottom:8px}.ombi{background:#fff;color:#111;padding:12px;border-radius:10px;margin:10px 0;line-height:1.6}.notif{background:#0a2a1a;border:1px solid #00c853;border-radius:12px;padding:14px;margin-top:12px;line-height:1.6}</style></head>
-<body>
-<h1>MKAMALIA <span style="color:#ffd700">BET</span></h1>
-<div id="homeBox" class="card" style="text-align:center">
-<h2>Karibu MKAMALIA BET</h2><p style="color:#94a3b8">App ya kumaliza wagering salama bila kubahatisha.<br><b style="color:#ffd700">Leeds vs Coventry - No Red 85% - DCL SOT 85%</b></p>
-<button class="btn" onclick="showPage('mteja')">⚽ MIMI NI MTEJA - Omba Mkeka</button>
-<button class="btn btn-blue" onclick="showPage('admin')">👑 MIMI NI ADMIN - Jibu Maombi</button>
-</div>
-<div id="mtejaBox" style="display:none">
-<button class="btn" style="background:#334155;color:#fff" onclick="showPage('home')">⬅ RUDI NYUMBANI</button>
-<div id="sajiliBox" class="card"><h2>📝 Jisajili Mara Moja Tu</h2><label>Jina Lako</label><input id="jina" placeholder="Mf: Octa"><label>Namba ya Simu</label><input id="simu" placeholder="Mf: 075xxxxxxx"><button class="btn" id="btnSajili">JISAJILI</button><div id="sajiliMsg"></div></div>
-<div id="loginBox" class="card" style="display:none"><h2>👋 Karibu Tena!</h2><p>Ulishajisajili kama <b id="loginJina"></b> (<span id="loginSimu"></span>)</p><button class="btn btn-green" id="btnIngia">INGIA</button><button class="btn btn-red" id="btnBadiliAkaunti" style="margin-top:8px">BADILI AKAUNTI</button></div>
-<div id="mainBox" style="display:none">
-<div class="card"><b>Karibu, <span id="jinaShow"></span> ✅</b><br><span id="simuShow"></span><br><br><span id="btnToka" style="color:#ff5252;cursor:pointer;font-weight:700">🚪 LOG OUT</span></div>
-<div class="card"><h2>⚽ Omba Mkeka</h2><label>Chagua Mchezo</label><select id="mchezo" onchange="badiliAina()"><option value="football">⚽ Football</option><option value="basketball">🏀 Basketball</option></select><label>Aina ya Mkeka</label><select id="aina"></select><button class="btn" id="btnOmba">TUMA OMBI</button><div id="ombaMsg"></div></div>
-<div class="card"><h2>🔍 Angalia Jibu la Admin</h2><label>Track Code</label><input id="trackInput" placeholder="Mf: MK5394"><button class="btn btn-green" id="btnAngalia">ANGALIA JIBU</button><div id="jibuBox" style="margin-top:12px"></div></div>
-<div id="mkekaBox" class="card" style="display:none;border-color:#00c853"><h2>🎟️ Mkeka Code Wako</h2><p>Code: <b id="mkekaCodeShow" style="color:#ffd700;font-size:28px"></b></p><p id="mkekaJibu" style="margin:10px 0;line-height:1.6"></p><button class="btn btn-green" onclick="funguaMkeka('sportpesa')">FUNGUA KWENYE SPORTPESA</button><button class="btn" onclick="funguaMkeka('sportbet')" style="background:#00a651;color:#fff">FUNGUA KWENYE SPORTBET</button><button class="btn" onclick="funguaMkeka('betway')" style="background:#000;color:#fff;border:1px solid #fff">FUNGUA KWENYE BETWAY</button><button class="btn" onclick="copyMkeka()" style="background:#334155;color:#fff">📋 COPY CODE</button></div>
-<div class="card"><h2>🟥 No Red Card - Mechi Safi</h2><div id="matchesList"></div></div>
-<div class="card"><h2>🎯 1+ Shot On Target - Wachezaji</h2><div id="playersList"></div></div>
-<div class="card"><h2>📜 Historia Yangu</h2><div id="histList"></div></div>
-</div></div>
-<div id="adminBox" style="display:none">
-<button class="btn" style="background:#334155;color:#fff" onclick="showPage('home')">⬅ RUDI NYUMBANI</button>
-<div id="adminLogin" class="card"><h2>👑 ADMIN SMART</h2><label>Username</label><input id="aUser" placeholder="admin"><label>Password</label><input id="aPass" type="password" placeholder="1234"><button class="btn" id="btnAdminLogin">INGIA KAMA ADMIN</button><div id="aMsg" style="color:#ff5252;text-align:center;margin-top:10px"></div></div>
-<div id="adminMain" style="display:none">
-<div class="card"><b>ADMIN SMART</b> <span id="btnAdminLogout" style="color:#ff5252;cursor:pointer;float:right">Toka</span></div>
-<div class="card"><h2>💰 Wager - 10,000 TZS</h2><p id="leftText">10,000 TZS</p><div style="background:#1e293b;height:14px;border-radius:20px;overflow:hidden;margin:10px 0"><div id="fill" style="background:#ffd700;height:100%;width:0%"></div></div><p id="pct">0%</p><label>Ongeza Bet Iliyokamilika - Kiasi</label><input id="wagerAmt" type="number" placeholder="2000"><label>Mechi / Pick</label><input id="wagerMatch" placeholder="Leeds vs Coventry - No Red"><button class="btn btn-green" id="btnWager">➕ ONGEZA BET</button><div id="list"></div><button class="btn btn-red" id="btnReset">ANZA UPYA WAGER</button></div>
-<div class="card"><h2>📩 1. Chagua User</h2><select id="userSelect"><option value="">Hakuna maombi</option></select><div id="userInfo" class="ombi">Hakuna maombi bado.</div><button class="btn" id="btnPakia">🔄 PAKIA MAOMBI TENA</button></div>
-<div class="card"><h2>📊 2. Uchambuzi Halisi - Data</h2><label>Analysis:</label><input id="analysisInput" readonly><label>Mchezo:</label><input id="mchezoInput" readonly><label>IDADI YA MECHI?</label><input id="idadiMechi" type="number" value="3"><button class="btn" id="btnOmbaAdmin">🤖 OMBA MECHI NA CHAMBUA AUTOMATIC</button><div id="chambuaResult"></div></div>
-<div class="card"><h2>📋 Data Inayotumika Sasa</h2><h3>🟥 No Red Card</h3><div id="adminMatches"></div><h3>🎯 SOT</h3><div id="adminPlayers"></div></div>
-<div class="card"><h2>✍️ 3. Jibu Ombi</h2><label>Track Code</label><input id="jibuTrack" readonly><label>Jibu</label><input id="jibuText"><label>Mkeka Code</label><input id="mkekaCode"><button class="btn" id="btnJibu" style="background:#00c853;color:#fff">TUMA JIBU KWA MTEJA</button><div id="jibuMsg"></div></div>
-</div></div>
-<script>
-if('serviceWorker' in navigator){ window.addEventListener('load', function(){ var sw="var C='mkamalia-one-v2'; var F=['./','./index.html']; self.addEventListener('install',function(e){ e.waitUntil(caches.open(C).then(function(c){ return c.addAll(F); }).then(function(){ return self.skipWaiting(); })); }); self.addEventListener('activate',function(e){ e.waitUntil(caches.keys().then(function(k){ return Promise.all(k.map(function(x){ if(x!==C) return caches.delete(x); })); }).then(function(){ return self.clients.claim(); })); }); self.addEventListener('fetch',function(e){ e.respondWith(caches.match(e.request).then(function(r){ return r || fetch(e.request).catch(function(){ return caches.match('./index.html'); }); })); });"; var b=new Blob([sw],{type:'text/javascript'}); navigator.serviceWorker.register(URL.createObjectURL(b)).catch(function(){}); }); }
-var API='https://mkamalia-bet.onrender.com';
-var currentMkekaCode=''; var allMaombi=[], currentMaombi=null;
-var totalWager=10000, done=Number(localStorage.getItem('mk_done')||0), bets=JSON.parse(localStorage.getItem('mk_bets')||'[]');
-function saveWager(){ localStorage.setItem('mk_done',done); localStorage.setItem('mk_bets',JSON.stringify(bets)); }
-function renderWager(){ var left=Math.max(0,totalWager-done); var l=document.getElementById('leftText'); if(l) l.innerText=left.toLocaleString()+' TZS Imebaki'; var p=Math.min(100,Math.round(done/totalWager*100)); var f=document.getElementById('fill'); if(f) f.style.width=p+'%'; var pc=document.getElementById('pct'); if(pc) pc.innerText=p+'% imekamilika ('+done.toLocaleString()+' / '+totalWager.toLocaleString()+')'; var li=document.getElementById('list'); if(li) li.innerHTML=bets.length?bets.map(function(b){ return '<div class="ombi"><b>'+b.match+'</b> - '+b.pick+' - '+Number(b.amt||0).toLocaleString()+'</div>'; }).join(''):'Hakuna bet bado'; }
-function showPage(p){ document.getElementById('homeBox').style.display=p==='home'?'block':'none'; document.getElementById('mtejaBox').style.display=p==='mteja'?'block':'none'; document.getElementById('adminBox').style.display=p==='admin'?'block':'none'; if(p==='mteja') initMteja(); if(p==='admin') initAdmin(); }
-const MATCHES = [
-  {id:"leeds_cov", name:"Leeds vs Coventry - Kesho 6PM", redRisk:"CHINI SANA", redPct:85, penPct:80, reason:"Leeds 0 Red Card msimu huu. Mwamuzi Paul Tierney anatoa kadi 3.4 tu kwa mechi. Mechi inatabiriwa 1-0 / 2-0 tulivu.", verdict:"✅ SAFE - Mechi safi zaidi", color:"#22c55e"},
-  {id:"palace_hull", name:"【entity-Crystal Palace¦canonical_name=Crystal Palace】 vs 【entity-Hull¦canonical_name=Hull City】 - Jumapili", redRisk:"CHINI", redPct:72, penPct:68, reason:"【entity-Hull¦canonical_name=Hull City】 0 Red Card msimu huu. Palace 2 tu. Mechi ya wastani.", verdict:"🟡 WASTANI - Inawezekana", color:"#facc15"},
-  {id:"everton_liv", name:"【entity-Everton¦canonical_name=Everton】 vs 【entity-Liverpool¦canonical_name=Liverpool】 - Derby", redRisk:"JUU SANA", redPct:25, penPct:30, reason:"Merseyside Derby! Fujo, foul nyingi, kadi nyingi, penalty rahisi kutokea. USIWEKE No Red hapa.", verdict:"❌ HATARI - Usiguse", color:"#f87171"},
-  {id:"arsenal_city", name:"【entity-Arsenal¦canonical_name=Arsenal】 vs Man City - Kubwa", redRisk:"JUU", redPct:40, penPct:45, reason:"Mechi kubwa ya ubingwa, presha kubwa. 【entity-Arsenal¦canonical_name=Arsenal】 0 Red lakini City wanakimbiza mechi.", verdict:"⚠️ HATARI - Epuka", color:"#f87171"},
-];
-const PLAYERS = [
-  {id:"dcl", name:"【entity-Dominic Calvert-Lewin¦canonical_name=Dominic Calvert-Lewin】 - 【entity-Leeds¦canonical_name=Leeds】 - 1.17", hitRate:85, starts:11, mins:953, sot:16, verdict:"✅ SAFE - Anza nae", color:"#22c55e", reason:"Ameanza 11/11, SOT kwenye 85% ya mechi. Straika wa kwanza."},
-  {id:"nmecha", name:"【entity-Lukas Nmecha¦canonical_name=Lukas Nmecha】 - 【entity-Leeds¦canonical_name=Leeds】 - 1.10", hitRate:22, starts:1, mins:205, sot:1, verdict:"⚠️ MTEGO - Usimweke", color:"#f87171", reason:"Odds ndogo inakudanganya! Ameanza mechi 1 tu kati ya 9. Anaweza kukaa benchi."},
-  {id:"okafor", name:"【entity-Noah Okafor¦canonical_name=Noah Okafor】 - 【entity-Leeds¦canonical_name=Leeds】 - 1.26", hitRate:40, starts:7, mins:555, sot:4, verdict:"🟡 WASTANI", color:"#facc15", reason:"Ameanza 7/10. SOT 4 tu msimu huu."},
-  {id:"james", name:"【entity-Daniel James¦canonical_name=Daniel James】 - 【entity-Leeds¦canonical_name=Leeds】 - 1.34", hitRate:0, starts:1, mins:119, sot:0, verdict:"❌ HATARI", color:"#f87171", reason:"Ameanza mechi 1 tu, SOT 0 msimu huu."},
-  {id:"rudoni", name:"Jack Rudoni - 【entity-Coventry¦canonical_name=Coventry City】 - 1.45", hitRate:64, starts:11, mins:990, sot:7, verdict:"✅ SAFE wa 【entity-Coventry¦canonical_name=Coventry City】", color:"#22c55e", reason:"Kiungo bora wa 【entity-Coventry¦canonical_name=Coventry City】, anaanza kila mechi."},
-];
-var OPTIONS = {
-  football: ['🟥 No Red Card - Data','🎯 1+ Shot On Target - Data','🔥 Combo SAFE - No Red + SOT','Over 2.5','Under 2.5','Over 1.5','Under 3.5','GG / BTTS','NG / No Goal','1 - Home Win','2 - Away Win','X - Draw','1X - Double Chance','12 - Double Chance','X2 - Double Chance','Over 8.5 Corners','Under 10.5 Corners','Over 3.5 Cards','Home Over 1.5','Away Over 0.5'],
-  basketball: ['Over Points','Under Points','Over 220.5 Points','Under 220.5 Points','Over 180.5 Points','Home - Handicap','Away + Handicap','Home Win','Away Win','Over 55.5 Q1','Player Over Points','Player Over Rebounds','Player Over Assists']
-};
-function badiliAina(){ var m=document.getElementById('mchezo').value; document.getElementById('aina').innerHTML=OPTIONS[m].map(function(o){ return '<option>'+o+'</option>'; }).join(''); }
-function renderMatches(){ var el=document.getElementById('matchesList'); if(el) el.innerHTML=MATCHES.map(function(m){ return '<div class="mrow" style="border-color:'+m.color+'"><b>'+m.name+'</b><br><span style="color:'+m.color+'"><b>'+m.verdict+'</b></span><br><small>No Red: '+m.redPct+'% | No Penalty: '+m.penPct+'%</small><br><small>'+m.reason+'</small></div>'; }).join(''); }
-function renderPlayers(){ var el=document.getElementById('playersList'); if(el) el.innerHTML=PLAYERS.map(function(p){ return '<div class="prow" style="border-color:'+p.color+'"><b>'+p.name+'</b><br><span style="color:'+p.color+'"><b>'+p.verdict+'</b></span> - Hit '+p.hitRate+'%<br><small>Ameanza: '+p.starts+' | Dakika: '+p.mins+' | SOT: '+p.sot+'</small><br><small>'+p.reason+'</small></div>'; }).join(''); }
-function renderAdminData(){ var mEl=document.getElementById('adminMatches'); if(mEl) mEl.innerHTML=MATCHES.map(function(m){ return '<div class="mrow" style="border-color:'+m.color+'"><b>'+m.name+'</b><br><span style="color:'+m.color+'">'+m.verdict+'</span> - No Red '+m.redPct+'%<br><small>'+m.reason+'</small></div>'; }).join(''); var pEl=document.getElementById('adminPlayers'); if(pEl) pEl.innerHTML=PLAYERS.map(function(p){ return '<div class="prow" style="border-color:'+p.color+'"><b>'+p.name+'</b><br><span style="color:'+p.color+'">'+p.verdict+'</span> - Hit '+p.hitRate+'%<br><small>'+p.reason+'</small></div>'; }).join(''); }
-function renderHist(){ var h=JSON.parse(localStorage.getItem('MKAMALIA_HIST')||'[]'); var el=document.getElementById('histList'); if(!el) return; el.innerHTML=h.length?h.slice(0,10).map(function(x){ return '<div style="border-bottom:1px solid #2d3a5e;padding:6px 0"><small>'+x.date+'</small><br>'+x.text+'</div>'; }).join(''):'<small>Hakuna historia bado.</small>'; }
-function addHist(t){ var h=JSON.parse(localStorage.getItem('MKAMALIA_HIST')||'[]'); h.unshift({date:new Date().toLocaleString(), text:t}); localStorage.setItem('MKAMALIA_HIST', JSON.stringify(h)); renderHist(); }
-function onyeshaMain(u){ document.getElementById('sajiliBox').style.display='none'; document.getElementById('loginBox').style.display='none'; document.getElementById('mainBox').style.display='block'; document.getElementById('jinaShow').textContent=u.jina; document.getElementById('simuShow').textContent=u.simu; var lt=localStorage.getItem('mk_last_track'); if(lt) document.getElementById('trackInput').value=lt; badiliAina(); renderMatches(); renderPlayers(); renderHist(); }
-function initMteja(){ var saved=localStorage.getItem('mk_user'); var loggedOut=localStorage.getItem('mk_logged_out'); if(saved){ var u=JSON.parse(saved); if(loggedOut){ document.getElementById('sajiliBox').style.display='none'; document.getElementById('loginBox').style.display='block'; document.getElementById('mainBox').style.display='none'; document.getElementById('loginJina').textContent=u.jina; document.getElementById('loginSimu').textContent=u.simu; } else { onyeshaMain(u); } } else { document.getElementById('sajiliBox').style.display='block'; document.getElementById('loginBox').style.display='none'; document.getElementById('mainBox').style.display='none'; badiliAina(); } }
-function initAdmin(){ if(localStorage.getItem('mk_admin')==='1'){ document.getElementById('adminLogin').style.display='none'; document.getElementById('adminMain').style.display='block'; renderWager(); renderAdminData(); pakiaMaombi(); } else { document.getElementById('adminLogin').style.display='block'; document.getElementById('adminMain').style.display='none'; } }
-document.getElementById('btnSajili').onclick=function(){ var jina=document.getElementById('jina').value.trim(); var simu=document.getElementById('simu').value.trim(); if(!jina && simu){ var saved=JSON.parse(localStorage.getItem('mk_user')||'null'); if(saved && saved.simu===simu){ onyeshaMain(saved); return; } } if(!jina||!simu){ document.getElementById('sajiliMsg').textContent='Jaza jina na simu'; return; } var u={jina:jina,simu:simu}; localStorage.setItem('mk_user', JSON.stringify(u)); fetch(API+'/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(u)}).catch(function(){}); onyeshaMain(u); };
-document.getElementById('btnIngia').onclick=function(){ var saved=JSON.parse(localStorage.getItem('mk_user')||'null'); if(saved){ localStorage.removeItem('mk_logged_out'); onyeshaMain(saved); } };
-document.getElementById('btnToka').onclick=function(){ if(confirm('Unataka ku-LOG OUT?')){ localStorage.setItem('mk_logged_out','1'); location.reload(); } };
-document.getElementById('btnBadiliAkaunti').onclick=function(){ if(confirm('Unataka kujisajili na akaunti nyingine?')){ localStorage.removeItem('mk_user'); localStorage.removeItem('mk_logged_out'); location.reload(); } };
-document.getElementById('btnOmba').onclick=function(){
-  var u=JSON.parse(localStorage.getItem('mk_user')||'{}'); var mchezo=document.getElementById('mchezo').value; var aina=document.getElementById('aina').value; var msgEl=document.getElementById('ombaMsg');
-  if(aina.indexOf('No Red Card - Data')!==-1){ msgEl.innerHTML='<div class="notif"><b>🟥 MKEKA WAKO - NO RED CARD</b><br><br><b>1. Leeds vs Coventry - No Red</b><br>✅ SAFE - 85% - Leeds 0 Red msimu huu<br><br><b>USIWEKE:</b> Everton vs Liverpool - Derby ni moto!</div>'; addHist('Mkeka No Red - Leeds vs Coventry'); return; }
-  if(aina.indexOf('Shot On Target - Data')!==-1){ msgEl.innerHTML='<div class="notif"><b>🎯 MKEKA WAKO - 1+ SOT</b><br><br><b>✅ DCL - Leeds - 1.17</b> - Hit 85% - Ameanza 11/11<br><b>✅ Rudoni - Coventry - 1.45</b> - Hit 64%<br><br><b>⚠️ USIWEKE NMECHA 1.10:</b> Ameanza mechi 1 tu!</div>'; addHist('Mkeka SOT - DCL + Rudoni'); return; }
-  if(aina.indexOf('Combo SAFE')!==-1){ msgEl.innerHTML='<div class="notif"><b>🔥 COMBO SAFE</b><br><br><b>1. Leeds vs Coventry - No Red</b> 85%<br><b>2. DCL - 1+ SOT</b> 85%<br><b>3. Rudoni - 1+ SOT</b> 64%</div>'; addHist('Mkeka Combo - Leeds + DCL + Rudoni'); return; }
-  fetch(API+'/api/omba',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jina:u.jina, simu:u.simu, mchezo:mchezo, ainaMkeka:[aina]})}).then(function(r){return r.json();}).then(function(d){ if(d.trackCode){ msgEl.innerHTML='✅ Ombi limetumwa! Track Code yako: <b style="color:#ffd700;font-size:22px">'+d.trackCode+'</b><br>Subiri Admin ajibu.'; document.getElementById('trackInput').value=d.trackCode; localStorage.setItem('mk_last_track', d.trackCode); } else msgEl.textContent='Imeshindikana, jaribu tena'; }).catch(function(){ msgEl.textContent='Server haipatikani - lakini Data ya No Red / SOT inafanya kazi offline hapo chini.'; });
-};
-document.getElementById('btnAngalia').onclick=function(){
-  var track=document.getElementById('trackInput').value.trim().toUpperCase(); if(!track){ alert('Weka Track Code'); return; } var box=document.getElementById('jibuBox'); box.innerHTML='Inatafuta...';
-  function onyeshaJibu(d){ box.innerHTML='<div class="notif">✅ <b>ADMIN AMEJIBU!</b><br><br>'+d.jibu+'</div>'; currentMkekaCode=d.mkekaCode; document.getElementById('mkekaCodeShow').textContent=d.mkekaCode; document.getElementById('mkekaJibu').textContent=d.jibu; document.getElementById('mkekaBox').style.display='block'; }
-  try{ var l=localStorage.getItem('mk_jibu_'+track); if(l){ onyeshaJibu(JSON.parse(l)); return; } }catch(e){}
-  fetch(API+'/api/check?trackCode='+track).then(function(r){return r.json();}).then(function(d){ if(d.jibu) onyeshaJibu(d); else box.innerHTML='⏳ Admin bado hajajibu.'; }).catch(function(){ box.innerHTML='Server haipatikani, jaribu tena.'; });
-};
-function funguaMkeka(wapi){ if(!currentMkekaCode){ alert('Kwanza angalia jibu la Admin'); return; } var url=''; if(wapi==='sportpesa') url='https://www.sportpesa.com/'; if(wapi==='sportbet') url='https://www.sportbet.co.tz/'; if(wapi==='betway') url='https://www.betway.co.tz/'; try{ navigator.clipboard.writeText(currentMkekaCode); }catch(e){} alert('Code '+currentMkekaCode+' ime-copy.'); window.open(url,'_blank'); }
-function copyMkeka(){ try{ navigator.clipboard.writeText(currentMkekaCode); alert('Code ime-copy: '+currentMkekaCode); }catch(e){ alert('Code yako: '+currentMkekaCode); } }
-document.getElementById('btnAdminLogin').onclick=function(){ var u=document.getElementById('aUser').value.trim(), p=document.getElementById('aPass').value.trim(); if(u==='admin'&&p==='1234'){ localStorage.setItem('mk_admin','1'); document.getElementById('adminLogin').style.display='none'; document.getElementById('adminMain').style.display='block'; renderWager(); renderAdminData(); pakiaMaombi(); } else document.getElementById('aMsg').textContent='Username au Password si sahihi'; };
-document.getElementById('btnAdminLogout').onclick=function(){ localStorage.removeItem('mk_admin'); location.reload(); };
-document.getElementById('btnPakia').onclick=pakiaMaombi;
-document.getElementById('btnWager').onclick=function(){ var amt=Number(document.getElementById('wagerAmt').value||0); var mt=document.getElementById('wagerMatch').value.trim()||'Bet'; if(!amt){ alert('Weka kiasi'); return; } done+=amt; bets.push({match:mt, pick:'Wager', amt:amt}); saveWager(); renderWager(); document.getElementById('wagerAmt').value=''; document.getElementById('wagerMatch').value=''; if(done>=totalWager) alert('🎉 WAGER IMEKAMILIKA! 10,000 / 10,000'); };
-document.getElementById('btnReset').onclick=function(){ if(confirm('Anza upya Wager?')){ done=0; bets=[]; saveWager(); renderWager(); } };
-function pakiaMaombi(){ fetch(API+'/api/admin/maombi').then(function(r){return r.json();}).then(function(d){ var list=d.maombi||[]; allMaombi=list; var sel=document.getElementById('userSelect'); if(!list.length){ sel.innerHTML='<option value="">Hakuna maombi</option>'; document.getElementById('userInfo').innerHTML='Hakuna maombi bado.'; return; } sel.innerHTML='<option value="">-- Chagua User --</option>'+list.map(function(m){ return '<option value="'+m.trackCode+'">'+m.jina+' - '+m.simu+' - '+(m.ainaMkeka?m.ainaMkeka.join(', '):'')+'</option>'; }).join(''); document.getElementById('userInfo').innerHTML=list.map(function(m){ return '<b>'+m.jina+'</b> ('+m.simu+')<br>Mchezo: '+m.mchezo+'<br>Aina: '+(m.ainaMkeka?m.ainaMkeka.join(', '):'')+'<br>Track: <b>'+m.trackCode+'</b> | '+m.status+'<br><br>'; }).join(''); if(!currentMaombi && list[0]){ sel.value=list[0].trackCode; onChaguaUser(); } }).catch(function(e){ document.getElementById('userInfo').innerHTML='Hitilafu: '+e.message; }); }
-function onChaguaUser(){ var track=document.getElementById('userSelect').value; if(!track) return; var m=null; for(var i=0;i<allMaombi.length;i++){ if(allMaombi[i].trackCode===track){ m=allMaombi[i]; break; } } if(!m) return; currentMaombi=m; document.getElementById('analysisInput').value=(m.ainaMkeka?m.ainaMkeka.join(', '):'')+' - '+m.jina; document.getElementById('mchezoInput').value=m.mchezo; document.getElementById('jibuTrack').value=m.trackCode; document.getElementById('userInfo').innerHTML='<b>'+m.jina+'</b> ('+m.simu+')<br>Track: <b>'+m.trackCode+'</b><br><span style="color:#00c853;font-weight:700">✅ Imeunganishwa - Bonyeza OMBA MECHI</span>'; }
-document.getElementById('userSelect').onchange=onChaguaUser;
-document.getElementById('btnOmbaAdmin').onclick=function(){
-  if(!currentMaombi){ document.getElementById('chambuaResult').innerHTML='Chagua User kwanza'; return; }
-  var m=currentMaombi; var idadi=parseInt(document.getElementById('idadiMechi').value||'3'); var aina=(m.ainaMkeka?m.ainaMkeka.join(', '):'Over').toLowerCase(); var mkekaCode='MK'+Math.floor(1000+Math.random()*9000); var jibu=''; var html='';
-  if(m.mchezo==='basketball'){ jibu='Karibu '+m.jina+', nimekuchambulia basketball ('+aina+'). Chagua mchezaji anayeanza kila mechi.'; html='<div class="notif"><b>✅ BASKETBALL</b><br>Chagua mchezaji anayeanza, sio benchi.<br><br>Mkeka Code: <b style="color:#ffd700;font-size:20px">'+mkekaCode+'</b></div>'; }
-  else if(aina.indexOf('red')!==-1 || aina.indexOf('🟥')!==-1){ var safe=MATCHES.filter(function(x){ return x.redPct>=70; }).slice(0,idadi); var picked=safe.map(function(x){ return x.name+' - No Red '+x.redPct+'% - '+x.verdict; }); jibu='Karibu '+m.jina+', nimekuchambulia No Red kwa data halisi. '+picked.join(' | ')+'. USIWEKE Everton vs Liverpool - Derby ni moto! Tumia code hii.'; html='<div class="notif"><b>✅ NO RED - DATA</b><br>'+picked.join('<br><br>')+'<br><br><b>⚠️ USIWEKE:</b> Everton vs Liverpool - 25% tu!<br><br>Mkeka Code: <b style="color:#ffd700;font-size:20px">'+mkekaCode+'</b></div>'; }
-  else if(aina.indexOf('shot')!==-1 || aina.indexOf('sot')!==-1 || aina.indexOf('🎯')!==-1){ var safeP=PLAYERS.filter(function(p){ return p.hitRate>=60; }); var pickedP=safeP.map(function(p){ return p.name+' - Hit '+p.hitRate+'% - '+p.verdict; }); jibu='Karibu '+m.jina+', nimekuchambulia 1+ SOT kwa data. '+pickedP.join(' | ')+'. USIWEKE Nmecha 1.10 - ni MTEGO! Tumia code hii.'; html='<div class="notif"><b>✅ SOT - DATA</b><br>'+pickedP.join('<br><br>')+'<br><br><b>⚠️ USIWEKE NMECHA:</b> Odds 1.10 inakudanganya!<br><br>Mkeka Code: <b style="color:#ffd700;font-size:20px">'+mkekaCode+'</b></div>'; }
-  else if(aina.indexOf('combo')!==-1 || aina.indexOf('🔥')!==-1){ jibu='Karibu '+m.jina+', Combo SAFE: 1) Leeds vs Coventry - No Red 85%, 2) DCL - 1+ SOT 85%, 3) Rudoni - 1+ SOT 64%. Tumia code hii.'; html='<div class="notif"><b>✅ COMBO SAFE</b><br>1. Leeds vs Coventry - No Red 85%<br>2. DCL - 1+ SOT 85%<br>3. Rudoni - 1+ SOT 64%<br><br>Mkeka Code: <b style="color:#ffd700;font-size:20px">'+mkekaCode+'</b></div>'; }
-  else { var fb=MATCHES.filter(function(x){ return x.redPct>=70; }).slice(0,idadi); var pf=fb.map(function(x){ return x.name; }); jibu='Karibu '+m.jina+', nimekuchambulia '+idadi+' mechi za '+m.mchezo+' ('+aina+'). '+pf.join(' | ')+'. Tumia code hii.'; html='<div class="notif"><b>✅ UCHAMBUZI</b><br>'+pf.join('<br>')+'<br><br>Mkeka Code: <b style="color:#ffd700;font-size:20px">'+mkekaCode+'</b></div>'; }
-  document.getElementById('chambuaResult').innerHTML=html; document.getElementById('jibuText').value=jibu; document.getElementById('mkekaCode').value=mkekaCode;
-};
-document.getElementById('btnJibu').onclick=function(){ var track=document.getElementById('jibuTrack').value.trim().toUpperCase(); var jibu=document.getElementById('jibuText').value.trim(); var code=document.getElementById('mkekaCode').value.trim(); if(!track||!jibu||!code){ document.getElementById('jibuMsg').textContent='Chagua User, bonyeza OMBA MECHI kwanza'; return; } document.getElementById('jibuMsg').textContent='Inatuma...'; fetch(API+'/api/admin/jibu',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({trackCode:track,jibu:jibu,mkekaCode:code})}).then(function(r){return r.json();}).then(function(d){ document.getElementById('jibuMsg').textContent=d.ok?'✅ Jibu limetumwa kwa '+track:'Imeshindikana'; if(d.ok) pakiaMaombi(); }).catch(function(){ document.getElementById('jibuMsg').textContent='Server haipatikani, lakini jibu limehifadhiwa kwenye simu'; }); try{ var all=JSON.parse(localStorage.getItem('mk_majibu')||'{}'); all[track]={trackCode:track,jibu:jibu,mkekaCode:code,time:new Date().toLocaleString()}; localStorage.setItem('mk_majibu',JSON.stringify(all)); localStorage.setItem('mk_jibu_'+track,JSON.stringify(all[track])); }catch(e){} };
-badiliAina();
-</script></body></html>
+</body>
+</html>
